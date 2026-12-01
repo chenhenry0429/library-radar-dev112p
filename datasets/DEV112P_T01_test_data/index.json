@@ -3,7 +3,7 @@
   "archive_version": 1,
   "new_replay_code_commit": "d58edc8",
   "new_replay_algorithm_source": "9c34389",
-  "recording_count": 29,
+  "recording_count": 31,
   "recordings": [
     {
       "recording_id": "T01_P01_R01",
@@ -333,6 +333,32 @@
       "uniform_replay": "live/T01_20261201_111126/replay/DEV112P_8d0cc9d41dfd4d0a8f7556b36eddd54d_result.csv",
       "A_live_frame_count": 311,
       "c_m1_parity": "live/T01_20261201_111126/c_input/T01_20261201_111126_parity_raw.npz"
+    },
+    {
+      "recording_id": "DEV112P_f2f981e11f4949fb885a3ea3ba0df3ce",
+      "path": "live/T01_20261201_114453",
+      "frame_groups": 1419,
+      "actual_action_mark_count": 3,
+      "source_dat_sha256": "9a3c2ef661454aa06fd4688aff30ec8686b15c54a5e7fba038405f042add0f0a",
+      "description": "正面慢回座，第一次空座误取消，后一次开始接近时已显示占用",
+      "group": "live",
+      "scenario": "slow_approach_occupancy_before_seated",
+      "uniform_replay": "live/T01_20261201_114453/replay/DEV112P_f2f981e11f4949fb885a3ea3ba0df3ce_result.csv",
+      "A_live_frame_count": 1410,
+      "c_m1_parity": "live/T01_20261201_114453/c_input/T01_20261201_114453_parity_raw.npz"
+    },
+    {
+      "recording_id": "DEV112P_cd4525758f984b00a784fadc40469d27",
+      "path": "live/T01_20261201_115409",
+      "frame_groups": 812,
+      "actual_action_mark_count": 3,
+      "source_dat_sha256": "38839898c7bb72c74232a006b0d5c331ba1fdfecb2f5de54ac92f7b150ffb502",
+      "description": "椅子移动完成时显示占用，复位后倒计时并释放，操作员位置未确认",
+      "group": "live",
+      "scenario": "repeat_chair_operator_position_unverified",
+      "uniform_replay": "live/T01_20261201_115409/replay/DEV112P_cd4525758f984b00a784fadc40469d27_result.csv",
+      "A_live_frame_count": 805,
+      "c_m1_parity": "live/T01_20261201_115409/c_input/T01_20261201_115409_parity_raw.npz"
     }
   ]
 }

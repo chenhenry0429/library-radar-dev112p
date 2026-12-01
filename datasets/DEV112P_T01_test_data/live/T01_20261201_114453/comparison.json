@@ -1,0 +1,145 @@
+{
+  "recording_id": "DEV112P_f2f981e11f4949fb885a3ea3ba0df3ce",
+  "source_kind": "measured",
+  "state_machine_version": "offline-A-1.0.0",
+  "time_basis": "nominal_frame_period",
+  "time_scope": "recorded frame time; EOF does not advance timers",
+  "compared_frames": 1410,
+  "last_frame_id": 1409,
+  "baseline_input_frames": 1419,
+  "candidate_input_frames": 1419,
+  "config": {
+    "presence_confirm_s": 2.0,
+    "absence_confirm_s": 3.0,
+    "release_wait_s": 60.0,
+    "posture_confirm_s": 2.0,
+    "remind_after_s": 10.0,
+    "reference_reset_s": 3.0,
+    "unknown_clear_s": 3.0,
+    "cooldown_s": 60.0,
+    "review_after_s": 30.0,
+    "data_gap_s": 2.0,
+    "presence_confidence_min": 0.6,
+    "posture_confidence_min": 0.6
+  },
+  "inputs": {
+    "meta": {
+      "file": "DEV112P_f2f981e11f4949fb885a3ea3ba0df3ce_meta.json",
+      "sha256": "47ddfe8cbe86c4ed13dcff78396ac12aadd91bb77d8fc935fd4781620f6dafcb"
+    },
+    "baseline": {
+      "file": "DEV112P_f2f981e11f4949fb885a3ea3ba0df3ce_result.csv",
+      "sha256": "9255e193c548bf7db4c6d372f398555d01769c7471d18c7b1ce327d3b6f27bd1"
+    },
+    "baseline_algorithm": {
+      "file": "DEV112P_f2f981e11f4949fb885a3ea3ba0df3ce_algorithm_online.json",
+      "sha256": "eb615e8d4900a3b3a3e221477083b9cc27847748b2b99794c32c9325215d9553"
+    },
+    "candidate": {
+      "file": "DEV112P_f2f981e11f4949fb885a3ea3ba0df3ce_result.csv",
+      "sha256": "40d77033d74ed76f5d14c0c7b17513a4c47bc630b52ed4f57731dd1a3991e626"
+    },
+    "candidate_algorithm": {
+      "file": "DEV112P_f2f981e11f4949fb885a3ea3ba0df3ce_algorithm_online.json",
+      "sha256": "696f546ce1dd11687fc02abcbfae92b1d0baa474129e2eb8d58368684360fc67"
+    },
+    "config": {
+      "file": "A_field_snapshot.json",
+      "sha256": "a59b8b22b55ff3be579b92ce585f8f04e131b84fef9e3887bfc32c17b6ee4a4e"
+    }
+  },
+  "baseline": {
+    "algorithm_version": "M1 v1.2.1 + online v0.1",
+    "parameter_version": "05ad3a34+online-v0.1",
+    "milestones": {
+      "idle": [
+        {
+          "frame_id": 120,
+          "timestamp": 23.22,
+          "session_id": ""
+        }
+      ],
+      "in_use": [
+        {
+          "frame_id": 175,
+          "timestamp": 33.862500000000004,
+          "session_id": "DEV112P_f2f981e11f4949fb885a3ea3ba0df3ce-seat-0001"
+        }
+      ],
+      "leave_wait": [
+        {
+          "frame_id": 743,
+          "timestamp": 143.7705,
+          "session_id": "DEV112P_f2f981e11f4949fb885a3ea3ba0df3ce-seat-0001"
+        },
+        {
+          "frame_id": 1164,
+          "timestamp": 225.234,
+          "session_id": "DEV112P_f2f981e11f4949fb885a3ea3ba0df3ce-seat-0001"
+        }
+      ],
+      "returned": [
+        {
+          "frame_id": 790,
+          "timestamp": 152.865,
+          "session_id": "DEV112P_f2f981e11f4949fb885a3ea3ba0df3ce-seat-0001"
+        },
+        {
+          "frame_id": 1243,
+          "timestamp": 240.5205,
+          "session_id": "DEV112P_f2f981e11f4949fb885a3ea3ba0df3ce-seat-0001"
+        }
+      ],
+      "released": []
+    },
+    "end_state": "in_use",
+    "end_release_remaining_s": null
+  },
+  "candidate": {
+    "algorithm_version": "M1 v1.2.1 + online v0.1",
+    "parameter_version": "41f8a9e6+online-v0.1",
+    "milestones": {
+      "idle": [
+        {
+          "frame_id": 120,
+          "timestamp": 23.22,
+          "session_id": ""
+        }
+      ],
+      "in_use": [
+        {
+          "frame_id": 183,
+          "timestamp": 35.4105,
+          "session_id": "DEV112P_f2f981e11f4949fb885a3ea3ba0df3ce-seat-0001"
+        }
+      ],
+      "leave_wait": [
+        {
+          "frame_id": 743,
+          "timestamp": 143.7705,
+          "session_id": "DEV112P_f2f981e11f4949fb885a3ea3ba0df3ce-seat-0001"
+        },
+        {
+          "frame_id": 1164,
+          "timestamp": 225.234,
+          "session_id": "DEV112P_f2f981e11f4949fb885a3ea3ba0df3ce-seat-0001"
+        }
+      ],
+      "returned": [
+        {
+          "frame_id": 798,
+          "timestamp": 154.413,
+          "session_id": "DEV112P_f2f981e11f4949fb885a3ea3ba0df3ce-seat-0001"
+        },
+        {
+          "frame_id": 1251,
+          "timestamp": 242.0685,
+          "session_id": "DEV112P_f2f981e11f4949fb885a3ea3ba0df3ce-seat-0001"
+        }
+      ],
+      "released": []
+    },
+    "end_state": "in_use",
+    "end_release_remaining_s": null
+  }
+}

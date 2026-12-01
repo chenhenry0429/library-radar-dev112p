@@ -1,0 +1,125 @@
+{
+  "recording_id": "DEV112P_611b8499ade9402c8ad9e69ff898e02d",
+  "source_kind": "measured",
+  "state_machine_version": "offline-A-1.0.0",
+  "time_basis": "nominal_frame_period",
+  "time_scope": "recorded frame time; EOF does not advance timers",
+  "compared_frames": 915,
+  "last_frame_id": 914,
+  "baseline_input_frames": 923,
+  "candidate_input_frames": 923,
+  "config": {
+    "presence_confirm_s": 2.0,
+    "absence_confirm_s": 3.0,
+    "release_wait_s": 60.0,
+    "posture_confirm_s": 2.0,
+    "remind_after_s": 10.0,
+    "reference_reset_s": 3.0,
+    "unknown_clear_s": 3.0,
+    "cooldown_s": 60.0,
+    "review_after_s": 30.0,
+    "data_gap_s": 2.0,
+    "presence_confidence_min": 0.6,
+    "posture_confidence_min": 0.6
+  },
+  "inputs": {
+    "meta": {
+      "file": "DEV112P_611b8499ade9402c8ad9e69ff898e02d_meta.json",
+      "sha256": "2016a376dbd6919a7c7e83765437e57e1b6231991c88b54181c585ade2c34e04"
+    },
+    "baseline": {
+      "file": "DEV112P_611b8499ade9402c8ad9e69ff898e02d_result.csv",
+      "sha256": "708c0b34dc20248d06413f8f263426fcb7c043d27282297294ccdd10577e6f24"
+    },
+    "baseline_algorithm": {
+      "file": "DEV112P_611b8499ade9402c8ad9e69ff898e02d_algorithm_online.json",
+      "sha256": "27489ebcb5552218d6b39fdadb1b7afe18255f34ce17b10b3508522b2111955b"
+    },
+    "candidate": {
+      "file": "DEV112P_611b8499ade9402c8ad9e69ff898e02d_result.csv",
+      "sha256": "db094a957f19e4dac0c73ab05f8e952d4c18c895d45ab89a255269005e7d9ddb"
+    },
+    "candidate_algorithm": {
+      "file": "DEV112P_611b8499ade9402c8ad9e69ff898e02d_algorithm_online.json",
+      "sha256": "e5e179c24834e1f31beb05d3630e96e30db92b3ebac4dd2516c5ae6bf8a549e2"
+    },
+    "config": {
+      "file": "A_field_snapshot.json",
+      "sha256": "a02d67593f8d55b250b495155e59b950e180069fcfbbf336d54c4a9881b7a532"
+    }
+  },
+  "baseline": {
+    "algorithm_version": "M1 v1.2.1 + online v0.1",
+    "parameter_version": "05ad3a34+online-v0.1",
+    "milestones": {
+      "idle": [
+        {
+          "frame_id": 120,
+          "timestamp": 23.22,
+          "session_id": ""
+        }
+      ],
+      "in_use": [
+        {
+          "frame_id": 220,
+          "timestamp": 42.57,
+          "session_id": "DEV112P_611b8499ade9402c8ad9e69ff898e02d-seat-0001"
+        }
+      ],
+      "leave_wait": [
+        {
+          "frame_id": 557,
+          "timestamp": 107.7795,
+          "session_id": "DEV112P_611b8499ade9402c8ad9e69ff898e02d-seat-0001"
+        }
+      ],
+      "returned": [],
+      "released": [
+        {
+          "frame_id": 868,
+          "timestamp": 167.958,
+          "session_id": "DEV112P_611b8499ade9402c8ad9e69ff898e02d-seat-0001"
+        }
+      ]
+    },
+    "end_state": "released",
+    "end_release_remaining_s": null
+  },
+  "candidate": {
+    "algorithm_version": "M1 v1.2.1 + online v0.1",
+    "parameter_version": "41f8a9e6+online-v0.1",
+    "milestones": {
+      "idle": [
+        {
+          "frame_id": 120,
+          "timestamp": 23.22,
+          "session_id": ""
+        }
+      ],
+      "in_use": [
+        {
+          "frame_id": 228,
+          "timestamp": 44.118,
+          "session_id": "DEV112P_611b8499ade9402c8ad9e69ff898e02d-seat-0001"
+        }
+      ],
+      "leave_wait": [
+        {
+          "frame_id": 557,
+          "timestamp": 107.7795,
+          "session_id": "DEV112P_611b8499ade9402c8ad9e69ff898e02d-seat-0001"
+        }
+      ],
+      "returned": [],
+      "released": [
+        {
+          "frame_id": 868,
+          "timestamp": 167.958,
+          "session_id": "DEV112P_611b8499ade9402c8ad9e69ff898e02d-seat-0001"
+        }
+      ]
+    },
+    "end_state": "released",
+    "end_release_remaining_s": null
+  }
+}

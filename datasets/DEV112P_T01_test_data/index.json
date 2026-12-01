@@ -3,7 +3,7 @@
   "archive_version": 1,
   "new_replay_code_commit": "d58edc8",
   "new_replay_algorithm_source": "9c34389",
-  "recording_count": 26,
+  "recording_count": 27,
   "recordings": [
     {
       "recording_id": "T01_P01_R01",
@@ -294,6 +294,19 @@
       "uniform_replay": "live/T01_20261201_095645/replay/DEV112P_6fccc98249ea4bfe8029abaebfed849e_result.csv",
       "A_live_frame_count": 1289,
       "c_m1_parity": "live/T01_20261201_095645/c_input/T01_20261201_095645_parity_raw.npz"
+    },
+    {
+      "recording_id": "DEV112P_611b8499ade9402c8ad9e69ff898e02d",
+      "path": "live/T01_20261201_101104",
+      "frame_groups": 923,
+      "actual_action_mark_count": 0,
+      "source_dat_sha256": "317dce99c61fb65c35c72d9e7bd2086d4b49eaa985c7ab95af3557b4cedc2c72",
+      "description": "6b9e1fb 真机复验第二轮，倒计时完整走完并释放，现场回座有待标注",
+      "group": "live",
+      "scenario": "return_during_countdown_observation_pending",
+      "uniform_replay": "live/T01_20261201_101104/replay/DEV112P_611b8499ade9402c8ad9e69ff898e02d_result.csv",
+      "A_live_frame_count": 915,
+      "c_m1_parity": "live/T01_20261201_101104/c_input/T01_20261201_101104_parity_raw.npz"
     }
   ]
 }

@@ -197,8 +197,13 @@
     "raw_npz_sha256": "c48a07813b07e65ac10c1a0d7a41593d803fa6fcc96affa53d2b4a18841d459c"
   },
   "annotation": {
-    "actual_action_timestamps_available": false,
-    "stopwatch_events": [],
+    "actual_action_timestamps_available": true,
+    "stopwatch_events": [
+      {
+        "time_s": 32.47,
+        "event": "椅子移动完成（动作定位点）"
+      }
+    ],
     "stopwatch_origin": "operator clicked Start",
     "plan_is_ground_truth": false
   },

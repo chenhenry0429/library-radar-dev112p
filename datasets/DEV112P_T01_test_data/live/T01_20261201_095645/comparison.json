@@ -1,0 +1,147 @@
+{
+  "recording_id": "DEV112P_6fccc98249ea4bfe8029abaebfed849e",
+  "source_kind": "measured",
+  "state_machine_version": "offline-A-1.0.0",
+  "time_basis": "nominal_frame_period",
+  "time_scope": "recorded frame time; EOF does not advance timers",
+  "compared_frames": 1289,
+  "last_frame_id": 1288,
+  "baseline_input_frames": 1297,
+  "candidate_input_frames": 1297,
+  "config": {
+    "presence_confirm_s": 2.0,
+    "absence_confirm_s": 3.0,
+    "release_wait_s": 60.0,
+    "posture_confirm_s": 2.0,
+    "remind_after_s": 10.0,
+    "reference_reset_s": 3.0,
+    "unknown_clear_s": 3.0,
+    "cooldown_s": 60.0,
+    "review_after_s": 30.0,
+    "data_gap_s": 2.0,
+    "presence_confidence_min": 0.6,
+    "posture_confidence_min": 0.6
+  },
+  "inputs": {
+    "meta": {
+      "file": "DEV112P_6fccc98249ea4bfe8029abaebfed849e_meta.json",
+      "sha256": "f544fa649ad3f86ef78b8fd388e25c38aa3bcb24f06cdfb105bb379b1a909c8a"
+    },
+    "baseline": {
+      "file": "DEV112P_6fccc98249ea4bfe8029abaebfed849e_result.csv",
+      "sha256": "7a65aaf785642a5b1a0b2163f4b941235a811a3c40c72906680efd616fd12316"
+    },
+    "baseline_algorithm": {
+      "file": "DEV112P_6fccc98249ea4bfe8029abaebfed849e_algorithm_online.json",
+      "sha256": "b25bec953f38b1a25784e027e76a09b9ef29519cad774f4f1aa40ed49e7f781e"
+    },
+    "candidate": {
+      "file": "DEV112P_6fccc98249ea4bfe8029abaebfed849e_result.csv",
+      "sha256": "ebe2f897478a9e003737725cec89285b0e8a9be6c98f17ef12cfbf0df50b1da1"
+    },
+    "candidate_algorithm": {
+      "file": "DEV112P_6fccc98249ea4bfe8029abaebfed849e_algorithm_online.json",
+      "sha256": "793246463a40fb73f7b83e74b559c88703ae3c4f806e6a880781c53446b555a2"
+    },
+    "config": {
+      "file": "A_field_snapshot.json",
+      "sha256": "65982832096f7b5a3ecf850aae9314d32b00127ceb99e15e98dc0b4c21713c9c"
+    }
+  },
+  "baseline": {
+    "algorithm_version": "M1 v1.2.1 + online v0.1",
+    "parameter_version": "05ad3a34+online-v0.1",
+    "milestones": {
+      "idle": [
+        {
+          "frame_id": 132,
+          "timestamp": 25.542,
+          "session_id": ""
+        }
+      ],
+      "in_use": [
+        {
+          "frame_id": 191,
+          "timestamp": 36.9585,
+          "session_id": "DEV112P_6fccc98249ea4bfe8029abaebfed849e-seat-0001"
+        }
+      ],
+      "leave_wait": [
+        {
+          "frame_id": 780,
+          "timestamp": 150.93,
+          "session_id": "DEV112P_6fccc98249ea4bfe8029abaebfed849e-seat-0001"
+        },
+        {
+          "frame_id": 912,
+          "timestamp": 176.472,
+          "session_id": "DEV112P_6fccc98249ea4bfe8029abaebfed849e-seat-0001"
+        }
+      ],
+      "returned": [
+        {
+          "frame_id": 832,
+          "timestamp": 160.99200000000002,
+          "session_id": "DEV112P_6fccc98249ea4bfe8029abaebfed849e-seat-0001"
+        }
+      ],
+      "released": [
+        {
+          "frame_id": 1223,
+          "timestamp": 236.6505,
+          "session_id": "DEV112P_6fccc98249ea4bfe8029abaebfed849e-seat-0001"
+        }
+      ]
+    },
+    "end_state": "released",
+    "end_release_remaining_s": null
+  },
+  "candidate": {
+    "algorithm_version": "M1 v1.2.1 + online v0.1",
+    "parameter_version": "41f8a9e6+online-v0.1",
+    "milestones": {
+      "idle": [
+        {
+          "frame_id": 120,
+          "timestamp": 23.22,
+          "session_id": ""
+        }
+      ],
+      "in_use": [
+        {
+          "frame_id": 199,
+          "timestamp": 38.5065,
+          "session_id": "DEV112P_6fccc98249ea4bfe8029abaebfed849e-seat-0001"
+        }
+      ],
+      "leave_wait": [
+        {
+          "frame_id": 780,
+          "timestamp": 150.93,
+          "session_id": "DEV112P_6fccc98249ea4bfe8029abaebfed849e-seat-0001"
+        },
+        {
+          "frame_id": 912,
+          "timestamp": 176.472,
+          "session_id": "DEV112P_6fccc98249ea4bfe8029abaebfed849e-seat-0001"
+        }
+      ],
+      "returned": [
+        {
+          "frame_id": 840,
+          "timestamp": 162.54,
+          "session_id": "DEV112P_6fccc98249ea4bfe8029abaebfed849e-seat-0001"
+        }
+      ],
+      "released": [
+        {
+          "frame_id": 1223,
+          "timestamp": 236.6505,
+          "session_id": "DEV112P_6fccc98249ea4bfe8029abaebfed849e-seat-0001"
+        }
+      ]
+    },
+    "end_state": "released",
+    "end_release_remaining_s": null
+  }
+}

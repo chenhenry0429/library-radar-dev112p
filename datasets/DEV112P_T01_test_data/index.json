@@ -3,7 +3,7 @@
   "archive_version": 1,
   "new_replay_code_commit": "d58edc8",
   "new_replay_algorithm_source": "9c34389",
-  "recording_count": 25,
+  "recording_count": 26,
   "recordings": [
     {
       "recording_id": "T01_P01_R01",
@@ -281,6 +281,19 @@
       "uniform_replay": "live/T01_20261126_202237/replay/DEV112P_7121d13fc4134c02bd4f8d3bc8095e5e_result.csv",
       "A_live_frame_count": 907,
       "c_m1_parity": "live/T01_20261126_202237/c_input/T01_20261126_202237_parity_raw.npz"
+    },
+    {
+      "recording_id": "DEV112P_6fccc98249ea4bfe8029abaebfed849e",
+      "path": "live/T01_20261201_095645",
+      "frame_groups": 1297,
+      "actual_action_mark_count": 2,
+      "source_dat_sha256": "8619aa57517aabfa4125bf7e85d8c54be80e028555b7c961378b6bb057f4a79e",
+      "description": "6b9e1fb 真机复验第一轮，桌边无人时倒计时误取消，第二次倒计时结束后释放",
+      "group": "live",
+      "scenario": "unoccupied_false_countdown_cancel_then_release",
+      "uniform_replay": "live/T01_20261201_095645/replay/DEV112P_6fccc98249ea4bfe8029abaebfed849e_result.csv",
+      "A_live_frame_count": 1289,
+      "c_m1_parity": "live/T01_20261201_095645/c_input/T01_20261201_095645_parity_raw.npz"
     }
   ]
 }

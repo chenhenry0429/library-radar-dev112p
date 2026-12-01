@@ -1,0 +1,129 @@
+{
+  "recording_id": "DEV112P_611b8499ade9402c8ad9e69ff898e02d",
+  "test_date_local": "2026-12-01",
+  "seat_id": "T01",
+  "planned_radar_to_seated_chest_cm": 20,
+  "label": "倒计时中真人回座计划轮",
+  "scenario": "return_during_countdown_observation_pending",
+  "description": "6b9e1fb 真机复验第二轮，倒计时完整走完并释放，现场回座有待标注",
+  "observations": [
+    {
+      "kind": "action",
+      "event": "坐稳"
+    },
+    {
+      "kind": "action",
+      "event": "实际走远"
+    },
+    {
+      "kind": "page",
+      "event": "开始倒计时"
+    },
+    {
+      "kind": "action",
+      "event": "回座坐稳"
+    },
+    {
+      "kind": "page",
+      "event": "释放"
+    },
+    {
+      "kind": "action",
+      "event": "停止检测"
+    }
+  ],
+  "notes": [
+    "A 第 557 帧开启倒计时，第 868 帧确认释放，未记录取消倒计时",
+    "C 自第 541 帧判空后未再报有人",
+    "是否实际在倒计时内回座需以现场记录核对"
+  ],
+  "radar_source_time_basis": "nominal_device_counter",
+  "radar_evidence": {
+    "recording_id": "DEV112P_611b8499ade9402c8ad9e69ff898e02d",
+    "source_dat_sha256": "317dce99c61fb65c35c72d9e7bd2086d4b49eaa985c7ab95af3557b4cedc2c72",
+    "matching_onelab_folder": "2026_12_01_10_11_04",
+    "live_rows_exact": true,
+    "A_live_replay_match": true,
+    "B_frames": 923,
+    "A_accepted": 915,
+    "C_transitions": [
+      {
+        "frame": 217,
+        "s": 41.9895,
+        "presence": 1
+      },
+      {
+        "frame": 541,
+        "s": 104.68350000000001,
+        "presence": 0
+      }
+    ],
+    "A_milestones": {
+      "baseline": {
+        "idle": [
+          {
+            "frame_id": 120,
+            "timestamp": 23.22,
+            "session_id": ""
+          }
+        ],
+        "in_use": [
+          {
+            "frame_id": 220,
+            "timestamp": 42.57,
+            "session_id": "DEV112P_611b8499ade9402c8ad9e69ff898e02d-seat-0001"
+          }
+        ],
+        "leave_wait": [
+          {
+            "frame_id": 557,
+            "timestamp": 107.7795,
+            "session_id": "DEV112P_611b8499ade9402c8ad9e69ff898e02d-seat-0001"
+          }
+        ],
+        "returned": [],
+        "released": [
+          {
+            "frame_id": 868,
+            "timestamp": 167.958,
+            "session_id": "DEV112P_611b8499ade9402c8ad9e69ff898e02d-seat-0001"
+          }
+        ]
+      },
+      "candidate": {
+        "idle": [
+          {
+            "frame_id": 120,
+            "timestamp": 23.22,
+            "session_id": ""
+          }
+        ],
+        "in_use": [
+          {
+            "frame_id": 228,
+            "timestamp": 44.118,
+            "session_id": "DEV112P_611b8499ade9402c8ad9e69ff898e02d-seat-0001"
+          }
+        ],
+        "leave_wait": [
+          {
+            "frame_id": 557,
+            "timestamp": 107.7795,
+            "session_id": "DEV112P_611b8499ade9402c8ad9e69ff898e02d-seat-0001"
+          }
+        ],
+        "returned": [],
+        "released": [
+          {
+            "frame_id": 868,
+            "timestamp": 167.958,
+            "session_id": "DEV112P_611b8499ade9402c8ad9e69ff898e02d-seat-0001"
+          }
+        ]
+      }
+    }
+  },
+  "stopwatch_to_radar_offset_s": null,
+  "candidate_commit": "6b9e1fb",
+  "baseline_commit": "9c34389"
+}

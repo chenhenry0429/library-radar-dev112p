@@ -3,7 +3,7 @@
   "archive_version": 1,
   "new_replay_code_commit": "d58edc8",
   "new_replay_algorithm_source": "9c34389",
-  "recording_count": 27,
+  "recording_count": 29,
   "recordings": [
     {
       "recording_id": "T01_P01_R01",
@@ -307,6 +307,32 @@
       "uniform_replay": "live/T01_20261201_101104/replay/DEV112P_611b8499ade9402c8ad9e69ff898e02d_result.csv",
       "A_live_frame_count": 915,
       "c_m1_parity": "live/T01_20261201_101104/c_input/T01_20261201_101104_parity_raw.npz"
+    },
+    {
+      "recording_id": "DEV112P_b13f794955a6495a8c52cfa6de48eaef",
+      "path": "live/T01_20261201_110245",
+      "frame_groups": 1380,
+      "actual_action_mark_count": 3,
+      "source_dat_sha256": "2ab4a127168eb50925f181eb54697326195db30e42ae042975f31d7a9b2698b2",
+      "description": "正面真人回座取消倒计时，第二次走远后无人回座时仍误报有人",
+      "group": "live",
+      "scenario": "front_return_confirmed_then_unoccupied_false_occupancy",
+      "uniform_replay": "live/T01_20261201_110245/replay/DEV112P_b13f794955a6495a8c52cfa6de48eaef_result.csv",
+      "A_live_frame_count": 1371,
+      "c_m1_parity": "live/T01_20261201_110245/c_input/T01_20261201_110245_parity_raw.npz"
+    },
+    {
+      "recording_id": "DEV112P_8d0cc9d41dfd4d0a8f7556b36eddd54d",
+      "path": "live/T01_20261201_111126",
+      "frame_groups": 319,
+      "actual_action_mark_count": 0,
+      "source_dat_sha256": "8db41ff38043406d7ea70fafd0463a289dda60876053053fd2e004819be9b1ab",
+      "description": "椅子移动对照，A 从空座转为占用，现场动作与人员位置待补",
+      "group": "live",
+      "scenario": "chair_only_control_observation_pending",
+      "uniform_replay": "live/T01_20261201_111126/replay/DEV112P_8d0cc9d41dfd4d0a8f7556b36eddd54d_result.csv",
+      "A_live_frame_count": 311,
+      "c_m1_parity": "live/T01_20261201_111126/c_input/T01_20261201_111126_parity_raw.npz"
     }
   ]
 }

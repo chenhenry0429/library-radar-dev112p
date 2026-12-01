@@ -1,0 +1,47 @@
+{
+  "recording_id": "T01_20261201_110245_parity",
+  "seat_id": "T01",
+  "data_level": "1dfft",
+  "radar_config": {
+    "nominal_frame_period_s": 0.1935,
+    "tx_polling": 1,
+    "range_bin_distance_m": null
+  },
+  "installation": {
+    "region_bins": [
+      1,
+      3
+    ],
+    "main_bin": 2
+  },
+  "timestamp_unit": "seconds",
+  "timestamp_origin": "recording_start",
+  "timestamp_source": "nominal_device_counter",
+  "replay": true,
+  "schema_version": "1.0",
+  "source_kind": "measured",
+  "raw_shape": [
+    1380,
+    2,
+    8
+  ],
+  "raw_dtype": "complex64",
+  "axis_order": [
+    "frame",
+    "chirp_parity",
+    "range_bin"
+  ],
+  "shape_scope": "recording",
+  "session_frame_count": 1380,
+  "source_recording_id": "DEV112P_b13f794955a6495a8c52cfa6de48eaef",
+  "capture_start": "2026-12-01T11:02:45+08:00",
+  "capture_start_source": "ONELAB recording directory timestamp",
+  "projection": {
+    "chip": 1,
+    "rx": 0,
+    "chirp_parity": [
+      "even",
+      "odd"
+    ]
+  }
+}

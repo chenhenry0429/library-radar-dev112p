@@ -3,9 +3,9 @@
   "test_date_local": "2026-12-01",
   "seat_id": "T01",
   "planned_radar_to_seated_chest_cm": 20,
-  "label": "倒计时中真人回座计划轮",
-  "scenario": "return_during_countdown_observation_pending",
-  "description": "6b9e1fb 真机复验第二轮，倒计时完整走完并释放，现场回座有待标注",
+  "label": "持续空座释放对照",
+  "scenario": "unoccupied_countdown_completed_control",
+  "description": "6b9e1fb 真机复验第二轮，倒计时期间无人回座，持续空座后正常释放",
   "observations": [
     {
       "kind": "action",
@@ -21,7 +21,8 @@
     },
     {
       "kind": "action",
-      "event": "回座坐稳"
+      "event": "回座坐稳",
+      "status": "not_observed_before_countdown_end"
     },
     {
       "kind": "page",
@@ -35,7 +36,7 @@
   "notes": [
     "A 第 557 帧开启倒计时，第 868 帧确认释放，未记录取消倒计时",
     "C 自第 541 帧判空后未再报有人",
-    "是否实际在倒计时内回座需以现场记录核对"
+    "B/D 确认倒计时结束前没有坐回目标座。本轮用作持续空座释放对照。"
   ],
   "radar_source_time_basis": "nominal_device_counter",
   "radar_evidence": {
@@ -125,5 +126,11 @@
   },
   "stopwatch_to_radar_offset_s": null,
   "candidate_commit": "6b9e1fb",
-  "baseline_commit": "9c34389"
+  "baseline_commit": "9c34389",
+  "return_before_countdown_end": false,
+  "later_field_confirmation": {
+    "returned_before_countdown_end": false,
+    "return_seated_stopwatch_s": null,
+    "source": "现场人员补记"
+  }
 }

@@ -65,7 +65,8 @@
   "notes": [
     "首次倒计时取消时，现场确认桌边无人且桌椅未动",
     "旧版与最终候选的同录制回放均复现取消",
-    "第二次开始倒计时后座位最终释放"
+    "第二次开始倒计时后座位最终释放",
+    "B/D 补记，第 829 帧对应时段前后没有人靠近。桌面物品和椅子在这一时段是否移动未补充，页面取消时桌椅未动。"
   ],
   "radar_source_time_basis": "nominal_device_counter",
   "radar_evidence": {
@@ -192,5 +193,12 @@
     "walk_away_to_first_countdown": 69.36,
     "first_countdown_to_false_cancel": 10.1,
     "walk_away_to_release": 156.22
+  },
+  "later_field_confirmation": {
+    "frame_of_interest": 829,
+    "person_approached": false,
+    "chair_movement_around_frame": "unknown",
+    "desktop_item_movement_around_frame": "unknown",
+    "source": "现场人员补记"
   }
 }

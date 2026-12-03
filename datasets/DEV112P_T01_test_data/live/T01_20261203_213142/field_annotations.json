@@ -34,6 +34,11 @@
       "kind": "action",
       "event": "书本放回完成",
       "stopwatch_s": 65.76
+    },
+    {
+      "kind": "page",
+      "event": "现场看到离座倒计时开始",
+      "stopwatch_s": 107.39
     }
   ],
   "notes": [

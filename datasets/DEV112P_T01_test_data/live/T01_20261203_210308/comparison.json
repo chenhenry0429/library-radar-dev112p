@@ -1,0 +1,89 @@
+{
+  "recording_id": "DEV112P_3215c619471f4b4fbd899ec45b1bac38",
+  "source_kind": "measured",
+  "state_machine_version": "offline-A-1.0.0",
+  "time_basis": "nominal_frame_period",
+  "time_scope": "recorded frame time; EOF does not advance timers",
+  "compared_frames": 478,
+  "last_frame_id": 477,
+  "baseline_input_frames": 493,
+  "candidate_input_frames": 493,
+  "config": {
+    "presence_confirm_s": 2.0,
+    "absence_confirm_s": 3.0,
+    "release_wait_s": 60.0,
+    "posture_confirm_s": 2.0,
+    "remind_after_s": 10.0,
+    "reference_reset_s": 3.0,
+    "unknown_clear_s": 3.0,
+    "cooldown_s": 60.0,
+    "review_after_s": 30.0,
+    "data_gap_s": 2.0,
+    "presence_confidence_min": 0.6,
+    "posture_confidence_min": 0.6
+  },
+  "inputs": {
+    "meta": {
+      "file": "DEV112P_3215c619471f4b4fbd899ec45b1bac38_meta.json",
+      "sha256": "b47641eefc41e28c4204cf3d6073d1535dabcf7c00b518b3339bd7d87f78bcd5"
+    },
+    "baseline": {
+      "file": "DEV112P_3215c619471f4b4fbd899ec45b1bac38_result.csv",
+      "sha256": "f6f66271de119ab6380dd65ede80ffe82ec85677fd4ea741c0478eae0c2282f7"
+    },
+    "baseline_algorithm": {
+      "file": "DEV112P_3215c619471f4b4fbd899ec45b1bac38_algorithm_online.json",
+      "sha256": "46187fafa2ddcea194df822b51443522b99aa36452d9bf3bcea445b841161b68"
+    },
+    "candidate": {
+      "file": "DEV112P_3215c619471f4b4fbd899ec45b1bac38_result.csv",
+      "sha256": "23e41a71a6e7797bd0f4da81b353418a1b3fabec89c589b56492891fc8621fa8"
+    },
+    "candidate_algorithm": {
+      "file": "DEV112P_3215c619471f4b4fbd899ec45b1bac38_algorithm_online.json",
+      "sha256": "eed5c4ec01414f105f55b73e43ec0f3daf1b6f2b49873a4c2d853f26929ec1ba"
+    },
+    "config": {
+      "file": "A_field_snapshot.json",
+      "sha256": "2dca690724a0cfc582b29365737845ce4188f9542027dede85a289af32171ded"
+    }
+  },
+  "baseline": {
+    "algorithm_version": "M1 v1.2.1 + online v0.1",
+    "parameter_version": "05ad3a34+online-v0.1",
+    "milestones": {
+      "idle": [
+        {
+          "frame_id": 120,
+          "timestamp": 23.22,
+          "session_id": ""
+        }
+      ],
+      "in_use": [],
+      "leave_wait": [],
+      "returned": [],
+      "released": []
+    },
+    "end_state": "idle",
+    "end_release_remaining_s": null
+  },
+  "candidate": {
+    "algorithm_version": "M1 v1.2.1 + online v0.1",
+    "parameter_version": "41f8a9e6+online-v0.1",
+    "milestones": {
+      "idle": [
+        {
+          "frame_id": 120,
+          "timestamp": 23.22,
+          "session_id": ""
+        }
+      ],
+      "in_use": [],
+      "leave_wait": [],
+      "returned": [],
+      "released": []
+    },
+    "end_state": "idle",
+    "end_release_remaining_s": null
+  }
+}

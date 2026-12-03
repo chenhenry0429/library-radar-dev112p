@@ -3,7 +3,7 @@
   "archive_version": 1,
   "new_replay_code_commit": "d58edc8",
   "new_replay_algorithm_source": "9c34389",
-  "recording_count": 32,
+  "recording_count": 33,
   "recordings": [
     {
       "recording_id": "T01_P01_R01",
@@ -372,6 +372,19 @@
       "uniform_replay": "live/T01_20261203_205106/replay/DEV112P_1275c555437f4e77b177ebe7406d2d10_result.csv",
       "A_live_frame_count": 600,
       "c_m1_parity": "live/T01_20261203_205106/c_input/T01_20261203_205106_parity_raw.npz"
+    },
+    {
+      "recording_id": "DEV112P_3215c619471f4b4fbd899ec45b1bac38",
+      "path": "live/T01_20261203_210308",
+      "frame_groups": 493,
+      "actual_action_mark_count": 2,
+      "source_dat_sha256": "2292f6d1ddcf0c7d793b63a8b9055d2bc1ec4738d3c78e1bef596a27a43b8bf4",
+      "description": "先后拿走两件桌面物品，页面确认空座后保持到停录",
+      "group": "live",
+      "scenario": "sequential_desktop_item_removal_empty",
+      "uniform_replay": "live/T01_20261203_210308/replay/DEV112P_3215c619471f4b4fbd899ec45b1bac38_result.csv",
+      "A_live_frame_count": 478,
+      "c_m1_parity": "live/T01_20261203_210308/c_input/T01_20261203_210308_parity_raw.npz"
     }
   ]
 }

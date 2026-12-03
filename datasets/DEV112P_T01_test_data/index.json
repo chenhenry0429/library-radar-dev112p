@@ -3,7 +3,7 @@
   "archive_version": 1,
   "new_replay_code_commit": "d58edc8",
   "new_replay_algorithm_source": "9c34389",
-  "recording_count": 31,
+  "recording_count": 32,
   "recordings": [
     {
       "recording_id": "T01_P01_R01",
@@ -359,6 +359,19 @@
       "uniform_replay": "live/T01_20261201_115409/replay/DEV112P_cd4525758f984b00a784fadc40469d27_result.csv",
       "A_live_frame_count": 805,
       "c_m1_parity": "live/T01_20261201_115409/c_input/T01_20261201_115409_parity_raw.npz"
+    },
+    {
+      "recording_id": "DEV112P_1275c555437f4e77b177ebe7406d2d10",
+      "path": "live/T01_20261203_205106",
+      "frame_groups": 615,
+      "actual_action_mark_count": 0,
+      "source_dat_sha256": "b13bbf587bc1f5064e0198fcc9418dd3c1b39aa8fccc214bfa908160143b6ec9",
+      "description": "12 月 3 日椅子对照，页面确认占用直至停录，人员位置和动作待补",
+      "group": "live",
+      "scenario": "isolated_chair_control_observation_pending",
+      "uniform_replay": "live/T01_20261203_205106/replay/DEV112P_1275c555437f4e77b177ebe7406d2d10_result.csv",
+      "A_live_frame_count": 600,
+      "c_m1_parity": "live/T01_20261203_205106/c_input/T01_20261203_205106_parity_raw.npz"
     }
   ]
 }

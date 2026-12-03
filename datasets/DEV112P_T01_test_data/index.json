@@ -3,7 +3,7 @@
   "archive_version": 1,
   "new_replay_code_commit": "d58edc8",
   "new_replay_algorithm_source": "9c34389",
-  "recording_count": 34,
+  "recording_count": 35,
   "recordings": [
     {
       "recording_id": "T01_P01_R01",
@@ -398,6 +398,19 @@
       "uniform_replay": "live/T01_20261203_213142/replay/DEV112P_3bf95b274eb1456ca013179012bdf2df_result.csv",
       "A_live_frame_count": 880,
       "c_m1_parity": "live/T01_20261203_213142/c_input/T01_20261203_213142_parity_raw.npz"
+    },
+    {
+      "recording_id": "DEV112P_4b4fce38950249a998ae7e77e44f43fa",
+      "path": "live/T01_20261203_214004",
+      "frame_groups": 675,
+      "actual_action_mark_count": 8,
+      "source_dat_sha256": "bdd8215e26f276ee14e658754ac203d2d6b1cae246db8534ee4253dd9903f31c",
+      "description": "椅子先后移再前移并分别复位，手或身体进入覆盖区，前移时页面报占用，至停录未释放",
+      "group": "live",
+      "scenario": "chair_bidirectional_movement_mixed",
+      "uniform_replay": "live/T01_20261203_214004/replay/DEV112P_4b4fce38950249a998ae7e77e44f43fa_result.csv",
+      "A_live_frame_count": 659,
+      "c_m1_parity": "live/T01_20261203_214004/c_input/T01_20261203_214004_parity_raw.npz"
     }
   ]
 }

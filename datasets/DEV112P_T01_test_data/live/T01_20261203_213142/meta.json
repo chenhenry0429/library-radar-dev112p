@@ -200,24 +200,20 @@
     "actual_action_timestamps_available": true,
     "stopwatch_events": [
       {
-        "kind": "action",
-        "event": "开始拿走书本",
-        "stopwatch_s": 34.8
+        "time_s": 34.8,
+        "event": "开始拿走书本"
       },
       {
-        "kind": "action",
-        "event": "书本拿走完成",
-        "stopwatch_s": 39.01
+        "time_s": 39.01,
+        "event": "书本拿走完成"
       },
       {
-        "kind": "action",
-        "event": "开始放回书本",
-        "stopwatch_s": 62.76
+        "time_s": 62.76,
+        "event": "开始放回书本"
       },
       {
-        "kind": "action",
-        "event": "书本放回完成",
-        "stopwatch_s": 65.76
+        "time_s": 65.76,
+        "event": "书本放回完成"
       }
     ],
     "stopwatch_origin": "operator clicked Start",

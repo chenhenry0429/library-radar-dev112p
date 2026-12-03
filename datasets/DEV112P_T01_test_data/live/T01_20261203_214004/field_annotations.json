@@ -1,0 +1,129 @@
+{
+  "recording_id": "DEV112P_4b4fce38950249a998ae7e77e44f43fa",
+  "test_date_local": "2026-12-03",
+  "seat_id": "T01",
+  "planned_radar_to_seated_chest_cm": 20,
+  "label": "椅子后移／前移与复位（混合干扰）",
+  "scenario": "chair_bidirectional_movement_mixed",
+  "description": "椅子先后移再前移并分别复位，手或身体进入覆盖区，前移时页面报占用，至停录未释放",
+  "operator_entered_radar_coverage": true,
+  "operator_coverage_observation": "D 确认移动椅子时手或身体进入覆盖区，未区分具体阶段",
+  "chair_movement_direction": "先后移、复位，再前移、复位",
+  "chair_movement_distance_cm": null,
+  "chair_back_to_radar_endpoints_cm": {
+    "backward": 80,
+    "forward": 20
+  },
+  "observations": [
+    {
+      "kind": "action",
+      "event": "开始后移",
+      "stopwatch_s": 38.71
+    },
+    {
+      "kind": "action",
+      "event": "后移到位，椅背距雷达 80 cm",
+      "stopwatch_s": 40.79
+    },
+    {
+      "kind": "action",
+      "event": "后移后开始复位",
+      "stopwatch_s": 47.2
+    },
+    {
+      "kind": "action",
+      "event": "后移后复位到位",
+      "stopwatch_s": 50.28
+    },
+    {
+      "kind": "action",
+      "event": "开始前移",
+      "stopwatch_s": 55.12
+    },
+    {
+      "kind": "page",
+      "event": "与开始前移同时观察到「有人使用」",
+      "stopwatch_s": 55.12
+    },
+    {
+      "kind": "action",
+      "event": "前移到位，椅背距雷达 20 cm",
+      "stopwatch_s": 58.43
+    },
+    {
+      "kind": "action",
+      "event": "前移后开始复位",
+      "stopwatch_s": 61.8
+    },
+    {
+      "kind": "action",
+      "event": "前移后复位到位，此后页面保持「有人使用」",
+      "stopwatch_s": 63.52
+    }
+  ],
+  "notes": [
+    "两处距离为移动到位后椅背到雷达的距离，原位距离、实际位移量未记录",
+    "D 确认移动时手或身体进入雷达覆盖，具体进入阶段未记录。本轮有两次移动和两次复位，作为混合干扰保留",
+    "候选 C 第 250 帧报占用，A 第 120 帧确认空座、第 261 帧确认占用，到停录未开始倒计时。回放与现场一致"
+  ],
+  "radar_source_time_basis": "nominal_device_counter",
+  "radar_evidence": {
+    "recording_id": "DEV112P_4b4fce38950249a998ae7e77e44f43fa",
+    "source_dat_sha256": "bdd8215e26f276ee14e658754ac203d2d6b1cae246db8534ee4253dd9903f31c",
+    "matching_onelab_folder": "2026_12_03_21_40_04",
+    "live_rows_exact": true,
+    "A_live_replay_match": true,
+    "B_frames": 675,
+    "A_accepted": 659,
+    "C_transitions": [
+      {
+        "frame": 250,
+        "s": 48.375,
+        "presence": 1
+      }
+    ],
+    "A_milestones": {
+      "baseline": {
+        "idle": [
+          {
+            "frame_id": 207,
+            "timestamp": 40.054500000000004,
+            "session_id": ""
+          }
+        ],
+        "in_use": [
+          {
+            "frame_id": 253,
+            "timestamp": 48.9555,
+            "session_id": "DEV112P_4b4fce38950249a998ae7e77e44f43fa-seat-0001"
+          }
+        ],
+        "leave_wait": [],
+        "returned": [],
+        "released": []
+      },
+      "candidate": {
+        "idle": [
+          {
+            "frame_id": 120,
+            "timestamp": 23.22,
+            "session_id": ""
+          }
+        ],
+        "in_use": [
+          {
+            "frame_id": 261,
+            "timestamp": 50.5035,
+            "session_id": "DEV112P_4b4fce38950249a998ae7e77e44f43fa-seat-0001"
+          }
+        ],
+        "leave_wait": [],
+        "returned": [],
+        "released": []
+      }
+    }
+  },
+  "stopwatch_to_radar_offset_s": null,
+  "candidate_commit": "6b9e1fb",
+  "baseline_commit": "9c34389"
+}

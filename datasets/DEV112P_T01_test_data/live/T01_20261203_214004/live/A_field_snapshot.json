@@ -1,0 +1,104 @@
+{
+  "mode": "live",
+  "source_kind": "measured",
+  "phase": "waiting",
+  "available": false,
+  "seat_id": "T01",
+  "recording_id": "DEV112P_4b4fce38950249a998ae7e77e44f43fa",
+  "algorithm_version": "M1 v1.2.1 + online v0.1",
+  "capabilities": [
+    "presence"
+  ],
+  "nominal_time": true,
+  "state": null,
+  "silence_review": false,
+  "last_frame_age_s": 3.4219999999040738,
+  "parameter_version": "41f8a9e6+online-v0.1",
+  "config": {
+    "presence_confirm_s": 2.0,
+    "absence_confirm_s": 3.0,
+    "release_wait_s": 60.0,
+    "posture_confirm_s": 2.0,
+    "remind_after_s": 10.0,
+    "reference_reset_s": 3.0,
+    "unknown_clear_s": 3.0,
+    "cooldown_s": 60.0,
+    "review_after_s": 30.0,
+    "data_gap_s": 2.0,
+    "presence_confidence_min": 0.6,
+    "posture_confidence_min": 0.6
+  },
+  "known_issues": [],
+  "evidence": null,
+  "events": [
+    {
+      "timestamp": 23.22,
+      "frame_id": 120,
+      "seat_id": "T01",
+      "session_id": "",
+      "event_type": "occupancy_change",
+      "from_state": "unknown",
+      "to_state": "idle",
+      "reason": "continuous valid absence confirmed"
+    },
+    {
+      "timestamp": 23.22,
+      "frame_id": 120,
+      "session_id": "",
+      "event_type": "confirmation_complete",
+      "reason": "占用证据已重新确认。"
+    },
+    {
+      "timestamp": 48.375,
+      "frame_id": 250,
+      "session_id": "",
+      "event_type": "confirmation_pending",
+      "reason": "占用证据待确认，暂不计入可用座位。"
+    },
+    {
+      "timestamp": 50.5035,
+      "frame_id": 261,
+      "seat_id": "T01",
+      "session_id": "DEV112P_4b4fce38950249a998ae7e77e44f43fa-seat-0001",
+      "event_type": "calibration_required",
+      "from_state": "",
+      "to_state": "uncalibrated",
+      "reason": "new confirmed seat session; reference must be acquired after this timestamp"
+    },
+    {
+      "timestamp": 50.5035,
+      "frame_id": 261,
+      "seat_id": "T01",
+      "session_id": "DEV112P_4b4fce38950249a998ae7e77e44f43fa-seat-0001",
+      "event_type": "occupancy_change",
+      "from_state": "idle",
+      "to_state": "in_use",
+      "reason": "continuous valid presence confirmed"
+    },
+    {
+      "timestamp": 50.5035,
+      "frame_id": 261,
+      "seat_id": "T01",
+      "session_id": "DEV112P_4b4fce38950249a998ae7e77e44f43fa-seat-0001",
+      "event_type": "posture_change",
+      "from_state": "not_applicable",
+      "to_state": "unknown",
+      "reason": "posture/occupancy evidence unavailable or current personal reference invalid"
+    },
+    {
+      "timestamp": 50.5035,
+      "frame_id": 261,
+      "session_id": "DEV112P_4b4fce38950249a998ae7e77e44f43fa-seat-0001",
+      "event_type": "confirmation_complete",
+      "reason": "占用证据已重新确认。"
+    },
+    {
+      "timestamp": 127.32300000000001,
+      "frame_id": 658,
+      "session_id": "DEV112P_4b4fce38950249a998ae7e77e44f43fa-seat-0001",
+      "event_type": "feed_interrupted",
+      "reason": "超过缺口阈值未收到新帧。已冻结计时，并从可用座位中排除。"
+    }
+  ],
+  "detector": "stopped"
+}

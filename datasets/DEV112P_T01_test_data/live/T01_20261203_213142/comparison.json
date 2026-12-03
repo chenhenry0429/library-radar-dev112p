@@ -1,0 +1,125 @@
+{
+  "recording_id": "DEV112P_3bf95b274eb1456ca013179012bdf2df",
+  "source_kind": "measured",
+  "state_machine_version": "offline-A-1.0.0",
+  "time_basis": "nominal_frame_period",
+  "time_scope": "recorded frame time; EOF does not advance timers",
+  "compared_frames": 880,
+  "last_frame_id": 879,
+  "baseline_input_frames": 895,
+  "candidate_input_frames": 895,
+  "config": {
+    "presence_confirm_s": 2.0,
+    "absence_confirm_s": 3.0,
+    "release_wait_s": 60.0,
+    "posture_confirm_s": 2.0,
+    "remind_after_s": 10.0,
+    "reference_reset_s": 3.0,
+    "unknown_clear_s": 3.0,
+    "cooldown_s": 60.0,
+    "review_after_s": 30.0,
+    "data_gap_s": 2.0,
+    "presence_confidence_min": 0.6,
+    "posture_confidence_min": 0.6
+  },
+  "inputs": {
+    "meta": {
+      "file": "DEV112P_3bf95b274eb1456ca013179012bdf2df_meta.json",
+      "sha256": "f93ba4fb186728fd1e319d4167b389c6ae30dc190719523966ff387b4215f885"
+    },
+    "baseline": {
+      "file": "DEV112P_3bf95b274eb1456ca013179012bdf2df_result.csv",
+      "sha256": "344b3d7505605507660fb04acb3ad0013469821e5ca7ec772f7539fa91b517f2"
+    },
+    "baseline_algorithm": {
+      "file": "DEV112P_3bf95b274eb1456ca013179012bdf2df_algorithm_online.json",
+      "sha256": "6555efbb1c66c4ef089271e503bf43222ca1f7f5e9b83113141de1a851af3875"
+    },
+    "candidate": {
+      "file": "DEV112P_3bf95b274eb1456ca013179012bdf2df_result.csv",
+      "sha256": "951fa13229e78b762b6b3103c2d11790cd7356e4d3880c757f052c1e929e883a"
+    },
+    "candidate_algorithm": {
+      "file": "DEV112P_3bf95b274eb1456ca013179012bdf2df_algorithm_online.json",
+      "sha256": "7d42f74c3b14ce1b8f0edec43e293deb77597017b65c3847068c98493353805c"
+    },
+    "config": {
+      "file": "A_field_snapshot.json",
+      "sha256": "53a62a2248f18cc9789ec5824b3060b0c819e15cc488d65224d4070cba1bbb88"
+    }
+  },
+  "baseline": {
+    "algorithm_version": "M1 v1.2.1 + online v0.1",
+    "parameter_version": "05ad3a34+online-v0.1",
+    "milestones": {
+      "idle": [
+        {
+          "frame_id": 120,
+          "timestamp": 23.22,
+          "session_id": ""
+        }
+      ],
+      "in_use": [
+        {
+          "frame_id": 189,
+          "timestamp": 36.5715,
+          "session_id": "DEV112P_3bf95b274eb1456ca013179012bdf2df-seat-0001"
+        }
+      ],
+      "leave_wait": [
+        {
+          "frame_id": 521,
+          "timestamp": 100.8135,
+          "session_id": "DEV112P_3bf95b274eb1456ca013179012bdf2df-seat-0001"
+        }
+      ],
+      "returned": [],
+      "released": [
+        {
+          "frame_id": 832,
+          "timestamp": 160.99200000000002,
+          "session_id": "DEV112P_3bf95b274eb1456ca013179012bdf2df-seat-0001"
+        }
+      ]
+    },
+    "end_state": "released",
+    "end_release_remaining_s": null
+  },
+  "candidate": {
+    "algorithm_version": "M1 v1.2.1 + online v0.1",
+    "parameter_version": "41f8a9e6+online-v0.1",
+    "milestones": {
+      "idle": [
+        {
+          "frame_id": 120,
+          "timestamp": 23.22,
+          "session_id": ""
+        }
+      ],
+      "in_use": [
+        {
+          "frame_id": 281,
+          "timestamp": 54.3735,
+          "session_id": "DEV112P_3bf95b274eb1456ca013179012bdf2df-seat-0001"
+        }
+      ],
+      "leave_wait": [
+        {
+          "frame_id": 521,
+          "timestamp": 100.8135,
+          "session_id": "DEV112P_3bf95b274eb1456ca013179012bdf2df-seat-0001"
+        }
+      ],
+      "returned": [],
+      "released": [
+        {
+          "frame_id": 832,
+          "timestamp": 160.99200000000002,
+          "session_id": "DEV112P_3bf95b274eb1456ca013179012bdf2df-seat-0001"
+        }
+      ]
+    },
+    "end_state": "released",
+    "end_release_remaining_s": null
+  }
+}

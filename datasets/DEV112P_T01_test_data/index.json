@@ -3,7 +3,7 @@
   "archive_version": 1,
   "new_replay_code_commit": "d58edc8",
   "new_replay_algorithm_source": "9c34389",
-  "recording_count": 33,
+  "recording_count": 34,
   "recordings": [
     {
       "recording_id": "T01_P01_R01",
@@ -385,6 +385,19 @@
       "uniform_replay": "live/T01_20261203_210308/replay/DEV112P_3215c619471f4b4fbd899ec45b1bac38_result.csv",
       "A_live_frame_count": 478,
       "c_m1_parity": "live/T01_20261203_210308/c_input/T01_20261203_210308_parity_raw.npz"
+    },
+    {
+      "recording_id": "DEV112P_3bf95b274eb1456ca013179012bdf2df",
+      "path": "live/T01_20261203_213142",
+      "frame_groups": 895,
+      "actual_action_mark_count": 4,
+      "source_dat_sha256": "ea6e32db62ed000dd09c750ccfcad2c4fa281c5517fa8e195322213abf61d65b",
+      "description": "座位附近书本移除后又放回，操作员手或身体进入覆盖区，页面报占用后释放",
+      "group": "live",
+      "scenario": "near_seat_book_removal_and_return_mixed",
+      "uniform_replay": "live/T01_20261203_213142/replay/DEV112P_3bf95b274eb1456ca013179012bdf2df_result.csv",
+      "A_live_frame_count": 880,
+      "c_m1_parity": "live/T01_20261203_213142/c_input/T01_20261203_213142_parity_raw.npz"
     }
   ]
 }

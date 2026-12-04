@@ -1,0 +1,106 @@
+{
+  "recording_id": "DEV112P_8d0cc9d41dfd4d0a8f7556b36eddd54d",
+  "test_date_local": "2026-12-01",
+  "seat_id": "T01",
+  "planned_radar_to_seated_chest_cm": 20,
+  "label": "椅子移动对照",
+  "scenario": "chair_movement_occupancy_operator_position_unknown",
+  "description": "椅子移动完成后 5.17 秒显示占用，操作员是否进入波束未确认",
+  "observations": [
+    {
+      "kind": "action",
+      "event": "开始移动椅子",
+      "note": "未单独计时，动作很短"
+    },
+    {
+      "kind": "action",
+      "event": "椅子移动完成",
+      "stopwatch_s": 32.47,
+      "note": "可近似定位移动时刻"
+    },
+    {
+      "kind": "page",
+      "event": "显示有人",
+      "stopwatch_s": 37.64
+    },
+    {
+      "kind": "action",
+      "event": "椅子复位"
+    },
+    {
+      "kind": "action",
+      "event": "停止检测"
+    }
+  ],
+  "notes": [
+    "现场秒表在 32.47 秒记录椅子移动完成。动作很短，可用这一读数近似定位移动发生时刻，实际开始未单独计时",
+    "37.64 秒页面显示有人，距椅子移动完成 5.17 秒",
+    "椅子方向、距离、复位时刻以及操作员身体是否进入雷达覆盖范围均未记录",
+    "C 第 157 帧报有人，A 第 168 帧确认占用。C 于第 312 帧判空，晚于 A 接收的末帧"
+  ],
+  "radar_source_time_basis": "nominal_device_counter",
+  "radar_evidence": {
+    "recording_id": "DEV112P_8d0cc9d41dfd4d0a8f7556b36eddd54d",
+    "source_dat_sha256": "8db41ff38043406d7ea70fafd0463a289dda60876053053fd2e004819be9b1ab",
+    "matching_onelab_folder": "2026_12_01_11_11_26",
+    "live_rows_exact": true,
+    "A_live_replay_match": true,
+    "B_frames": 319,
+    "A_accepted": 311,
+    "C_transitions": [
+      {
+        "frame": 157,
+        "s": 30.3795,
+        "presence": 1
+      },
+      {
+        "frame": 312,
+        "s": 60.372,
+        "presence": 0
+      }
+    ],
+    "A_milestones": {
+      "baseline": {
+        "idle": [],
+        "in_use": [
+          {
+            "frame_id": 122,
+            "timestamp": 23.607,
+            "session_id": "DEV112P_8d0cc9d41dfd4d0a8f7556b36eddd54d-seat-0001"
+          }
+        ],
+        "leave_wait": [],
+        "returned": [],
+        "released": []
+      },
+      "candidate": {
+        "idle": [
+          {
+            "frame_id": 120,
+            "timestamp": 23.22,
+            "session_id": ""
+          }
+        ],
+        "in_use": [
+          {
+            "frame_id": 168,
+            "timestamp": 32.508,
+            "session_id": "DEV112P_8d0cc9d41dfd4d0a8f7556b36eddd54d-seat-0001"
+          }
+        ],
+        "leave_wait": [],
+        "returned": [],
+        "released": []
+      }
+    }
+  },
+  "stopwatch_to_radar_offset_s": null,
+  "candidate_commit": "6b9e1fb",
+  "baseline_commit": "9c34389",
+  "stopwatch_intervals_s": {
+    "chair_move_complete_to_occupancy": 5.17
+  },
+  "chair_movement_direction": null,
+  "chair_movement_distance_cm": null,
+  "operator_entered_radar_coverage": null
+}

@@ -2,9 +2,9 @@
 
 用毫米波雷达判断图书馆自习座位是否有人、何时离座。项目先在有高隔板的自习桌上验证单个座位，后续再验证相邻座位，并探索坐姿变化提醒。
 
-**当前阶段：T01 单座实测与离线回放。** 已采集 **12 段真实录制**。首段 P01 的 **840 帧**已完成解码，基于这段录制整理的占用基线已通过 A 端本地状态机复验。真实占用识别准确率、坐姿和多座并发仍待验证。
+**截至 2026 年 12 月 12 日，T01 单座占用原型已跑通真机采集、逐帧识别和页面显示。** 数据分支已归档 **35 段雷达录制**，含正式实验、复测、试录和干扰对照。已有真机案例覆盖入座、离座倒计时、释放以及真人回座。空座误恢复仍待排查，坐姿提醒已可用模拟数据展示页面流程。
 
-[下载页面演示](https://github.com/chenhenry0429/library-radar-dev112p/archive/refs/heads/main.zip) · [看真实数据索引](https://github.com/chenhenry0429/library-radar-dev112p/blob/data/dev112p-t01-recordings/datasets/DEV112P_T01_test_data/README.md) · [读 P01 复验记录](对接事宜/2026-11-17_C占用基线v0.2_A端复验.md) · [看进度与分工](WORK_STATUS.md)
+[结项说明与实测证据](对接事宜/2026-12-12_T01单座占用原型结项说明.md) · [答辩操作与提词](对接事宜/2026-12-09_T01单座原型交付收口.md#a-的上台操作顺序) · [数据索引](https://github.com/chenhenry0429/library-radar-dev112p/blob/data/dev112p-t01-recordings/datasets/DEV112P_T01_test_data/README.md) · [成员与贡献](TEAM.md)
 
 ## 系统怎么工作
 
@@ -20,11 +20,11 @@ flowchart LR
 
 | 验证内容 | 已有结果 | 证据 |
 | --- | --- | --- |
-| **采集与解码** | 6 组正式测试、2 组短复测、1 组空椅移位对照、3 段试录。正式测试含邻座和过道干扰。 | [12 段录制及数据字典](https://github.com/chenhenry0429/library-radar-dev112p/blob/data/dev112p-t01-recordings/datasets/DEV112P_T01_test_data/README.md) |
-| **占用基线回放** | P01 离线基线在名义时间 **19.74 秒**由空座切到有人。A 端本地复验处理了 840 帧，生成时间线和事件文件。 | [C 交接说明](C_cy071210_识别算法/outputs/t01-p01/handoff/INTEGRATION_NOTES.md) · [A 复验记录](对接事宜/2026-11-17_C占用基线v0.2_A端复验.md) |
-| **识别算法** | M1、B0 已能读取实测录制并生成结果。当前 M1 在 P01 上有空座误报和静坐漏检，B0 主要提供走动等运动证据。P01 坐姿输出为未知或不适用。 | [首轮算法报告与图](C_cy071210_识别算法/outputs/t01-p01/verification_report.md) |
+| **采集与解码** | ONELAB 采集 DEV112P 的 1DFFT 数据。归档包含原始 I/Q 数据、有效 chirp 掩码、元数据和各组采集记录。 | [35 段录制及数据字典](https://github.com/chenhenry0429/library-radar-dev112p/blob/data/dev112p-t01-recordings/datasets/DEV112P_T01_test_data/README.md) |
+| **单座占用与离座** | 候选 `6b9e1fb` 已验证持续空座后倒计时释放、真人回座取消倒计时，以及空座误恢复的失败案例。三条现场录制的离线状态复跑与日志一致。 | [实测结果与逐组证据](对接事宜/2026-12-12_T01单座占用原型结项说明.md#可放进报告的验收结论) |
+| **坐姿** | P02、P04 做过前倾、回正、后靠。M2 在两组录制上输出「未知」。当前可演示提醒界面，真机分类和提醒待验收。 | [坐姿算法诊断](C_cy071210_识别算法/outputs/posture-v01/posture_v01_diagnostics.md) |
 
-P01 的切换时刻来自离线回放基线，时间按帧周期推算。该录制缺少独立动作标注，当前的复验只覆盖一次入座及后续有座状态。真实离座释放、识别准确率和实时响应需另行验收。
+P01 的 840 帧基线与首轮分析保留为早期开发证据。 [P01 A 端复验](对接事宜/2026-11-17_C占用基线v0.2_A端复验.md) · [首轮算法报告](C_cy071210_识别算法/outputs/t01-p01/verification_report.md)
 
 ## 怎么看页面演示
 
@@ -49,10 +49,9 @@ python radar_offline.py demo --output DEMO_ONLY/my_first_demo
 
 </details>
 
-## 接下来验证什么
+## 后续验证
 
-1. **单座占用**：用有秒表记录的 P02、P04 标注静坐和离座区间，检查 M1 改进前后的漏报、误报和确认延迟。
-2. **真实数据联调**：复核 NPZ 与时间线逐帧对齐，再验证实际离座和座位释放。
-3. **坐姿与多座**：单座占用通过后，独立验证坐姿变化和相邻座位串扰。
+1. **单座稳定性**。用带动作标注的样本检查空座误恢复、离座释放延迟和静坐漏检。
+2. **坐姿与多座**。按坐正、前倾、后靠的实际标注判断信号能否区分，再验证实时提醒和相邻座位串扰。
 
 [分工与待办](WORK_STATUS.md) · [成员与贡献](TEAM.md) · [项目架构](docs/architecture.md) · [共享字段](shared/README.md) · [协作说明](CONTRIBUTING.md)

@@ -1,0 +1,92 @@
+{
+  "recording_id": "DEV112P_3215c619471f4b4fbd899ec45b1bac38",
+  "test_date_local": "2026-12-03",
+  "seat_id": "T01",
+  "planned_radar_to_seated_chest_cm": 20,
+  "label": "桌面物品先后拿走对照",
+  "scenario": "sequential_desktop_item_removal_empty",
+  "description": "先后拿走两件桌面物品，页面确认空座后保持到停录",
+  "object_actions": [
+    {
+      "object_index": 1,
+      "action": "removed",
+      "stopwatch_s": 42.73,
+      "duration_upper_bound_s": 0.5
+    },
+    {
+      "object_index": 2,
+      "action": "removed",
+      "stopwatch_s": 58.13,
+      "duration_upper_bound_s": 0.5
+    }
+  ],
+  "stopwatch_timestamp_convention": "动作近乎瞬时，每次开始与完成相隔不超过 0.5 秒，各使用一个现场定位时间",
+  "operator_entered_radar_coverage": null,
+  "object_material_and_position": "未记",
+  "chair_position_observed": null,
+  "observations": [
+    {
+      "kind": "action",
+      "event": "拿走第一件物品（动作定位时刻）",
+      "stopwatch_s": 42.73
+    },
+    {
+      "kind": "action",
+      "event": "拿走第二件物品（动作定位时刻）",
+      "stopwatch_s": 58.13
+    },
+    {
+      "kind": "page",
+      "event": "开录约 30 秒后至停录持续显示空座无人",
+      "note": "约数，未单独测页面首次空座的时刻"
+    }
+  ],
+  "notes": [
+    "在同一录制中先后拿走两件物品，两次动作各不超过 0.5 秒，没有分开计起止",
+    "开录约 30 秒至停录，现场持续观察到空座无人。候选 A 日志第 120 帧确认空座，此后未发生占用迁移",
+    "原始数据保留开场全部帧。报告中的约 30 秒指现场认为开场状态稳定的观察时段",
+    "两件物品的材质、原位置、椅子位置和操作员是否进入覆盖范围未补记。波形比较分别以两次动作前的状态为参考"
+  ],
+  "radar_source_time_basis": "nominal_device_counter",
+  "radar_evidence": {
+    "recording_id": "DEV112P_3215c619471f4b4fbd899ec45b1bac38",
+    "source_dat_sha256": "2292f6d1ddcf0c7d793b63a8b9055d2bc1ec4738d3c78e1bef596a27a43b8bf4",
+    "matching_onelab_folder": "2026_12_03_21_03_08",
+    "live_rows_exact": true,
+    "A_live_replay_match": true,
+    "B_frames": 493,
+    "A_accepted": 478,
+    "C_transitions": [],
+    "A_milestones": {
+      "baseline": {
+        "idle": [
+          {
+            "frame_id": 120,
+            "timestamp": 23.22,
+            "session_id": ""
+          }
+        ],
+        "in_use": [],
+        "leave_wait": [],
+        "returned": [],
+        "released": []
+      },
+      "candidate": {
+        "idle": [
+          {
+            "frame_id": 120,
+            "timestamp": 23.22,
+            "session_id": ""
+          }
+        ],
+        "in_use": [],
+        "leave_wait": [],
+        "returned": [],
+        "released": []
+      }
+    }
+  },
+  "stopwatch_to_radar_offset_s": null,
+  "candidate_commit": "6b9e1fb",
+  "baseline_commit": "9c34389"
+}

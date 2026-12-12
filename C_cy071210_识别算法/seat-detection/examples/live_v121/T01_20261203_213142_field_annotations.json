@@ -1,0 +1,151 @@
+{
+  "recording_id": "DEV112P_3bf95b274eb1456ca013179012bdf2df",
+  "test_date_local": "2026-12-03",
+  "seat_id": "T01",
+  "planned_radar_to_seated_chest_cm": 20,
+  "label": "座位附近书本移除与放回（混合干扰）",
+  "scenario": "near_seat_book_removal_and_return_mixed",
+  "description": "座位附近书本移除后又放回，操作员手或身体进入覆盖区，页面报占用后释放",
+  "observations": [
+    {
+      "kind": "action",
+      "event": "开始拿走书本",
+      "stopwatch_s": 34.8
+    },
+    {
+      "kind": "action",
+      "event": "书本拿走完成",
+      "stopwatch_s": 39.01
+    },
+    {
+      "kind": "action",
+      "event": "开始放回书本",
+      "stopwatch_s": 62.76
+    },
+    {
+      "kind": "page",
+      "event": "放回过程中页面显示「有人使用」，确切秒数未记",
+      "stopwatch_window_s": [
+        62.76,
+        65.76
+      ]
+    },
+    {
+      "kind": "action",
+      "event": "书本放回完成",
+      "stopwatch_s": 65.76
+    },
+    {
+      "kind": "page",
+      "event": "现场看到离座倒计时开始",
+      "stopwatch_s": 107.39
+    }
+  ],
+  "notes": [
+    "物品为纸质书，现场填写尺寸 787 × 960 mm，实物尺寸待确认；原位置为雷达左上方约 15 cm。实际斜距未记",
+    "现场确认在取书时手或身体进入覆盖区；放回过程人员覆盖情况未单独确认。本轮有拿走和放回两次动作，用于混合干扰分析",
+    "A 第 120 帧确认空座，第 281 帧确认占用，第 521 帧开始倒计时，第 832 帧释放；候选 C 第 270 帧报占用，第 505 帧判空，回放与现场一致"
+  ],
+  "radar_source_time_basis": "nominal_device_counter",
+  "radar_evidence": {
+    "recording_id": "DEV112P_3bf95b274eb1456ca013179012bdf2df",
+    "source_dat_sha256": "ea6e32db62ed000dd09c750ccfcad2c4fa281c5517fa8e195322213abf61d65b",
+    "matching_onelab_folder": "2026_12_03_21_31_42",
+    "live_rows_exact": true,
+    "A_live_replay_match": true,
+    "B_frames": 895,
+    "A_accepted": 880,
+    "C_transitions": [
+      {
+        "frame": 270,
+        "s": 52.245000000000005,
+        "presence": 1
+      },
+      {
+        "frame": 505,
+        "s": 97.7175,
+        "presence": 0
+      }
+    ],
+    "A_milestones": {
+      "baseline": {
+        "idle": [
+          {
+            "frame_id": 120,
+            "timestamp": 23.22,
+            "session_id": ""
+          }
+        ],
+        "in_use": [
+          {
+            "frame_id": 189,
+            "timestamp": 36.5715,
+            "session_id": "DEV112P_3bf95b274eb1456ca013179012bdf2df-seat-0001"
+          }
+        ],
+        "leave_wait": [
+          {
+            "frame_id": 521,
+            "timestamp": 100.8135,
+            "session_id": "DEV112P_3bf95b274eb1456ca013179012bdf2df-seat-0001"
+          }
+        ],
+        "returned": [],
+        "released": [
+          {
+            "frame_id": 832,
+            "timestamp": 160.99200000000002,
+            "session_id": "DEV112P_3bf95b274eb1456ca013179012bdf2df-seat-0001"
+          }
+        ]
+      },
+      "candidate": {
+        "idle": [
+          {
+            "frame_id": 120,
+            "timestamp": 23.22,
+            "session_id": ""
+          }
+        ],
+        "in_use": [
+          {
+            "frame_id": 281,
+            "timestamp": 54.3735,
+            "session_id": "DEV112P_3bf95b274eb1456ca013179012bdf2df-seat-0001"
+          }
+        ],
+        "leave_wait": [
+          {
+            "frame_id": 521,
+            "timestamp": 100.8135,
+            "session_id": "DEV112P_3bf95b274eb1456ca013179012bdf2df-seat-0001"
+          }
+        ],
+        "returned": [],
+        "released": [
+          {
+            "frame_id": 832,
+            "timestamp": 160.99200000000002,
+            "session_id": "DEV112P_3bf95b274eb1456ca013179012bdf2df-seat-0001"
+          }
+        ]
+      }
+    }
+  },
+  "stopwatch_to_radar_offset_s": null,
+  "candidate_commit": "6b9e1fb",
+  "baseline_commit": "9c34389",
+  "operator_entered_radar_coverage": true,
+  "operator_coverage_observation": "取书时手或身体进入覆盖区，放回过程覆盖情况未单独确认",
+  "item": {
+    "name": "书本",
+    "material": "纸",
+    "reported_dimensions_mm": [
+      787,
+      960
+    ],
+    "dimension_status": "现场报告尺寸，实物尺寸待确认",
+    "position": "雷达左上方约 15 cm（现场描述）",
+    "radar_distance_cm": null
+  }
+}

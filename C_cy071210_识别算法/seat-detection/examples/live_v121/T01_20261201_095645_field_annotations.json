@@ -1,0 +1,196 @@
+{
+  "recording_id": "DEV112P_6fccc98249ea4bfe8029abaebfed849e",
+  "test_date_local": "2026-12-01",
+  "seat_id": "T01",
+  "planned_radar_to_seated_chest_cm": 20,
+  "label": "走远后持续空座",
+  "scenario": "unoccupied_false_countdown_cancel_then_release",
+  "description": "6b9e1fb 真机复验第一轮，桌边无人时倒计时误取消，第二次倒计时结束后释放",
+  "observations": [
+    {
+      "stopwatch_s": 4.77,
+      "event": "收到第一帧",
+      "kind": "system"
+    },
+    {
+      "stopwatch_s": 28.79,
+      "event": "显示空座无人",
+      "kind": "page"
+    },
+    {
+      "stopwatch_s": 38.14,
+      "event": "实际坐稳",
+      "kind": "action"
+    },
+    {
+      "stopwatch_s": 42.98,
+      "event": "显示有人",
+      "kind": "page"
+    },
+    {
+      "stopwatch_s": 87.45,
+      "event": "实际走远",
+      "kind": "action"
+    },
+    {
+      "stopwatch_s": 156.81,
+      "event": "第一次开始倒计时",
+      "kind": "page"
+    },
+    {
+      "stopwatch_s": 166.91,
+      "event": "第一次取消倒计时",
+      "kind": "page"
+    },
+    {
+      "stopwatch_s": 178.7,
+      "event": "第二次开始倒计时",
+      "kind": "page"
+    },
+    {
+      "stopwatch_s": 243.67,
+      "event": "释放",
+      "kind": "page"
+    },
+    {
+      "event": "停止检测",
+      "kind": "action"
+    }
+  ],
+  "observations_reported_after_cancellation": {
+    "person_nearby": false,
+    "chair_or_desk_moved": false,
+    "scope": "第一次倒计时取消时"
+  },
+  "notes": [
+    "首次倒计时取消时，现场确认桌边无人且桌椅未动",
+    "旧版与最终候选的同录制回放均复现取消",
+    "第二次开始倒计时后座位最终释放"
+  ],
+  "radar_source_time_basis": "nominal_device_counter",
+  "radar_evidence": {
+    "recording_id": "DEV112P_6fccc98249ea4bfe8029abaebfed849e",
+    "source_dat_sha256": "8619aa57517aabfa4125bf7e85d8c54be80e028555b7c961378b6bb057f4a79e",
+    "matching_onelab_folder": "2026_12_01_09_56_45",
+    "live_rows_exact": true,
+    "A_live_replay_match": true,
+    "B_frames": 1297,
+    "A_accepted": 1289,
+    "C_transitions": [
+      {
+        "frame": 188,
+        "s": 36.378,
+        "presence": 1
+      },
+      {
+        "frame": 764,
+        "s": 147.834,
+        "presence": 0
+      },
+      {
+        "frame": 829,
+        "s": 160.41150000000002,
+        "presence": 1
+      },
+      {
+        "frame": 896,
+        "s": 173.376,
+        "presence": 0
+      }
+    ],
+    "A_milestones": {
+      "baseline": {
+        "idle": [
+          {
+            "frame_id": 132,
+            "timestamp": 25.542,
+            "session_id": ""
+          }
+        ],
+        "in_use": [
+          {
+            "frame_id": 191,
+            "timestamp": 36.9585,
+            "session_id": "DEV112P_6fccc98249ea4bfe8029abaebfed849e-seat-0001"
+          }
+        ],
+        "leave_wait": [
+          {
+            "frame_id": 780,
+            "timestamp": 150.93,
+            "session_id": "DEV112P_6fccc98249ea4bfe8029abaebfed849e-seat-0001"
+          },
+          {
+            "frame_id": 912,
+            "timestamp": 176.472,
+            "session_id": "DEV112P_6fccc98249ea4bfe8029abaebfed849e-seat-0001"
+          }
+        ],
+        "returned": [
+          {
+            "frame_id": 832,
+            "timestamp": 160.99200000000002,
+            "session_id": "DEV112P_6fccc98249ea4bfe8029abaebfed849e-seat-0001"
+          }
+        ],
+        "released": [
+          {
+            "frame_id": 1223,
+            "timestamp": 236.6505,
+            "session_id": "DEV112P_6fccc98249ea4bfe8029abaebfed849e-seat-0001"
+          }
+        ]
+      },
+      "candidate": {
+        "idle": [
+          {
+            "frame_id": 120,
+            "timestamp": 23.22,
+            "session_id": ""
+          }
+        ],
+        "in_use": [
+          {
+            "frame_id": 199,
+            "timestamp": 38.5065,
+            "session_id": "DEV112P_6fccc98249ea4bfe8029abaebfed849e-seat-0001"
+          }
+        ],
+        "leave_wait": [
+          {
+            "frame_id": 780,
+            "timestamp": 150.93,
+            "session_id": "DEV112P_6fccc98249ea4bfe8029abaebfed849e-seat-0001"
+          },
+          {
+            "frame_id": 912,
+            "timestamp": 176.472,
+            "session_id": "DEV112P_6fccc98249ea4bfe8029abaebfed849e-seat-0001"
+          }
+        ],
+        "returned": [
+          {
+            "frame_id": 840,
+            "timestamp": 162.54,
+            "session_id": "DEV112P_6fccc98249ea4bfe8029abaebfed849e-seat-0001"
+          }
+        ],
+        "released": [
+          {
+            "frame_id": 1223,
+            "timestamp": 236.6505,
+            "session_id": "DEV112P_6fccc98249ea4bfe8029abaebfed849e-seat-0001"
+          }
+        ]
+      }
+    }
+  },
+  "stopwatch_to_radar_offset_s": null,
+  "candidate_commit": "6b9e1fb",
+  "baseline_commit": "9c34389",
+  "stopwatch_intervals_s": {
+    "walk_away_to_first_countdown": 69.36,
+    "first_countdown_to_false_cancel": 10.1,
+    "walk_away_to_release": 156.22
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "recording_id": "T01_20261213_115114_posture_calibration",
+  "source_folder": "2026_12_13_11_51_14",
+  "scenario": "posture_calibration_changed_placement",
+  "description": "变更摆位坐姿标定录制，实测几何与动作秒表待补",
+  "radar_to_upright_chest_cm": null,
+  "planned_radar_to_upright_chest_cm": 40,
+  "stopwatch_events": [],
+  "stable_windows": [],
+  "radar_source_time_basis": "nominal_device_counter",
+  "stopwatch_to_radar_offset_s": null,
+  "integrity": {
+    "frame_groups": 1230,
+    "validated_data_packets": 314788,
+    "complete_frames": 1228,
+    "partial_frame_ids": [
+      0,
+      1229
+    ],
+    "valid_packets_in_partial_frames": [
+      212,
+      208
+    ],
+    "excluded_non_fft_wrappers": 96,
+    "unparsed_source_bytes": 0,
+    "detected_counter_gap_frames_modulo_16": 0,
+    "source_dat_sha256": "fa83073f06fbebe6a3968a75d8aaa850893d816b4decadbca636836d309f4add",
+    "source_config_sha256": "b1013256059cc1695fbd4f758c8ba0beab6dcddb54c79d51d5ebc7d8252919af",
+    "raw_npz_sha256": "d7216ecef7f56a08f0077ac9cd09f37cfa54b879dc496cb009e9b4845ae201a4"
+  }
+}

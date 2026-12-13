@@ -3,7 +3,7 @@
   "archive_version": 1,
   "new_replay_code_commit": "d58edc8",
   "new_replay_algorithm_source": "9c34389",
-  "recording_count": 38,
+  "recording_count": 39,
   "recordings": [
     {
       "recording_id": "T01_P01_R01",
@@ -441,6 +441,16 @@
       "group": "retests",
       "scenario": "chair_shift_outside_coverage",
       "description": "空座移椅，记录员确认操作者的手和身体始终留在覆盖区外"
+    },
+    {
+      "recording_id": "T01_20261213_115114_posture_calibration",
+      "path": "retests/T01_20261213_115114_posture_calibration",
+      "frame_groups": 1230,
+      "actual_action_mark_count": 0,
+      "source_dat_sha256": "fa83073f06fbebe6a3968a75d8aaa850893d816b4decadbca636836d309f4add",
+      "group": "retests",
+      "scenario": "posture_calibration_changed_placement",
+      "description": "变更摆位坐姿标定录制，实测几何与动作秒表待补"
     }
   ]
 }

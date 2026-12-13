@@ -2,7 +2,9 @@
 
 用毫米波雷达判断图书馆自习座位是否有人、何时离座。项目先在有高隔板的自习桌上验证单个座位，后续再验证相邻座位，并探索坐姿变化提醒。
 
-**截至 2026 年 12 月 12 日，T01 单座占用原型已跑通真机采集、逐帧识别和页面显示。** 数据分支已归档 **35 段雷达录制**，含正式实验、复测、试录和干扰对照。已有真机案例覆盖入座、离座倒计时、释放以及真人回座。空座误恢复仍待排查，坐姿提醒已可用模拟数据展示页面流程。
+**截至 2026 年 12 月 13 日，T01 单座占用原型已跑通真机采集、逐帧识别和页面显示。** 数据分支已归档 **42 段雷达录制**，含正式实验、复测、试录和干扰对照。已有真机案例覆盖入座、离座倒计时、释放以及真人回座。空座误恢复仍待排查，坐姿提醒已可用模拟数据展示页面流程。
+
+[**下载答辩包**](deliverables/T01/outputs/T01_Demo答辩包_含视频和台词.zip) · [80 秒视频](deliverables/T01/outputs/T01_Demo_80s.mp4) · [答辩 PPT](deliverables/T01/outputs/T01单座监测_12月14日答辩版.pptx) · [版本控制与个人贡献](B_chenhenry0429_雷达与采集/版本控制与成果.md) · [公开成果目录](deliverables/T01/README.md)
 
 [结项说明与实测证据](对接事宜/2026-12-12_T01单座占用原型结项说明.md) · [答辩操作与提词](对接事宜/2026-12-09_T01单座原型交付收口.md#a-的上台操作顺序) · [数据索引](https://github.com/chenhenry0429/library-radar-dev112p/blob/data/dev112p-t01-recordings/datasets/DEV112P_T01_test_data/README.md) · [成员与贡献](TEAM.md)
 
@@ -20,9 +22,9 @@ flowchart LR
 
 | 验证内容 | 已有结果 | 证据 |
 | --- | --- | --- |
-| **采集与解码** | ONELAB 采集 DEV112P 的 1DFFT 数据。归档包含原始 I/Q 数据、有效 chirp 掩码、元数据和各组采集记录。 | [35 段录制及数据字典](https://github.com/chenhenry0429/library-radar-dev112p/blob/data/dev112p-t01-recordings/datasets/DEV112P_T01_test_data/README.md) |
+| **采集与解码** | ONELAB 采集 DEV112P 的 1DFFT 数据。归档包含原始 I/Q 数据、有效 chirp 掩码、元数据和各组采集记录。 | [42 段录制及数据字典](https://github.com/chenhenry0429/library-radar-dev112p/blob/data/dev112p-t01-recordings/datasets/DEV112P_T01_test_data/README.md) |
 | **单座占用与离座** | 候选 `6b9e1fb` 已验证持续空座后倒计时释放、真人回座取消倒计时，以及空座误恢复的失败案例。三条现场录制的离线状态复跑与日志一致。 | [实测结果与逐组证据](对接事宜/2026-12-12_T01单座占用原型结项说明.md#可放进报告的验收结论) |
-| **坐姿** | P02、P04 做过前倾、回正、后靠。M2 在两组录制上输出「未知」。当前可演示提醒界面，真机分类和提醒待验收。 | [坐姿算法诊断](C_cy071210_识别算法/outputs/posture-v01/posture_v01_diagnostics.md) |
+| **坐姿** | P02、P04 及 12 月 13 日补测包含前倾、坐正、后靠。同步复核后，三类特征仍有重叠。M2 保持「未知」，提醒界面用模拟数据演示。 | [坐姿算法诊断](C_cy071210_识别算法/outputs/posture-v01/posture_v01_diagnostics.md) · [补测与复核结论](对接事宜/2026-12-13_B-C_T01坐姿补测交接.md#组内复核结论与答辩口径) |
 
 P01 的 840 帧基线与首轮分析保留为早期开发证据。 [P01 A 端复验](对接事宜/2026-11-17_C占用基线v0.2_A端复验.md) · [首轮算法报告](C_cy071210_识别算法/outputs/t01-p01/verification_report.md)
 

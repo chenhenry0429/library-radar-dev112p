@@ -1,0 +1,60 @@
+<!doctype html><meta charset="utf-8"><title>T01 图书馆座位监测 | 离线演示</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#05080f;color:white;overflow:hidden;font:20px "Microsoft YaHei",sans-serif}
+#stage{position:absolute;width:1440px;height:810px;background:#080d18;transform-origin:top left}
+header{margin:0 80px;height:112px;display:flex;align-items:center;justify-content:space-between}
+#head{font-size:36px;letter-spacing:1px;font-weight:700}#tag{font-size:22px;color:#68ecdc}
+iframe{display:block;border:none;width:1280px;height:557px;margin:0 80px;pointer-events:none}
+#cap{position:absolute;bottom:47px;width:100%;text-align:center;font-size:31px;line-height:65px;font-weight:500}
+footer{position:absolute;left:80px;right:80px;bottom:21px;display:flex;align-items:center;gap:20px;font:16px Consolas,"Microsoft YaHei";color:#9eb3ce}
+#bar{height:4px;flex:1;background:#293850}#prog{height:100%;background:#5ae6d1}
+#go{position:absolute;inset:0;background:#070c17f5;color:#fff;border:0;font:30px "Microsoft YaHei";cursor:pointer}#go b{display:block;color:#67ead7;font-size:46px;margin:20px}#go small{display:block;color:#b2c5dd;font-size:19px;margin:25px}
+</style>
+<div id="stage"><header><div id="head"></div><div id="tag"></div></header>
+<iframe id="occ" srcdoc="OCC_DOC"></iframe><iframe id="pose" srcdoc="POSE_DOC"></iframe>
+<div id="cap"></div><footer>DEV112P　 /　 T01　 <div id="bar"><div id="prog"></div></div><div id="ts"></div></footer>
+<button id="go">图书馆座位监测<b>点击开始 80 秒彩排</b><small>空格暂停或继续　　左右键跳转 5 秒　　R 从头播放　　F11 全屏</small></button>
+</div>
+<script>
+const by=id=>document.getElementById(id);
+function fit(){const s=Math.min(innerWidth/1440,innerHeight/810);Object.assign(by('stage').style,{transform:'scale('+s+')',left:(innerWidth-1440*s)/2+'px',top:(innerHeight-810*s)/2+'px'})}
+window.onresize=fit;fit();
+const shots=[
+ [0,'图书馆座位监测','实测回放 01　/　T01 单座','我们用毫米波雷达判断座位是否有人。先看一段真实录制。'],
+ [6,'读者入座','实测回放 01　/　原速片段','读者坐下后，座位从空闲变为使用中。'],
+ [12,'离座后暂时保留座位','实测回放 01　/　5 倍速','系统确认读者离座后，开始 60 秒倒计时。'],
+ [19,'离座后暂时保留座位','实测回放 01　/　5 倍速','倒计时期间，座位暂时保留，其他人还不能使用。'],
+ [26,'到期释放','实测回放 01　/　结果定格','倒计时结束，座位释放，可用座位数恢复为 1。'],
+ [31,'倒计时内真人回座','实测回放 02　/　5 倍速','第二段实测中，读者在倒计时结束前坐回。'],
+ [38,'倒计时取消，恢复使用','实测回放 02　/　结果定格','这一次，现场秒表记录从坐稳到恢复使用相隔 1.93 秒。'],
+ [44,'同一段录制中的误判','实测回放 02　/　后段原速','第二次离座后，无人坐回，系统却恢复了占用。原因仍待确认。'],
+ [50,'坐姿算法逐帧复核','PR #19　/　实测复核快照','P01 共 840 帧，M2 完成了 564 帧计算。方向准确率仍待验证。'],
+ [55,'为什么保留「未知」','PR #19　/　实测复核快照','在 20 和 40 厘米的补测中，前倾、坐直和后靠的信号仍有重叠。'],
+ [61,'前倾提醒演示','模拟数据　/　原速片段','下面切换到模拟数据。前倾开始后，页面累计持续时间。'],
+ [67,'前倾提醒演示','模拟数据　/　原速片段','持续前倾满 10 秒时，页面提示调整坐姿。'],
+ [74,'坐直后解除提醒','模拟数据　/　结果定格','模拟坐直后，提醒解除。真实坐姿识别仍需独立验证。']
+];
+let last='',current=0,playing=false,start=0,raf;
+const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+window.draw=async t=>{
+ const [,title,tag,caption]=shots.filter(r=>r[0]<=t).at(-1);
+ by('go').hidden=true;by('head').textContent=title;by('tag').textContent=tag;by('tag').style.color=t>=61?'#ffbb73':'#68ecdc';
+ by('cap').textContent=caption; by('ts').textContent=fmt(t>=79.8?80:t)+' / 1:20';by('prog').style.width=(t>=79.8?100:t*1.25)+'%';
+ const mode=t<31?'release':t<50?'return':t<61?'disabled':'demo',real=t<50;
+ by('occ').style.display=real?'block':'none';by('pose').style.display=real?'none':'block';
+ const win=by(real?'occ':'pose').contentWindow,el=id=>win.document.getElementById(id);
+ if(mode!==last){
+ if(real){el('rehearsal-'+mode).click();el('speed').value=(t>=12&&t<38)?'5':'1'}
+ else{el('source').value=mode;await el('source').onchange()}
+ last=mode}
+ if(real){
+ const time=t<6?30+t:t<12?41+t-6:t<26?104+(t-12)*5:t<31?174:t<38?132+(t-31)*5:t<44?167:241+t-44;
+ win.seek(time);return [mode,time,el('source').textContent,el('seatState').textContent,el('remaining').textContent,el('availableCount').textContent];
+ }
+ if(t>=61){el('speed').value='1';el('seek').value=t>=74?412:Math.floor(200+(t-61)*10);el('seek').oninput()}
+ return [mode,el('origin').textContent,el('message').textContent,el('clock').textContent,el('stream-counts').textContent];
+};
+async function tick(){current=Math.min(80,(performance.now()-start)/1000);await draw(current);if(current>=80){playing=false;return}if(playing)raf=requestAnimationFrame(tick)}
+function toggle(){if(playing){playing=false;cancelAnimationFrame(raf);return}if(current>=80)current=0;playing=true;start=performance.now()-current*1000;tick()}
+window.addEventListener('load',()=>{by('go').onclick=toggle;window.onkeydown=e=>{if(e.code==='Space'){e.preventDefault();toggle()}if(['KeyR','ArrowRight','ArrowLeft'].includes(e.code)){current=e.code==='KeyR'?0:Math.min(80,Math.max(0,current+(e.code==='ArrowLeft'?-5:5)));start=performance.now()-current*1000;draw(current)}};window.ready=true})
+</script>

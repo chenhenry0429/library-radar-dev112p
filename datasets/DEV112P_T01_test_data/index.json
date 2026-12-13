@@ -3,7 +3,7 @@
   "archive_version": 1,
   "new_replay_code_commit": "d58edc8",
   "new_replay_algorithm_source": "9c34389",
-  "recording_count": 37,
+  "recording_count": 38,
   "recordings": [
     {
       "recording_id": "T01_P01_R01",
@@ -431,6 +431,16 @@
       "group": "retests",
       "scenario": "book_removal_outside_coverage",
       "description": "空座移除一本书，现场报告操作者未进入覆盖区"
+    },
+    {
+      "recording_id": "T01_20261213_113236_chair",
+      "path": "retests/T01_20261213_113236_chair",
+      "frame_groups": 439,
+      "actual_action_mark_count": 3,
+      "source_dat_sha256": "894cb82b3989d417a4e2808953aa44b1b49d71e255b4867d28ddcdd3b1b780e7",
+      "group": "retests",
+      "scenario": "chair_shift_outside_coverage",
+      "description": "空座移椅，记录员确认操作者的手和身体始终留在覆盖区外"
     }
   ]
 }

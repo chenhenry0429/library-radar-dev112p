@@ -1,28 +1,38 @@
 # 过程证据：版本控制、分工与 AI 使用（Demo Day 用）
 
-2026-12-13 · C（cy071210）整理 · 对应评分项 "Process Evidence, Contributions & AI Usage (10%)"
+2026-12-13 · C（cy071210）整理，A/D（stone140）补充答辩版本 · 对应评分项 “Process Evidence, Contributions & AI Usage (10%)”
 
-本文件把仓库里可访问的证据按评分项归类：需求、Git 历史、反馈、迭代、测试日志、分工、AI 使用。
-关键证据的链接见文末“关键链接”，其余路径均可在仓库内按目录打开。
+本页记录需求、Git 历史、反馈、迭代、测试、分工和 AI 使用。答辩使用的代码、数据和配置见下方提交记录。
 
 ## 1. 版本控制策略
 
-| 分支/标签 | 内容 | 说明 |
+| 分支 | 内容 | 说明 |
 |---|---|---|
-| `main` | 应用（A）、采集文档（B）、算法（C）、标注与评价（D）、对接记录 | 集成主线；每次现场结论都有一条 `docs:` 提交 |
-| `data/dev112p-t01-recordings` | 原始 1DFFT 录制（`raw.npz` + `meta.json` + 采集记录 + 标注） | 数据与代码分离；32 次提交，按录制编号归档 |
-| `feat/c-v1.2.1` | C 的 v1.2.1 算法、在线入口、现场复跑与诊断 | 通过 **PR #9** 评审；v1.2 冻结在 main 上做对照 |
+| `main` | 应用（A）、采集文档（B）、算法（C）、标注与评价（D）、对接记录 | 已集成的代码和项目文档；现场结论通过对接记录追溯 |
+| `data/dev112p-t01-recordings` | 原始 1DFFT 录制（`raw.npz` + `meta.json` + 采集记录 + 标注） | 数据与代码分离，按录制编号归档 |
+| `feat/c-v1.2.1` | C 的 v1.2.1 算法、在线入口、现场复跑与诊断 | 在 [PR #9](https://github.com/chenhenry0429/library-radar-dev112p/pull/9) 记录评审和迭代，保留 v1.2 基线用于对照 |
 
 - 关键版本：`v1.2`（冻结缺陷基线）→ `v1.2.1`（`9450e0b`）→ 484 修复（`ab409fd`）→ 现场入口（`f910578`）
   → 849 快释放（`a2ea0aa`）→ conf 修正（`6e06fd3`）→ 入场核验（`f3498e1`）→ 候选（`6b9e1fb`）。
 - 复现：每个版本都绑定 `config/M1_dev112p_v1.2.1.json` 与算法描述 `_algorithm_online.json`
   （含 `parameter_version`），A 端可用同一配置回放。
 
+### 答辩使用的固定版本
+
+| 项目 | 固定版本 | 核验记录 |
+|---|---|---|
+| 集成主线与答辩说明 | [`ab0c3b5`](https://github.com/chenhenry0429/library-radar-dev112p/tree/ab0c3b51bdca16eab31b029507edb52480c8aa7b) | [预录 Demo 与答辩分工](../对接事宜/2026-12-13_T01预录Demo与答辩分工.md) · [Windows / Linux CI](https://github.com/chenhenry0429/library-radar-dev112p/actions/runs/49103008251) |
+| T01 实测占用回放 | [算法候选 `6b9e1fb`](https://github.com/chenhenry0429/library-radar-dev112p/commit/6b9e1fb675b333904600147919821c29d0cbfa46)，参数 `41f8a9e6+online-v0.1` | [结项说明与现场证据](../对接事宜/2026-12-12_T01单座占用原型结项说明.md) · [A 端同录制复验工具 PR #18](https://github.com/chenhenry0429/library-radar-dev112p/pull/18) |
+| B 采集与 D 现场标注 | [录制索引 `ea27613`](https://github.com/chenhenry0429/library-radar-dev112p/blob/ea27613ff73e870ad8d99ca33dc119fbe131f5bd/datasets/DEV112P_T01_test_data/index.json) | 42 段归档，按录制编号核对原始帧、元数据与现场动作标注。 |
+| M2 逐帧诊断与模拟提醒 | [`cbbe1de`](https://github.com/chenhenry0429/library-radar-dev112p/commit/cbbe1de5f1c2d64f298263756c829f0b53c851b8) | [独立演示分支 PR #19](https://github.com/chenhenry0429/library-radar-dev112p/pull/19) · [Windows / Linux CI](https://github.com/chenhenry0429/library-radar-dev112p/actions/runs/49096803984)。实测方向保持 `unknown`，提醒用模拟数据演示。 |
+
+引用或复跑这次答辩时，应记录代码提交、录制编号和参数版本。答辩视频中的实测回放使用占用候选，坐姿复核和模拟提醒使用单独的 M2 演示版本。
+
 ## 2. Git 历史（可访问记录）
 
-- `main`：**124 次提交**，2026-11-05 → 2026-12-13；作者分布 `chenhenry0429` 74、`stone140` 37、`cy071210` 13。
+- 12 月 13 日首次整理时，`main` 有 **124 次提交**，作者分布为 `chenhenry0429` 74、`stone140` 37、`cy071210` 13。后续提交见 [主分支历史](https://github.com/chenhenry0429/library-radar-dev112p/commits/main/)。
 - C 分支：**25 次非合并提交**；**PR #9**：40 commits、204 files、+54,496 / −21、**21 条评论**（评审与反馈记录）。
-- 数据分支：**32 次提交**，每次现场录制一条，含 `field_annotations.json` 与 `采集记录.md`。
+- 数据分支的提交按采集与归档批次记录，原始录制通过索引定位。
 - 查看命令：`git log --oneline --graph`、`git log --author=cy071210`、GitHub → Pull requests → #9。
 
 ## 3. 需求与反馈时间线（每条都有文档或评论）
@@ -57,8 +67,7 @@
 
 ## 5. 测试与验证日志
 
-- **CI**：`Offline interface tests` 双平台（ubuntu/windows），共 **226 次运行**，最近 100 次全部成功；
-  每次 push/PR 自动运行 `selftest.py`（28 项）+ C 的 `selftest_v121.py` + `selftest_field.py`。
+- **CI**：`Offline interface tests` 在 Ubuntu 和 Windows 检查共享接口、C 端算法和现场入口。答辩主线和 M2 演示所用提交的 CI 均通过，运行链接见上表。
 - **C 自测**：v1.2.1 合成生命周期、奇偶投影、现场入口 430 帧 E2E（stub A）、零掩码帧、
   `recording_id` 不一致、B 子进程清理；真实归档 504 帧 E2E。
 - **在线回归**：12 组 T01 逐帧回放 vs 离线 **逐字节一致**；真实 A 服务（`live_monitor.py --live`）20/20。
@@ -85,24 +94,13 @@
   - 阈值与“是否冻结”由人决定，AI 只给证据与建议（如姿态结论为“不可分、维持 unknown”）；
   - 失败与限制如实记录（857 复入、书本/椅子误报、坐姿不可分均写在报告与已知问题里）；
   - 代码改动必须通过自测 + CI + 至少一次真实录制回放，才进入 PR。
-- **可核查**：每个结论都有对应 commit、CSV、报告或 CI 运行，链接见上表与 PR #9。
+- **本页补充**：A/D 使用 Codex 辅助查找 GitHub 提交、核对录制索引和 CI 状态，并整理答辩版本表。表中的实测结论沿用已归档的现场记录。
 
 ## 8. 答辩现场可打开的证据
 
-1. GitHub 仓库首页 → `对接事宜/`（需求与反馈时间线）；
-2. PR #9（40 commits、21 条评审评论、逐帧 CSV）；
-3. `C_cy071210_识别算法/outputs/v1.2.1/v1.2.1_comparison.md`（v1.2 vs v1.2.1 对照表）；
-4. `C_cy071210_识别算法/docs/姿态能力边界与开启条件.md`（姿态未开放的原因）；
-5. Actions 页面（双平台 CI 最近 100 次全绿）；
-6. 数据分支（原始录制 + 采集记录 + 现场标注）。
-
-
-## 9. 关键链接
-
-- PR #9（C 的算法分支评审）：https://github.com/chenhenry0429/library-radar-dev112p/pull/9
-- 对接记录索引：`对接事宜/`（按日期）
-- v1.2 vs v1.2.1 对照表：`C_cy071210_识别算法/outputs/v1.2.1/v1.2.1_comparison.md`
-- 能力与已知问题：`C_cy071210_识别算法/seat-detection/CAPABILITIES_AND_KNOWN_ISSUES.md`
-- 姿态边界（为什么未开放）：`C_cy071210_识别算法/docs/姿态能力边界与开启条件.md`
-- 数据分支（原始录制）：https://github.com/chenhenry0429/library-radar-dev112p/tree/data/dev112p-t01-recordings
-- CI：https://github.com/chenhenry0429/library-radar-dev112p/actions
+1. [联调与反馈时间线](../对接事宜/README.md)；
+2. [PR #9 的算法迭代与评审记录](https://github.com/chenhenry0429/library-radar-dev112p/pull/9)；
+3. [v1.2 与 v1.2.1 对照表](https://github.com/chenhenry0429/library-radar-dev112p/blob/6b9e1fb675b333904600147919821c29d0cbfa46/C_cy071210_%E8%AF%86%E5%88%AB%E7%AE%97%E6%B3%95/outputs/v1.2.1/v1.2.1_comparison.md)；
+4. [姿态能力边界与开启条件](https://github.com/chenhenry0429/library-radar-dev112p/blob/e9742c2/C_cy071210_%E8%AF%86%E5%88%AB%E7%AE%97%E6%B3%95/docs/%E5%A7%BF%E6%80%81%E8%83%BD%E5%8A%9B%E8%BE%B9%E7%95%8C%E4%B8%8E%E5%BC%80%E5%90%AF%E6%9D%A1%E4%BB%B6.md)；
+5. [GitHub Actions 运行历史](https://github.com/chenhenry0429/library-radar-dev112p/actions)；
+6. [数据分支的采集记录与现场标注](https://github.com/chenhenry0429/library-radar-dev112p/tree/data/dev112p-t01-recordings/datasets/DEV112P_T01_test_data)。

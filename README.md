@@ -54,4 +54,4 @@ python radar_offline.py demo --output DEMO_ONLY/my_first_demo
 1. **单座稳定性**。用带动作标注的样本检查空座误恢复、离座释放延迟和静坐漏检。
 2. **坐姿与多座**。按坐正、前倾、后靠的实际标注判断信号能否区分，再验证实时提醒和相邻座位串扰。
 
-[分工与待办](WORK_STATUS.md) · [成员与贡献](TEAM.md) · [项目架构](docs/architecture.md) · [共享字段](shared/README.md) · [协作说明](CONTRIBUTING.md)
+[分工与待办](WORK_STATUS.md) · [成员与贡献](TEAM.md) · [过程证据（版本控制/分工/AI 使用）](docs/过程证据_版本控制与AI使用.md) · [项目架构](docs/architecture.md) · [共享字段](shared/README.md) · [协作说明](CONTRIBUTING.md)

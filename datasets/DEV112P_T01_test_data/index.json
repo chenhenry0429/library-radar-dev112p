@@ -3,7 +3,7 @@
   "archive_version": 1,
   "new_replay_code_commit": "d58edc8",
   "new_replay_algorithm_source": "9c34389",
-  "recording_count": 35,
+  "recording_count": 36,
   "recordings": [
     {
       "recording_id": "T01_P01_R01",
@@ -411,6 +411,16 @@
       "uniform_replay": "live/T01_20261203_214004/replay/DEV112P_4b4fce38950249a998ae7e77e44f43fa_result.csv",
       "A_live_frame_count": 659,
       "c_m1_parity": "live/T01_20261203_214004/c_input/T01_20261203_214004_parity_raw.npz"
+    },
+    {
+      "recording_id": "T01_20261213_103841_posture",
+      "path": "retests/T01_20261213_103841_posture",
+      "frame_groups": 1278,
+      "actual_action_mark_count": 26,
+      "source_dat_sha256": "727a05e4ab18dea63602ed39ab02c3c07cafb4c9c8b0d6ce9ae1b40a999b371e",
+      "group": "retests",
+      "scenario": "repeated_posture_single_participant",
+      "description": "单人三次前倾、回正、后靠，保留实际到位和转动作时间"
     }
   ]
 }

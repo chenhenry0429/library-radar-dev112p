@@ -1,0 +1,254 @@
+{
+  "recording_id": "T01_20261213_103841_posture",
+  "source_folder": "2026_12_13_10_38_41",
+  "scenario": "repeated_posture_single_participant",
+  "description": "单人三次前倾、回正、后靠，保留实际到位和转动作时间",
+  "subject_id": null,
+  "stopwatch_events": [
+    {
+      "time_s": 35.52,
+      "event": "入座",
+      "kind": "action"
+    },
+    {
+      "time_s": 50.07,
+      "event": "第一次前倾开始",
+      "kind": "action"
+    },
+    {
+      "time_s": 52.99,
+      "event": "第一次前倾到位",
+      "kind": "action"
+    },
+    {
+      "time_s": 83.11,
+      "event": "第一次前倾结束，开始坐直",
+      "kind": "action"
+    },
+    {
+      "time_s": 84.48,
+      "event": "第一次坐直到位",
+      "kind": "action"
+    },
+    {
+      "time_s": 95.29,
+      "event": "第一次后靠开始",
+      "kind": "action"
+    },
+    {
+      "time_s": 97.24,
+      "event": "第一次后靠到位",
+      "kind": "action"
+    },
+    {
+      "time_s": 114.56,
+      "event": "第一次后靠结束，开始坐直",
+      "kind": "action"
+    },
+    {
+      "time_s": 115.37,
+      "event": "第一次后靠后坐直到位",
+      "kind": "action"
+    },
+    {
+      "time_s": 126.97,
+      "event": "第二次前倾开始",
+      "kind": "action"
+    },
+    {
+      "time_s": 128.07,
+      "event": "第二次前倾到位",
+      "kind": "action"
+    },
+    {
+      "time_s": 144.86,
+      "event": "第二次前倾结束，开始坐直",
+      "kind": "action"
+    },
+    {
+      "time_s": 146.14,
+      "event": "第二次坐直到位",
+      "kind": "action"
+    },
+    {
+      "time_s": 158.11,
+      "event": "第二次后靠开始",
+      "kind": "action"
+    },
+    {
+      "time_s": 158.8,
+      "event": "第二次后靠到位",
+      "kind": "action"
+    },
+    {
+      "time_s": 174.08,
+      "event": "第二次后靠结束，开始坐直",
+      "kind": "action"
+    },
+    {
+      "time_s": 174.71,
+      "event": "第二次后靠后坐直到位",
+      "kind": "action"
+    },
+    {
+      "time_s": 186.76,
+      "event": "第三次前倾开始",
+      "kind": "action"
+    },
+    {
+      "time_s": 187.39,
+      "event": "第三次前倾到位",
+      "kind": "action"
+    },
+    {
+      "time_s": 203.83,
+      "event": "第三次前倾结束，开始坐直",
+      "kind": "action"
+    },
+    {
+      "time_s": 204.49,
+      "event": "第三次坐直到位",
+      "kind": "action"
+    },
+    {
+      "time_s": 214.96,
+      "event": "第三次后靠开始",
+      "kind": "action"
+    },
+    {
+      "time_s": 217.38,
+      "event": "第三次后靠到位",
+      "kind": "action"
+    },
+    {
+      "time_s": 233.86,
+      "event": "现场记为「坐直」，随后另记到位",
+      "kind": "action"
+    },
+    {
+      "time_s": 237.98,
+      "event": "末段坐直到位",
+      "kind": "action"
+    },
+    {
+      "time_s": 248.81,
+      "event": "停止录制",
+      "kind": "recording_boundary"
+    }
+  ],
+  "stable_windows": [
+    {
+      "pose": "forward",
+      "repeat": 1,
+      "start_s": 52.99,
+      "end_s": 83.11,
+      "duration_s": 30.12
+    },
+    {
+      "pose": "reference",
+      "repeat": 1,
+      "start_s": 84.48,
+      "end_s": 95.29,
+      "duration_s": 10.81
+    },
+    {
+      "pose": "backward",
+      "repeat": 1,
+      "start_s": 97.24,
+      "end_s": 114.56,
+      "duration_s": 17.32
+    },
+    {
+      "pose": "reference",
+      "repeat": 2,
+      "start_s": 115.37,
+      "end_s": 126.97,
+      "duration_s": 11.6
+    },
+    {
+      "pose": "forward",
+      "repeat": 2,
+      "start_s": 128.07,
+      "end_s": 144.86,
+      "duration_s": 16.79
+    },
+    {
+      "pose": "reference",
+      "repeat": 3,
+      "start_s": 146.14,
+      "end_s": 158.11,
+      "duration_s": 11.97
+    },
+    {
+      "pose": "backward",
+      "repeat": 2,
+      "start_s": 158.8,
+      "end_s": 174.08,
+      "duration_s": 15.28
+    },
+    {
+      "pose": "reference",
+      "repeat": 4,
+      "start_s": 174.71,
+      "end_s": 186.76,
+      "duration_s": 12.05
+    },
+    {
+      "pose": "forward",
+      "repeat": 3,
+      "start_s": 187.39,
+      "end_s": 203.83,
+      "duration_s": 16.44
+    },
+    {
+      "pose": "reference",
+      "repeat": 5,
+      "start_s": 204.49,
+      "end_s": 214.96,
+      "duration_s": 10.47
+    },
+    {
+      "pose": "backward",
+      "repeat": 3,
+      "start_s": 217.38,
+      "end_s": 233.86,
+      "duration_s": 16.48
+    },
+    {
+      "pose": "reference",
+      "repeat": 6,
+      "start_s": 237.98,
+      "end_s": 248.81,
+      "duration_s": 10.83
+    }
+  ],
+  "notes": [
+    "现场给出的是从开录开始的手机秒表累计秒数，与雷达名义时间的偏移未测",
+    "首次入座记录为 35.52 s，第一次坐稳未另记",
+    "233.86 s 原记为「坐直」，237.98 s 另记到位。末次后靠稳定段暂以 233.86 s 为结束",
+    "6 个前倾及后靠保持段为 15.28–30.12 s。其余坐正片段为 10.47–12.05 s",
+    "本轮使用 ONELAB 保存 1DFFT。参与者编号、本轮复量距离、中途干扰和预热时间未填"
+  ],
+  "planned_radar_to_seated_chest_cm": 20,
+  "radar_source_time_basis": "nominal_device_counter",
+  "stopwatch_to_radar_offset_s": null,
+  "integrity": {
+    "frame_groups": 1278,
+    "validated_data_packets": 326964,
+    "complete_frames": 1276,
+    "partial_frame_ids": [
+      0,
+      1277
+    ],
+    "valid_packets_in_partial_frames": [
+      212,
+      96
+    ],
+    "excluded_non_fft_wrappers": 100,
+    "unparsed_source_bytes": 0,
+    "detected_counter_gap_frames_modulo_16": 0,
+    "source_dat_sha256": "727a05e4ab18dea63602ed39ab02c3c07cafb4c9c8b0d6ce9ae1b40a999b371e",
+    "source_config_sha256": "b1013256059cc1695fbd4f758c8ba0beab6dcddb54c79d51d5ebc7d8252919af",
+    "raw_npz_sha256": "91a391f6dd7feb097551980d69497e65ac00df267af759af678db5c21be0084c"
+  }
+}

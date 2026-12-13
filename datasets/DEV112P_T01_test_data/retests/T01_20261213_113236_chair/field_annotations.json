@@ -6,8 +6,8 @@
   "target_seat_occupied": false,
   "operator_entered_radar_coverage": false,
   "operator_coverage_evidence": "现场记录员确认操作者的手和身体始终在覆盖区外",
-  "chair_movement_direction": null,
-  "chair_movement_distance_cm": null,
+  "chair_movement_direction": "向前",
+  "chair_movement_distance_cm": 15,
   "page_presence_observation": null,
   "observations": [
     {
@@ -46,5 +46,6 @@
     "source_dat_sha256": "894cb82b3989d417a4e2808953aa44b1b49d71e255b4867d28ddcdd3b1b780e7",
     "source_config_sha256": "b1013256059cc1695fbd4f758c8ba0beab6dcddb54c79d51d5ebc7d8252919af",
     "raw_npz_sha256": "e86d79a3c8f90783e444220fb2b33f284ffa593c58f8e152f3e86da60f5e19c0"
-  }
+  },
+  "page_opened": false
 }

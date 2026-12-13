@@ -194,7 +194,7 @@ def main():
                 row = detector.feed_dev112p(frame.raw_frame, frame.valid_chirps,
                                             frame.timestamp, frame_id=frame.frame_id)
                 if args.post_to_a:
-                    post_row(opener, url, token, row)
+                    post_row(opener, url, token, row, m2_status=detector.m2.status)
                 writer.writerow(row)
                 sink.flush()
                 if frame.observed_frame_id is None:

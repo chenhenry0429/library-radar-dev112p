@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>坐姿提示</title>
+  <link rel="stylesheet" href="/posture.css">
+  <script defer src="/posture.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1>坐姿提示</h1>
+    <select aria-label="姿态模式" id="source">
+      <option value="disabled">未开放 · 当前</option>
+      <option value="demo">演示 · 模拟数据</option>
+      <option value="measured" disabled>实测姿态 · 未通过验证</option>
+    </select>
+  </header>
+  <section>
+    <div id="origin"></div>
+    <h2 id="message" role="status">正在读取录制…</h2>
+    <p id="note"></p>
+    <div id="review">
+      <h3>为什么保持未知？</h3>
+      <p>三类姿态的特征仍有重叠。17:01 同步复测中，6 段坐正有 5 段被误判为后靠。晃板引起约 0.35 bin 的场景变化，超过约 ±0.05 bin 的姿势差异。</p>
+      <h3>开放实测需同时满足</h3>
+      <ul id="requirements"></ul>
+      <label>M2 实测录制逐帧复核　<select id="recording"></select></label>
+      <p id="stream-counts"></p>
+      <p id="summary" role="status"></p>
+    </div>
+    <div class="details" id="details" hidden>
+      <div><span id="label">模拟姿态</span><strong id="pose">—</strong></div>
+      <div><span>参考标定</span><strong id="cal">—</strong></div>
+      <div><span id="metric">持续时间</span><strong id="value">—</strong></div>
+    </div>
+  </section>
+  <section id="player" hidden>
+    <div class="row"><strong>姿态时间轴</strong><output id="clock"></output></div>
+    <canvas id="strip" height="22" aria-label="逐帧姿态分布"></canvas>
+    <input id="seek" type="range" min="0" value="0" aria-label="回放帧">
+    <div class="legend" id="legend"></div>
+    <div class="row controls">
+      <button id="play">播放</button>
+      <button id="jump">跳到提醒</button>
+      <select id="speed" aria-label="播放速度"><option value="1">1×</option><option selected value="5">5×</option><option value="10">10×</option></select>
+    </div>
+  </section>
+</main>
+</body>
+</html>

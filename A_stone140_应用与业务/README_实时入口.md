@@ -1,5 +1,18 @@
 # A 端实时入口 v0.5.0
 
+## 坐姿接口与开放条件
+
+实时采集与录制复核共用 C 的 `SeatDetector`。连续有效入座后，M2 收集稳定段、参考窗和完整对比窗，再逐帧计算。离座、无效帧或时间间隔超过 1.5 个标称周期时重新采集。M2 仅用于诊断，实测方向不进入提醒。采集端通过可选 HTTP 头 `X-Radar-M2` 同步运行状态，开发者监测读取 `/api/state` 的 `m2_status`。复核页的 `m2_counts` 是原始录制逐帧重算的统计，不代表分类准确率。
+
+- `GET /api/state` 使用 `posture_mode` 表示 `disabled`（未开放）、`demo`（模拟数据）或 `measured`（实测姿态）。原始证据在 `evidence`，稳定状态在 `state.posture_state`。仅合成回放可以进入演示模式。
+- 当前 `POST /api/frame` 保持九字段。空座传 `posture=not_applicable`，有人或占用不明传 `unknown`，同时传 `posture_confidence=null` 和 `calibration_status=uncalibrated`。不合规帧返回 400，不推进帧号。声明 `capabilities.posture=true` 不能解锁实测。
+- 将来开放后，有人时允许 `upright|forward|backward|unknown`，空座仍用 `not_applicable`。识别方向须有有效标定与 [0,1] 的置信度，未知或不适用时置信度为空。旧版文件和状态机内部的 `reference` 在在线边界映射为 `upright`。
+- `posture_policy.py` 默认无通过记录。开放需同一特征经留一轮或独立轮次检验，最小类间差 ≥ 2 × 重复极差，并通过独立参与者复验、明确拒识规则、固定参考和同步流程。仅更换参与者不满足要求。
+- `GET /api/posture` 列出条件和复核包。`/api/posture/<录制名>` 只提供复核统计与未开放原因，禁止用于实时姿态。P01 用 C 的 M1 v1.2 与 M2 v0.1 重算，其余读取交付包。需要仓库 requirements.txt 指定的 NumPy 环境。
+- `/api/posture/demo` 是独立的模拟数据。选择「演示 · 模拟数据」并点击「跳到提醒」查看提示。不会向实时会话发送帧。
+
+在 A 目录运行 `python -m unittest test_posture_review` 验证。
+
 ## 启动本机演示
 
 双击 `启动座位监测.cmd`，打开窗口中显示的 `http://127.0.0.1:8766/`。首页默认进入「使用者」，显示座位状态、暂时离座倒计时和坐姿提醒。用顶部的「开发者监测」查看详细信号、异常和事件，用「离线回放」导入既有运行结果或打开验收场景。切换标签会保留回放状态。启动脚本默认以 5 倍速回放合成录制，页面会显示数据来源。关闭并重启命令窗口可以重新播放。

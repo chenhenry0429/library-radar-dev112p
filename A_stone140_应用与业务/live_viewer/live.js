@@ -4,7 +4,7 @@ const element = id => document.getElementById(id);
 const setText = (id, text) => { element(id).textContent = text; };
 const phases = {waiting: "等待首帧", receiving: "接收中", interrupted: "数据中断", ended: "回放结束", offline: "服务断开"};
 const occupancy = {unknown: "未知", idle: "空闲", in_use: "使用中", leave_wait: "离座等待", released: "已释放"};
-const posture = {unknown: "未知", not_applicable: "不适用", reference: "参考范围", forward: "前倾", backward: "后靠"};
+const posture = {unknown: "未知", not_applicable: "不适用", upright: "坐正", forward: "前倾", backward: "后靠"};
 const calibration = {uncalibrated: "未标定", calibrating: "标定中", valid: "有效", invalid: "已失效"};
 const reminders = {idle: "未计时", accumulating: "计时中", reminded: "已提醒", cooldown: "冷却中", paused: "已暂停"};
 const quality = {ok: "有效", low_signal: "低信号", invalid_frame: "无效帧"};
@@ -102,13 +102,13 @@ function render(snapshot) {
   const review = snapshot?.silence_review || state?.review_required;
   const pending = !active || !state || state.occupancy_pending || review;
   const available = active && snapshot.available;
-  const poseSupported = snapshot?.capabilities?.includes("posture");
+  const poseSupported = ["demo", "measured"].includes(snapshot?.posture_mode) && snapshot.capabilities.includes("posture");
   const paused = pending && !ended;
   const evidence = active ? snapshot.evidence : null;
   setText("connection", phases[phase]);
   element("connection").dataset.phase = phase;
   if (snapshot?.mode) {
-    const origin = snapshot.source_kind === "synthetic" ? "合成数据" : "实测数据";
+    const origin = snapshot.source_kind === "synthetic" ? "模拟数据" : "实测数据";
     const mode = snapshot.mode === "replay" ? "逐帧回放" : "在线接收";
     const timebase = snapshot.nominal_time ? " · 名义时间" : "";
     setText("source", mode + " · " + origin + timebase + " · " + snapshot.algorithm_version);
@@ -123,7 +123,7 @@ function render(snapshot) {
   element("seatPanel").dataset.tone = ended ? "history" : pending ? "attention" : state.occupancy_state;
   setText("posture", poseSupported === false ? "未提供" : state ? (paused ? "未知" : posture[state.posture_state]) : "—");
   setText("calibration", poseSupported === false ? "不适用" : state ? calibration[state.calibration_status] : "—");
-  setText("reminder", poseSupported === false ? "未启用" : state ? (paused ? "已暂停" : reminders[state.reminder_state]) : "—");
+  setText("reminder", snapshot?.posture_mode === "demo" && state?.reminder_state === "reminded" && !paused ? "已提醒 · 模拟数据" : poseSupported === false ? "未启用" : state ? (paused ? "已暂停" : reminders[state.reminder_state]) : "—");
   element("reminder").dataset.tone = !paused && poseSupported !== false && state?.reminder_state === "reminded" ? "reminder" : "";
   const frozen = ended ? "（结束）" : pending ? "（暂停）" : "";
   setText("elapsed", poseSupported === false || state?.posture_elapsed_s === "" ? "—" : seconds(state?.posture_elapsed_s, frozen));
@@ -133,6 +133,9 @@ function render(snapshot) {
   setText("frame", state ? "#" + state.frame_id + " · " + state.timestamp.toFixed(3) + " 秒" : "—");
   setText("age", phase === "offline" || ended ? "—" : seconds(snapshot?.last_frame_age_s));
   setText("quality", evidence ? quality[evidence.quality] : "—");
+  const m2 = {waiting: "等待入座", collecting: "采集参考与对比帧", invalid: "输入无效，重新采集",
+    evaluated: "已计算 · 方向未开放", rejected: "已拒识 · 坐姿未知"};
+  setText("m2-status", active ? m2[snapshot?.m2_status] ?? "—" : "—");
   setText("presence", evidence ? withScore(presence[evidence.presence], evidence.presence_confidence) : "—");
   setText("target-count", evidence?.target_count >= 0 ? String(evidence.target_count) : "—");
   setText("pose-evidence", poseSupported === false ? "未提供" :

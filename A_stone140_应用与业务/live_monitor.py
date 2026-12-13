@@ -6,6 +6,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import math
 import os
+import subprocess
 from pathlib import Path
 from secrets import token_urlsafe
 import sys
@@ -19,10 +20,15 @@ from contract import RESULT_COLUMNS, parse_result_row, read_json, recording_id, 
 from offline_state_machine import StateMachine, validate_config
 from live_feedback import LiveFeedback
 from radar_launcher import RadarLauncher
+import posture_review
+import posture_policy
 
 DEMO_ID = "20261103_PDEMO_S01_lifecycle_01"
 DEMO = ROOT.parent / "DEMO_ONLY" / "release_demo" / DEMO_ID / f"{DEMO_ID}_result.csv"
 ASSETS = {
+    "/posture/": ("live_viewer/posture.html", "text/html"),
+    "/posture.js": ("live_viewer/posture.js", "text/javascript"),
+    "/posture.css": ("live_viewer/posture.css", "text/css"),
     "/": ("live_viewer/monitor.html", "text/html"),
     "/monitor.css": ("live_viewer/monitor.css", "text/css"),
     "/monitor.js": ("live_viewer/monitor.js", "text/javascript"),
@@ -44,14 +50,16 @@ class LiveMonitor:
         self.machine = StateMachine(meta, algorithm, config)
         self.meta, self.algorithm, self.config = meta, algorithm, config
         self.replay_rows, self.speed = replay_rows, speed
+        self.posture_mode = posture_policy.mode_for(meta, algorithm, replay_rows is not None)
         self.nominal_period = nominal_period
         self.lock, self.stop = Lock(), Event()
         self.worker = None
         self.latest, self.received_at = None, None
         self.feedback = LiveFeedback(config, speed)
         self.phase = "waiting"
+        self.m2_status = None
 
-    def push(self, payload):
+    def push(self, payload, *, m2_status=None):
         with self.lock:
             previous = self.latest
             expected = previous["frame_id"] + 1 if previous else 0
@@ -59,6 +67,7 @@ class LiveMonitor:
                 raise ValueError("帧须包含结果接口的九个字段")
             if any(type(value) not in (str, int, float, type(None)) for value in payload.values()):
                 raise ValueError("帧字段须为字符串、数值或 null")
+            payload = posture_policy.input_frame(payload, self.posture_mode, self.replay_rows is not None)
             fields = {key: "" if value is None else str(value) for key, value in payload.items()}
             row = parse_result_row(fields, self.algorithm, "live input", expected + 2)
             validate_position(row, expected, previous)
@@ -75,6 +84,8 @@ class LiveMonitor:
             self.machine.events.clear()
             del self.machine.sessions[:-1]
             self.received_at, self.phase = now, "receiving"
+            self.m2_status = m2_status if m2_status in (
+                "waiting", "collecting", "invalid", "evaluated", "rejected") else None
             return row["frame_id"]
 
     def replay(self):
@@ -98,18 +109,35 @@ class LiveMonitor:
             self.feedback.observe_silence(self.latest, self.received_at, now, self.phase)
             phase = "interrupted" if self.phase == "receiving" and self.feedback.interrupted else self.phase
             state = self.latest
+            evidence = self.feedback.evidence
+            events = list(self.feedback.events)
+            if state and evidence:
+                evidence = dict(evidence, posture=posture_policy.public_pose(evidence["posture"]))
+                pose = evidence["posture"] if self.posture_mode == "disabled" else posture_policy.public_pose(state["posture_state"])
+                state = dict(state, posture_state=pose)
+            if self.posture_mode == "disabled":
+                events = [e for e in events if e["event_type"] not in
+                          ("posture_change", "calibration_change", "calibration_required", "reminder")]
+            else:
+                events = [dict(e, from_state=posture_policy.public_pose(e["from_state"]),
+                               to_state=posture_policy.public_pose(e["to_state"]))
+                          if e["event_type"] == "posture_change" else e for e in events]
             available = bool(phase == "receiving" and state and not state["occupancy_pending"]
                              and not state["review_required"] and state["occupancy_state"] in ("idle", "released"))
             return dict(mode="replay" if self.replay_rows is not None else "live",
                         source_kind=self.meta["source_kind"], phase=phase, available=available,
                         seat_id=self.meta["seat_id"], recording_id=self.meta["recording_id"],
                         algorithm_version=self.algorithm["algorithm_version"],
-                        capabilities=[key for key, enabled in self.algorithm["capabilities"].items() if enabled],
+                        posture_mode=self.posture_mode,
+                        m2_status=self.m2_status if phase == "receiving" and self.replay_rows is None else None,
+                        capabilities=[key for key in ("presence", "posture")
+                                      if self.algorithm["capabilities"].get(key) is True
+                                      and (key != "posture" or self.posture_mode != "disabled")],
                         nominal_time=self.nominal_period is not None, state=state,
                         silence_review=self.feedback.review, last_frame_age_s=age,
                         parameter_version=self.algorithm["parameter_version"], config=self.config,
                         known_issues=self.algorithm.get("known_issues", []),
-                        evidence=self.feedback.evidence, events=list(self.feedback.events))
+                        evidence=evidence, events=events)
 
 
 def handler_for(monitor, token, launcher=None):
@@ -143,6 +171,20 @@ def handler_for(monitor, token, launcher=None):
                 if launcher is None:
                     snapshot["detector"] = "external" if token else "replay"
                 self.send_json(snapshot)
+            elif self.path == "/api/posture":
+                self.send_json(dict(posture_mode="disabled", requirements=posture_policy.REQUIREMENTS,
+                                    recordings=list(posture_review.RECORDINGS)))
+            elif self.path.startswith("/api/posture/"):
+                name = self.path.removeprefix("/api/posture/")
+                try:
+                    if name == "demo":
+                        self.send_json(posture_demo(monitor.config))
+                    else:
+                        self.send_json(posture_review.summary(name))
+                except KeyError:
+                    self.send_json({"error": "未找到录制"}, 404)
+                except (OSError, ValueError, subprocess.SubprocessError):
+                    self.send_json({"error": "无法读取坐姿结果，请检查 C 端文件和 NumPy 环境。"}, 422)
             elif self.path in ASSETS:
                 name, mime = ASSETS[self.path]
                 self.respond((ROOT / name).read_bytes(), mime)
@@ -181,7 +223,9 @@ def handler_for(monitor, token, launcher=None):
                 payload = json.loads(self.rfile.read(length))
                 if not isinstance(payload, dict) or set(payload) != set(RESULT_COLUMNS):
                     raise ValueError("帧须包含现有结果接口的九个字段")
-                frame_id = launcher.push(payload, authorization) if launcher is not None else monitor.push(payload)
+                status = self.headers.get("X-Radar-M2")
+                frame_id = (launcher.push(payload, authorization, m2_status=status) if launcher is not None
+                            else monitor.push(payload, m2_status=status))
             except PermissionError:
                 self.send_json({"error": "需要当前检测会话的接入令牌"}, 401)
                 return
@@ -253,6 +297,21 @@ def load_metadata(meta_path, algorithm_path, *, replay, allow_nominal_live=False
     elif nominal or (meta["timestamp_unit"], meta["timestamp_origin"]) != ("seconds", "recording_start"):
         raise ValueError("在线接入和标准回放要求 seconds / recording_start，名义时间仅用于回放")
     return meta, validate_algorithm(algorithm, meta, algorithm_path), period
+
+
+def posture_demo(config):
+    prefix = str(DEMO).removesuffix("_result.csv")
+    meta, algorithm, period = load_metadata(prefix + "_meta.json", prefix + "_algorithm.json", replay=True)
+    machine = StateMachine(meta, algorithm, config)
+    rows = load_recorded_rows(DEMO, algorithm, period)
+    for row in rows:
+        machine.step(row)
+    return dict(posture_mode="demo", source_kind="synthetic", version="模拟数据", threshold=config["remind_after_s"], frames=[
+        dict(time=row["timestamp"], posture=posture_policy.public_pose(row["posture_state"]),
+             calibration_status=row["calibration_status"],
+             posture_confidence=raw["posture_confidence"] if raw["posture"] == row["posture_state"] else None,
+             elapsed=row["posture_elapsed_s"], reminder=row["reminder_state"])
+        for row, raw in zip(machine.timeline, rows)])
 
 
 def load_device_session(path, config):

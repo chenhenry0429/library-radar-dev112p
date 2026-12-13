@@ -135,12 +135,12 @@ class RadarLauncher:
     def stop(self):
         return self._stop_process("stopped")
 
-    def push(self, payload, authorization):
+    def push(self, payload, authorization, *, m2_status=None):
         with self.lock:
             self._check_process()
             if self.token is None or not compare_digest(authorization, f"Bearer {self.token}".encode()):
                 raise PermissionError
-            frame_id = self.monitor.push(payload)
+            frame_id = self.monitor.push(payload, m2_status=m2_status)
             self.status = "running"
             self.deadline.cancel()
             return frame_id
@@ -150,5 +150,5 @@ class RadarLauncher:
             self._check_process()
             snapshot = self.monitor.snapshot()
             if snapshot["mode"] == "live" and self.token is None:
-                snapshot.update(phase="waiting", available=False, state=None, evidence=None)
+                snapshot.update(phase="waiting", available=False, state=None, evidence=None, m2_status=None)
             return dict(snapshot, detector=self.status)

@@ -235,7 +235,7 @@ def main():
             row = det.feed_dev112p(raw, vc, ts, frame_id=fid)
             fed.append(det.processed_count > n_before)
             if opener is not None:
-                post_row(opener, url, token, row, retry_max=8, retry_base=1.0)
+                post_row(opener, url, token, row, retry_max=8, retry_base=1.0, m2_status=det.m2.status)
             rows.append(row)
             fids.append(fid)
             ts_list.append(ts)

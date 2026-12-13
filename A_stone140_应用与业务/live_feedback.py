@@ -34,7 +34,7 @@ class LiveFeedback:
         self.interrupted = self.review = False
         self.events.extend(state_events)
         self.evidence = {k: row[k] for k in ("presence", "presence_confidence", "target_count", "posture",
-                                                "posture_confidence", "quality")}
+                                                "posture_confidence", "calibration_status", "quality")}
         if previous is None:
             return
         if previous["occupancy_pending"] != state["occupancy_pending"]:

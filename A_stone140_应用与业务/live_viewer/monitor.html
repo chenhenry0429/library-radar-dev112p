@@ -12,6 +12,7 @@
     <h1>图书馆座位</h1>
     <nav role="tablist" aria-label="查看模式">
       <button type="button" id="student-tab" role="tab" aria-selected="true" aria-controls="student-panel">使用者</button>
+      <button type="button" id="posture-tab" role="tab" aria-selected="false" aria-controls="posture-panel" tabindex="-1">坐姿提示</button>
       <button type="button" id="live-tab" role="tab" aria-selected="false" aria-controls="live-panel" tabindex="-1">开发者监测</button>
       <button type="button" id="offline-tab" role="tab" aria-selected="false" aria-controls="offline-panel" tabindex="-1">离线回放</button>
     </nav>
@@ -19,6 +20,9 @@
   <main>
     <section id="student-panel" role="tabpanel" aria-labelledby="student-tab">
       <iframe title="使用者座位视图" src="/student/"></iframe>
+    </section>
+    <section id="posture-panel" role="tabpanel" aria-labelledby="posture-tab" hidden>
+      <iframe title="坐姿提示与算法复核" data-src="/posture/"></iframe>
     </section>
     <section id="live-panel" role="tabpanel" aria-labelledby="live-tab" hidden>
       <iframe title="开发者实时监测" data-src="/live/"></iframe>

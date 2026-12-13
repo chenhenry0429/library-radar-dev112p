@@ -24,8 +24,8 @@ function seatMessage(snapshot) {
 }
 
 function postureMessage(snapshot, seatTone) {
-  if (snapshot?.capabilities && !snapshot.capabilities.includes("posture")) {
-    return ["未启用", "这个座位当前仅提供占用提示。", "waiting"];
+  if (!["demo", "measured"].includes(snapshot?.posture_mode)) {
+    return ["未开放", "当前仅检测座位占用。可在「坐姿提示」查看未开放原因。", "waiting"];
   }
   if (seatTone !== "occupied") return ["等待座位使用", "坐稳后可查看本座的坐姿反馈。", "waiting"];
   const state = snapshot.state;
@@ -33,7 +33,7 @@ function postureMessage(snapshot, seatTone) {
     const message = state.calibration_status === "calibrating" ? "正在建立坐姿参考，请先保持自然坐姿。" : "等待有效的坐姿参考，当前暂停提醒。";
     return ["正在准备坐姿提醒", message, "waiting"];
   }
-  if (state.posture_state === "reference") {
+  if (state.posture_state === "upright") {
     return ["坐姿在参考范围", "当前可以继续自习。", "free"];
   }
   if (state.posture_state === "forward" || state.posture_state === "backward") {
@@ -51,7 +51,7 @@ function renderStudent(snapshot) {
   const phase = snapshot?.phase;
   const replay = snapshot?.mode === "replay";
   const feedLabel = {
-    receiving: replay ? (snapshot?.source_kind === "synthetic" ? "演示数据" : "录制回放") : "正在实时更新",
+    receiving: replay ? (snapshot?.source_kind === "synthetic" ? "模拟数据" : "录制回放") : "正在实时更新",
     waiting: "等待数据", offline: "服务未连接", interrupted: "更新已暂停", ended: "回放已结束",
   };
   text("feed", feedLabel[phase] ?? "连接中");
@@ -69,6 +69,8 @@ function renderStudent(snapshot) {
   if (waitingToRelease) text("release-time", Math.ceil(state.release_remaining_s) + " 秒");
 
   const [poseLabel, poseNote, poseTone] = postureMessage(snapshot, seatTone);
+  text("pose-heading", snapshot?.posture_mode === "demo" ? "坐姿提醒 · 模拟数据" :
+    snapshot?.posture_mode === "measured" ? "实测姿态" : "坐姿提醒");
   byId("pose-card").dataset.tone = poseTone;
   text("pose-status", poseLabel);
   text("pose-note", poseNote);

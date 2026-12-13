@@ -4,6 +4,8 @@
 
 本页记录需求、Git 历史、反馈、迭代、测试、分工和 AI 使用。答辩使用的代码、数据和配置见下方提交记录。
 
+[按成员查阅 PR #1 至 #20、数据批次与算法提交](T01-VERSIONS.md)
+
 ## 1. 版本控制策略
 
 | 分支 | 内容 | 说明 |
@@ -27,6 +29,8 @@
 | M2 逐帧诊断与模拟提醒 | [`cbbe1de`](https://github.com/chenhenry0429/library-radar-dev112p/commit/cbbe1de5f1c2d64f298263756c829f0b53c851b8) | [独立演示分支 PR #19](https://github.com/chenhenry0429/library-radar-dev112p/pull/19) · [Windows / Linux CI](https://github.com/chenhenry0429/library-radar-dev112p/actions/runs/49096803984)。实测方向保持 `unknown`，提醒用模拟数据演示。 |
 
 引用或复跑这次答辩时，应记录代码提交、录制编号和参数版本。答辩视频中的实测回放使用占用候选，坐姿复核和模拟提醒使用单独的 M2 演示版本。
+
+12 月 13 日后续试用提交 [`7e10f0f`](https://github.com/chenhenry0429/library-radar-dev112p/commit/7e10f0f22fed12b0fbb06ac51d8a4ebaa3f9de9d) 在 PR #19 增加跨页同步与提醒试用。上表保留答辩固定快照。试用回放能触发提醒，真实方向分类仍需独立验证。
 
 ## 2. Git 历史（可访问记录）
 

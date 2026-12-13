@@ -11,9 +11,8 @@
     逐帧因果推进，不回改历史——离线/在线逐字节一致（12 组回归验证）。
   * 输出：九字段行 dict（contract v1 RESULT_COLUMNS），逐帧返回；
     A 侧按其 /api/frame 契约 POST（本模块不耦合 HTTP）。
-  * 姿态：M2 v0.1 门控基线是回填语义（参考窗在未来帧），在线不可撤回历史帧
-    → v0.1 在线姿态为接口占位（presence=0 → not_applicable；否则 unknown；
-    cal=uncalibrated），与离线不带 --posture-config 的行为一致。全在线化推迟。
+  * M2 在连续有人且参考窗、对比窗完整后计算，提供独立试用结果，不回填历史。
+    九字段仍只提供占用与 unknown/not_applicable，不发布未经验证的方向。
 
 会话生命周期：
   * frame_id 从 0 起连续（A 契约：不连续即会话错乱，须重建 SeatDetector）。
@@ -27,9 +26,12 @@ dt_med（F3 频率映射）：
   离线 = median(diff(ts))；在线由会话帧周期显式传入（B 的 nominal_frame_period_s，
   与归档转换所用常数一致）。回放回归须传 float(np.median(np.diff(ts))) 以逐字节对齐。
 """
+from collections import Counter
+
 import numpy as np
 
 from .m1_features import make_m1_state, _m1_step
+from .m2_stream import M2Stream
 
 RESULT_COLUMNS = ["frame_id", "timestamp", "presence", "presence_confidence",
                   "target_count", "posture", "posture_confidence",
@@ -152,6 +154,8 @@ class SeatDetector:
             ((m1_config or {}).get("chirp_parity") or {}).get("enabled"))
         self._next_frame_id = 0
         self._last_ts = None
+        self.m2 = M2Stream(float(frame_period_s), self._st.region)
+        self.m2_counts = Counter()
 
     # ------------------------------------------------------------------ #
 
@@ -190,7 +194,7 @@ class SeatDetector:
 
     # ------------------------------------------------------------------ #
 
-    def feed_frame(self, Xt, ts_t, frame_id=None):
+    def feed_frame(self, Xt, ts_t, frame_id=None, *, m2_profile=None):
         """喂入一帧已投影的规范距离剖面（[nb] 或 v1.2.1 的 [parity, nb]）。
 
         返回九字段行 dict；不修改历史帧（严格因果）。
@@ -209,7 +213,13 @@ class SeatDetector:
         self._next_frame_id = frame_id + 1
         self._last_ts = ts_t
         t = len(st.ts_hist) - 1
-        return self._row(frame_id, ts_t, st.presence[t], st.conf[t], st.quality[t])
+        row = self._row(frame_id, ts_t, st.presence[t], st.conf[t], st.quality[t])
+        try:
+            self.m2.update(prof if m2_profile is None else m2_profile, row)
+        except (ArithmeticError, ValueError, IndexError):
+            self.m2.reset("invalid")
+        self.m2_counts[self.m2.status] += 1
+        return row
 
     def feed_dev112p(self, raw_frame, valid_chirps, ts_t, frame_id=None):
         """喂入 B 侧「解码后一帧」：投影（C 侧责任）后进入识别。
@@ -228,11 +238,16 @@ class SeatDetector:
                     f"projected profile has {prof.shape[-1]} bins, "
                     f"session expects {self._st.nb}")
         except DevFrameError as e:
+            self.m2.reset("invalid")
+            self.m2_counts["invalid"] += 1
             self._st.warnings.append(f"dev112p frame {frame_id} rejected: {e}")
             self._next_frame_id = frame_id + 1
             self._last_ts = ts_t
             return self._row(frame_id, ts_t, -1, None, "invalid_frame")
-        return self.feed_frame(prof, ts_t, frame_id=frame_id)
+        # M2 v0.1 uses the original all-chirp projection even when M1 splits parity.
+        combined = project_dev112p_frame(raw_frame, valid_chirps, chip=self._dev_chip,
+                                         rx=self._dev_rx) if self._parity else prof
+        return self.feed_frame(prof, ts_t, frame_id=frame_id, m2_profile=combined)
 
     # ------------------------------------------------------------------ #
 
@@ -285,8 +300,8 @@ class SeatDetector:
         return (
             "online v0.1: M1 real-time presence only; posture column is the "
             "interface placeholder (not_applicable when empty, unknown when "
-            "occupied, calibration_status=uncalibrated). Offline M2 v0.1 "
-            "gated baseline is not online yet (backfill semantics); "
+            "occupied, calibration_status=uncalibrated). M2 v0.1 runs for "
+            "optional trial feedback without backfilling earlier frames; "
             "see CAPABILITIES_AND_KNOWN_ISSUES.md")
 
     def session_summary(self):
@@ -300,6 +315,7 @@ class SeatDetector:
             "model_version": ("M1-v1.2.1+online-v0.1" if v121 else "M1-v1.2+online-v0.1"),
             "capabilities": self.capabilities(),
             "capabilities_semantics": self.capabilities_semantics(),
+            "m2_counts": dict(self.m2_counts),
             "region": {k: st.region[k] for k in ("lo", "hi", "main_bin", "source")},
             "degraded_input": st.degraded,
             "bg_mode": st.bg_mode,

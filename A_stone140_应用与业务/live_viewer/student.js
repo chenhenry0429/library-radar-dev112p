@@ -17,6 +17,7 @@ function seatMessage(snapshot) {
   if (!state || state.occupancy_pending || snapshot.phase !== "receiving") {
     return ["待确认", "正在确认座位状态，请稍等。", "waiting"];
   }
+  if (snapshot.available && snapshot.playbackLabel) return ["录制时空闲", "", "free"];
   if (snapshot.available) return ["空闲可用", "这个座位现在可以使用。", "free"];
   if (state.occupancy_state === "in_use") return ["有人使用", "座位正在使用，请选择其他空位。", "occupied"];
   if (state.occupancy_state === "leave_wait") return ["暂时离座", "座位暂为原使用者保留。", "waiting"];
@@ -24,8 +25,8 @@ function seatMessage(snapshot) {
 }
 
 function postureMessage(snapshot, seatTone) {
-  if (snapshot?.capabilities && !snapshot.capabilities.includes("posture")) {
-    return ["未启用", "这个座位当前仅提供占用提示。", "waiting"];
+  if (!["demo", "measured", "trial"].includes(snapshot?.posture_mode)) {
+    return ["未启用", "可在「坐姿提示」开启实时提醒试用。", "waiting"];
   }
   if (seatTone !== "occupied") return ["等待座位使用", "坐稳后可查看本座的坐姿反馈。", "waiting"];
   const state = snapshot.state;
@@ -33,7 +34,7 @@ function postureMessage(snapshot, seatTone) {
     const message = state.calibration_status === "calibrating" ? "正在建立坐姿参考，请先保持自然坐姿。" : "等待有效的坐姿参考，当前暂停提醒。";
     return ["正在准备坐姿提醒", message, "waiting"];
   }
-  if (state.posture_state === "reference") {
+  if (state.posture_state === "upright") {
     return ["坐姿在参考范围", "当前可以继续自习。", "free"];
   }
   if (state.posture_state === "forward" || state.posture_state === "backward") {
@@ -51,10 +52,10 @@ function renderStudent(snapshot) {
   const phase = snapshot?.phase;
   const replay = snapshot?.mode === "replay";
   const feedLabel = {
-    receiving: replay ? (snapshot?.source_kind === "synthetic" ? "演示数据" : "录制回放") : "正在实时更新",
+    receiving: replay ? (snapshot?.source_kind === "synthetic" ? "模拟数据" : "录制回放") : "正在实时更新",
     waiting: "等待数据", offline: "服务未连接", interrupted: "更新已暂停", ended: "回放已结束",
   };
-  text("feed", feedLabel[phase] ?? "连接中");
+  text("feed", snapshot?.playbackLabel ?? feedLabel[phase] ?? "连接中");
   byId("feed").dataset.tone = phase === "receiving" && !replay ? "active" : "waiting";
   text("seat-id", snapshot?.seat_id ? "座位 " + snapshot.seat_id : "");
   byId("seat-id").hidden = !snapshot?.seat_id;
@@ -62,16 +63,19 @@ function renderStudent(snapshot) {
   const [seatLabel, seatNote, seatTone] = seatMessage(snapshot);
   byId("seat-card").dataset.tone = seatTone;
   text("seat-status", seatLabel);
-  text("seat-note", seatNote);
+  text("seat-note", snapshot?.playbackLabel ? "录制中的座位状态，不代表当前空位。" : seatNote);
   const waitingToRelease = phase === "receiving" && !snapshot.silence_review && !state?.occupancy_pending &&
     !state?.review_required && state?.occupancy_state === "leave_wait" && typeof state.release_remaining_s === "number";
   byId("release").hidden = !waitingToRelease;
   if (waitingToRelease) text("release-time", Math.ceil(state.release_remaining_s) + " 秒");
 
   const [poseLabel, poseNote, poseTone] = postureMessage(snapshot, seatTone);
+  text("pose-heading", snapshot?.playbackLabel && snapshot.posture_mode === "trial" ? "坐姿提醒 · P01 回放，可能误判" : snapshot?.posture_mode === "demo" ? "坐姿提醒 · 模拟数据" :
+    snapshot?.posture_mode === "trial" ? "实测坐姿 · 试用，可能误判" : snapshot?.posture_mode === "measured" ? "实测姿态" : "坐姿提醒");
   byId("pose-card").dataset.tone = poseTone;
   text("pose-status", poseLabel);
-  text("pose-note", poseNote);
+  text("pose-note", snapshot?.playbackLabel && poseTone === "attention" ?
+    "录制中检测到持续" + (state.posture_state === "forward" ? "前倾" : "后靠") + "，请自行确认。" : poseNote);
   const elapsed = state?.posture_elapsed_s;
   const threshold = snapshot?.config?.remind_after_s;
   const timing = seatTone === "occupied" && snapshot.capabilities?.includes("posture") &&
@@ -109,7 +113,7 @@ function renderDetection(snapshot) {
     offline: "本机监测服务未连接。",
   };
   button.dataset.action = active ? "stop" : "start";
-  button.disabled = controlBusy || !status || ["stopping", "offline", "external", "replay"].includes(status);
+  button.disabled = controlBusy || !status || ["unconfigured", "stopping", "offline", "external", "replay"].includes(status);
   text("detect-label", active ? "停止检测" : "开始检测");
   text("detect-status", messages[status] ?? "正在连接本机监测服务。");
 }
@@ -127,7 +131,7 @@ byId("detect").addEventListener("click", async () => {
     const {detector} = await response.json();
     if (["starting", "stopped"].includes(detector)) {
       lastReading = {mode: "live", phase: "waiting", detector};
-      renderStudent(lastReading);
+      drawCurrent();
     } else {
       lastReading = {...lastReading, detector};
     }
@@ -140,6 +144,39 @@ byId("detect").addEventListener("click", async () => {
   renderDetection(lastReading);
 });
 
+function usePlayback() {
+  return lastReading?.mode === "replay" && lastReading.detector !== "replay";
+}
+
+function drawStudentPlayback({source, data, index, playing, error}) {
+  if (!usePlayback()) return;
+  byId("replay-bar").hidden = false;
+  if (!data) {
+    renderStudent({phase:"waiting", playbackLabel: error ? "回放不可用" : "正在读取录制"});
+    text("pose-status", error ? "读取失败" : "正在计算坐姿");
+    text("pose-note", error || "正在载入回放帧。");
+    return;
+  }
+  const frame = data.frames[index];
+  const label = source === "trial" ? "P01 实测回放" : "模拟数据";
+  const progress = playing ? "播放中" : index === data.frames.length - 1 ? "已结束" : "已暂停";
+  renderStudent({
+    mode:"replay", phase:"receiving", source_kind:data.source_kind, seat_id:data.seat_id,
+    posture_mode:source, playbackLabel:label + " · " + progress,
+    capabilities:["presence","posture"], config:{remind_after_s:data.threshold},
+    available:["idle","released"].includes(frame.occupancy_state) && !frame.occupancy_pending && !frame.review_required,
+    state:{...frame, posture_state:frame.posture, reminder_state:frame.reminder, posture_elapsed_s:frame.elapsed}
+  });
+}
+
+function drawCurrent() {
+  byId("replay-bar").hidden = !usePlayback();
+  if (usePlayback()) drawStudentPlayback(window.radarPlayback.state);
+  else renderStudent(lastReading);
+}
+
+bindPlayback(drawStudentPlayback);
+
 async function refreshStudent() {
   const version = requestVersion;
   try {
@@ -148,11 +185,12 @@ async function refreshStudent() {
     const reading = await response.json();
     if (version !== requestVersion || controlBusy) return;
     lastReading = reading;
-    renderStudent(lastReading);
+    drawCurrent();
     renderDetection(lastReading);
   } catch {
     if (version !== requestVersion || controlBusy) return;
-    renderStudent({...lastReading, phase: "offline"});
+    lastReading = {...lastReading, phase:"offline", mode:"offline"};
+    drawCurrent();
     renderDetection({detector: "offline"});
   } finally {
     setTimeout(refreshStudent, document.hidden ? 1600 : 400);

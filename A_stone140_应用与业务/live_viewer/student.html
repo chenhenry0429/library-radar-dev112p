@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>自习座位</title>
   <link rel="stylesheet" href="./student.css">
+  <script src="/playback.js" defer></script>
   <script src="./student.js" defer></script>
 </head>
 <body>
@@ -19,6 +20,16 @@
       <p id="detect-status" role="status">正在连接本机监测服务。</p>
     </section>
 
+    <section id="replay-bar" aria-label="同步回放" hidden>
+      <div class="replay-row">
+      <select id="source" aria-label="回放来源"><option value="trial">P01 实测录制 · 试用</option><option value="demo">演示 · 模拟数据</option></select>
+      <button id="play">播放</button>
+      <button id="jump">跳到提醒</button>
+      <select id="speed" aria-label="播放速度"><option value="1">1×</option><option selected value="5">5×</option><option value="10">10×</option></select>
+      <output id="clock"></output>
+    </div>
+      <input id="seek" type="range" min="0" value="0" aria-label="回放进度">
+    </section>
     <div class="cards">
       <section class="card seat" id="seat-card" data-tone="waiting" aria-labelledby="seat-heading">
         <div class="seat-top"><h2 id="seat-heading">座位状态</h2><span class="seat-id" id="seat-id" hidden></span></div>

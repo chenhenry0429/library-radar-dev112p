@@ -26,6 +26,7 @@ import posture_policy
 DEMO_ID = "20261103_PDEMO_S01_lifecycle_01"
 DEMO = ROOT.parent / "DEMO_ONLY" / "release_demo" / DEMO_ID / f"{DEMO_ID}_result.csv"
 ASSETS = {
+    "/playback.js": ("live_viewer/playback.js", "text/javascript"),
     "/posture/": ("live_viewer/posture.html", "text/html"),
     "/posture.js": ("live_viewer/posture.js", "text/javascript"),
     "/posture.css": ("live_viewer/posture.css", "text/css"),
@@ -47,7 +48,7 @@ ASSETS = {
 
 class LiveMonitor:
     def __init__(self, meta, algorithm, config, *, replay_rows=None, speed=1., nominal_period=None):
-        self.machine = StateMachine(meta, algorithm, config)
+        self.machine = StateMachine(meta, dict(algorithm), config)
         self.meta, self.algorithm, self.config = meta, algorithm, config
         self.replay_rows, self.speed = replay_rows, speed
         self.posture_mode = posture_policy.mode_for(meta, algorithm, replay_rows is not None)
@@ -58,8 +59,29 @@ class LiveMonitor:
         self.feedback = LiveFeedback(config, speed)
         self.phase = "waiting"
         self.m2_status = None
+        self.trial_enabled = False
+        self.base_mode = self.posture_mode
 
-    def push(self, payload, *, m2_status=None):
+    def set_trial(self, enabled):
+        with self.lock:
+            self.trial_enabled = enabled
+            if self.replay_rows is not None or self.meta["source_kind"] != "measured" or self.base_mode != "disabled":
+                return
+            mode = "trial" if enabled else self.base_mode
+            if self.posture_mode == mode:
+                return
+            self.posture_mode = mode
+            self.machine.alg["calibrations"] = []
+            self.machine.clear_pose_event()
+            self.machine.pose_candidate = self.machine.pose_since = self.machine.last_reminder = None
+            self.machine.pose = "unknown"
+            if self.latest:
+                self.latest.update(posture_state="unknown", reminder_state="idle",
+                                   posture_elapsed_s=None, calibration_status="uncalibrated")
+                self.feedback.evidence.update(posture="not_applicable" if self.feedback.evidence["presence"] == 0
+                                              else "unknown", posture_confidence=None, calibration_status="uncalibrated")
+
+    def push(self, payload, *, m2_status=None, m2_result=None):
         with self.lock:
             previous = self.latest
             expected = previous["frame_id"] + 1 if previous else 0
@@ -67,7 +89,7 @@ class LiveMonitor:
                 raise ValueError("帧须包含结果接口的九个字段")
             if any(type(value) not in (str, int, float, type(None)) for value in payload.values()):
                 raise ValueError("帧字段须为字符串、数值或 null")
-            payload = posture_policy.input_frame(payload, self.posture_mode, self.replay_rows is not None)
+            payload = posture_policy.input_frame(payload, self.base_mode, self.replay_rows is not None)
             fields = {key: "" if value is None else str(value) for key, value in payload.items()}
             row = parse_result_row(fields, self.algorithm, "live input", expected + 2)
             validate_position(row, expected, previous)
@@ -78,6 +100,17 @@ class LiveMonitor:
             now = monotonic()
             self.feedback.observe_silence(previous, self.received_at, now, self.phase)
             interrupted = self.replay_rows is None and self.feedback.interrupted
+            if self.posture_mode == "trial":
+                cal = posture_policy.trial_evidence(row, m2_status, m2_result)
+                if interrupted or (previous and row["timestamp"] - previous["timestamp"] > self.config["data_gap_s"]):
+                    self.machine.clear_pose_event()
+                    self.machine.pose_candidate = self.machine.pose_since = None
+                    cal = None
+                    row.update(posture="unknown", posture_confidence=None, calibration_status="invalid")
+                if cal and cal["start_timestamp"] < self.machine.reference_after:
+                    row.update(posture="unknown", posture_confidence=None, calibration_status="invalid")
+                    cal = None
+                self.machine.alg["calibrations"] = [cal] if cal else []
             self.machine.step(row, interrupted=interrupted)
             self.latest = self.machine.timeline.pop()
             self.feedback.accept(previous, self.latest, row, self.machine.events)
@@ -128,10 +161,10 @@ class LiveMonitor:
                         source_kind=self.meta["source_kind"], phase=phase, available=available,
                         seat_id=self.meta["seat_id"], recording_id=self.meta["recording_id"],
                         algorithm_version=self.algorithm["algorithm_version"],
-                        posture_mode=self.posture_mode,
+                        posture_mode=self.posture_mode, trial_enabled=self.trial_enabled,
                         m2_status=self.m2_status if phase == "receiving" and self.replay_rows is None else None,
                         capabilities=[key for key in ("presence", "posture")
-                                      if self.algorithm["capabilities"].get(key) is True
+                                      if (self.algorithm["capabilities"].get(key) is True or (key == "posture" and self.posture_mode == "trial"))
                                       and (key != "posture" or self.posture_mode != "disabled")],
                         nominal_time=self.nominal_period is not None, state=state,
                         silence_review=self.feedback.review, last_frame_age_s=age,
@@ -172,18 +205,22 @@ def handler_for(monitor, token, launcher=None):
                     snapshot["detector"] = "external" if token else "replay"
                 self.send_json(snapshot)
             elif self.path == "/api/posture":
-                self.send_json(dict(posture_mode="disabled", requirements=posture_policy.REQUIREMENTS,
+                current = launcher.monitor if launcher else monitor
+                self.send_json(dict(posture_mode=current.posture_mode, trial_enabled=current.trial_enabled,
+                                    requirements=posture_policy.REQUIREMENTS,
                                     recordings=list(posture_review.RECORDINGS)))
             elif self.path.startswith("/api/posture/"):
                 name = self.path.removeprefix("/api/posture/")
                 try:
-                    if name == "demo":
+                    if name == "trial":
+                        self.send_json(trial_replay(monitor.config))
+                    elif name == "demo":
                         self.send_json(posture_demo(monitor.config))
                     else:
                         self.send_json(posture_review.summary(name))
                 except KeyError:
                     self.send_json({"error": "未找到录制"}, 404)
-                except (OSError, ValueError, subprocess.SubprocessError):
+                except (OSError, ValueError, ImportError, subprocess.SubprocessError):
                     self.send_json({"error": "无法读取坐姿结果，请检查 C 端文件和 NumPy 环境。"}, 422)
             elif self.path in ASSETS:
                 name, mime = ASSETS[self.path]
@@ -195,10 +232,15 @@ def handler_for(monitor, token, launcher=None):
             if not self.local_host():
                 self.send_json({"error": "仅接受本机监测地址"}, 403)
                 return
-            if self.path in ("/api/detection/start", "/api/detection/stop"):
+            if self.path in ("/api/detection/start", "/api/detection/stop", "/api/posture/on", "/api/posture/off"):
                 origin = f"http://{self.headers['Host']}"
                 if self.headers.get("Origin") != origin or self.headers.get("X-Radar-Control") != "1":
                     self.send_json({"error": "仅接受本机页面操作"}, 403)
+                    return
+                if self.path.startswith("/api/posture/"):
+                    enabled = self.path.endswith("/on")
+                    (launcher or monitor).set_trial(enabled)
+                    self.send_json({"trial_enabled": enabled})
                     return
                 if launcher is None:
                     self.send_json({"detector": "external" if token else "replay"}, 409)
@@ -224,8 +266,9 @@ def handler_for(monitor, token, launcher=None):
                 if not isinstance(payload, dict) or set(payload) != set(RESULT_COLUMNS):
                     raise ValueError("帧须包含现有结果接口的九个字段")
                 status = self.headers.get("X-Radar-M2")
-                frame_id = (launcher.push(payload, authorization, m2_status=status) if launcher is not None
-                            else monitor.push(payload, m2_status=status))
+                result = json.loads(self.headers.get("X-Radar-M2-Result", "null"))
+                frame_id = (launcher.push(payload, authorization, m2_status=status, m2_result=result)
+                            if launcher is not None else monitor.push(payload, m2_status=status, m2_result=result))
             except PermissionError:
                 self.send_json({"error": "需要当前检测会话的接入令牌"}, 401)
                 return
@@ -299,6 +342,41 @@ def load_metadata(meta_path, algorithm_path, *, replay, allow_nominal_live=False
     return meta, validate_algorithm(algorithm, meta, algorithm_path), period
 
 
+def playback_frame(row, evidence):
+    pose = row["posture_state"]
+    return dict(time=row["timestamp"], posture=posture_policy.public_pose(pose),
+                calibration_status=row["calibration_status"], elapsed=row["posture_elapsed_s"],
+                reminder=row["reminder_state"], occupancy_state=row["occupancy_state"],
+                occupancy_pending=bool(row["occupancy_pending"]), review_required=bool(row["review_required"]),
+                release_remaining_s=row["release_remaining_s"],
+                posture_confidence=evidence["posture_confidence"] if evidence["posture"] == pose else None)
+
+
+def trial_replay(config):
+    """Replay the original profiles through the same live detector, without backfill."""
+    import numpy as np
+    engine = posture_review.ENGINE
+    with posture_review.RUN_LOCK:
+        if str(engine) not in sys.path:
+            sys.path.insert(0, str(engine))
+        from tools.live_seat import load_replay, SeatDetector
+        rid = posture_review.RECORDINGS["t01-p01"].name.removesuffix("_result.csv")
+        _, meta, profiles, times, _ = load_replay(str(engine / "examples/real" / (rid + "_raw.npz")))
+        detector = SeatDetector(meta, read_json(engine / "config/M1_dev112p_v0.2.json"),
+                                read_json(engine / "config/region_params_v0.1.json"),
+                                float(np.median(np.diff(times))))
+        algorithm = dict(capabilities=dict(presence=True, posture=False), calibrations=[])
+        session = LiveMonitor(meta, algorithm, config)
+        session.set_trial(True)
+        frames = []
+        for i, profile in enumerate(profiles):
+            raw = detector.feed_frame(profile, float(times[i]), i)
+            session.push(raw, m2_status=detector.m2.status, m2_result=detector.m2.result)
+            frames.append(playback_frame(session.latest, session.feedback.evidence))
+        return dict(posture_mode="trial", source_kind="measured", recording_id=rid, seat_id=meta["seat_id"],
+                    threshold=config["remind_after_s"], frames=frames)
+
+
 def posture_demo(config):
     prefix = str(DEMO).removesuffix("_result.csv")
     meta, algorithm, period = load_metadata(prefix + "_meta.json", prefix + "_algorithm.json", replay=True)
@@ -306,12 +384,9 @@ def posture_demo(config):
     rows = load_recorded_rows(DEMO, algorithm, period)
     for row in rows:
         machine.step(row)
-    return dict(posture_mode="demo", source_kind="synthetic", version="模拟数据", threshold=config["remind_after_s"], frames=[
-        dict(time=row["timestamp"], posture=posture_policy.public_pose(row["posture_state"]),
-             calibration_status=row["calibration_status"],
-             posture_confidence=raw["posture_confidence"] if raw["posture"] == row["posture_state"] else None,
-             elapsed=row["posture_elapsed_s"], reminder=row["reminder_state"])
-        for row, raw in zip(machine.timeline, rows)])
+    return dict(posture_mode="demo", source_kind="synthetic", version="模拟数据", seat_id=meta["seat_id"],
+                threshold=config["remind_after_s"],
+                frames=[playback_frame(row, raw) for row, raw in zip(machine.timeline, rows)])
 
 
 def load_device_session(path, config):
@@ -355,6 +430,7 @@ def main():
         config = validate_config(read_json(args.config))
         rows = None if args.live else load_recorded_rows(replay, algorithm, nominal_period)
         monitor = LiveMonitor(meta, algorithm, config, replay_rows=rows, speed=args.speed, nominal_period=nominal_period)
+        monitor.set_trial(True)
         token = (os.environ.get("RADAR_A_FRAME_TOKEN") or token_urlsafe(24)) if args.live else None
         launcher = None if args.live or args.replay else RadarLauncher(
             monitor, args.device_config, lambda path: load_device_session(path, config)

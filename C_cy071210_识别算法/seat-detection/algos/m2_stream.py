@@ -1,4 +1,4 @@
-"""Run C's M2 on an occupied segment without publishing unvalidated directions."""
+"""Run C's M2 on an occupied segment with separate experimental evidence."""
 import json
 from pathlib import Path
 
@@ -21,8 +21,10 @@ class M2Stream:
         self.anchor = []
         self.last = None
         self.status = status
+        self.result = None
 
     def update(self, profile, row):
+        self.result = None
         if row["quality"] != "ok" or row["presence"] != 1:
             self.reset("waiting" if row["presence"] == 0 else "invalid")
             return
@@ -51,3 +53,11 @@ class M2Stream:
                             ["ok"] * n, self.config, self.region)
         self.status = "evaluated" if result["gate_pass"] and result["posture"][-1] in (
             "reference", "forward", "backward") else "rejected"
+        if self.status == "evaluated":
+            # Match the reference selected by run_m2 on this continuous segment.
+            start = max(1, round(self.config["settle_s"] / float(np.median(np.diff(times)))))
+            end = start + self.config["ref_frames"] - 1
+            pose = result["posture"][-1]
+            self.result = dict(posture="upright" if pose == "reference" else pose,
+                               posture_confidence=float(result["posture_conf"][-1]),
+                               calibration_status="valid", start=times[start], end=times[end])

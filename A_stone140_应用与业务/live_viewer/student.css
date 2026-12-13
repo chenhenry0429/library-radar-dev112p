@@ -136,6 +136,13 @@ h1 {
 
 .detection p { color: var(--muted); font-size: .875rem; }
 
+#replay-bar {margin: 1rem 0; padding: .85rem 1rem; background: var(--panel); border: 1px solid var(--line)}
+.replay-row {display:flex; flex-wrap:wrap; align-items:center; gap:.55rem}
+.replay-row button, .replay-row select {font:inherit; font-size:.9rem; padding:.5rem .7rem; background:#17243a; border:1px solid #394969; color:inherit; cursor:pointer}
+#play {background:var(--free); color:#081521; font-weight:bold}
+#clock {margin-left:auto; font-size:.9rem; font-variant-numeric:tabular-nums; color:var(--free)}
+#seek {display:block; width:100%; margin:.8rem 0 0; accent-color:var(--free); cursor:pointer}
+@media(max-width:480px){#source {width:100%} .replay-row button,.replay-row select {padding:.45rem .55rem}}
 .cards {
   display: grid;
   grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
@@ -407,6 +414,7 @@ progress::-moz-progress-bar { background: var(--progress-fill); }
 
 @media (max-width: 680px) {
   .cards { grid-template-columns: minmax(0, 1fr); }
+  #replay-bar:not([hidden]) + .cards .posture {order:-1}
   .detection { margin: 1.2rem 0 1rem; }
   .detection button { width: 100%; }
   .pose-feedback { margin-bottom: .35rem; }

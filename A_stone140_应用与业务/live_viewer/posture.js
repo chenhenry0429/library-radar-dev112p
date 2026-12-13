@@ -6,7 +6,40 @@ const poses = {
 };
 const calibrations = {valid:"有效", invalid:"无效", calibrating:"标定中", uncalibrated:"未标定"};
 const seek = el("seek"), source = el("source"), strip = el("strip");
-let frames, threshold, target, timer, version = 0;
+let frames, threshold;
+let trialEnabled = false;
+const toggle = el("toggle");
+async function refreshTrial() {
+  try {
+    const response = await fetch("/api/state");
+    const data = await response.json();
+    if (!response.ok || typeof data.trial_enabled !== "boolean") throw new Error();
+    trialEnabled = data.trial_enabled;
+    toggle.textContent = trialEnabled ? "关闭实时提醒" : "开启实时提醒";
+    toggle.setAttribute("aria-pressed", String(trialEnabled));
+    const active = data.mode === "live" && data.phase === "receiving";
+    el("trial-state").textContent = !trialEnabled ? "实时提醒已关闭。" : active ?
+      "实时提醒已开启，请在「使用者」查看当前提示。" :
+      "实时提醒已开启，等待接入雷达数据。";
+    toggle.disabled = false;
+  } catch {
+    el("trial-state").textContent = "无法确认实时提醒状态，请刷新页面。";
+  }
+}
+toggle.onclick = async () => {
+  toggle.disabled = true;
+  try {
+    const response = await fetch("/api/posture/" + (trialEnabled ? "off" : "on"),
+      {method:"POST", headers:{"X-Radar-Control":"1"}});
+    if (!response.ok) throw new Error();
+    await refreshTrial();
+  } catch {
+    el("trial-state").textContent = "操作失败，请重试。";
+    toggle.disabled = false;
+  }
+};
+refreshTrial();
+window.addEventListener("focus", refreshTrial);
 for (const [name, color] of Object.values(poses)) {
   const item = document.createElement("span");
   item.textContent = name;
@@ -25,66 +58,41 @@ function show(index) {
   el("cal").textContent = calibrations[frame.calibration_status];
   el("value").textContent = (frame.elapsed ?? 0).toFixed(1) + " / " + threshold + " 秒";
   el("message").textContent = alert ? "请调整坐姿" : poses[frame.posture][0];
-  el("note").textContent = alert ? "检测到持续" + poses[frame.posture][0] + "，请回到自然坐姿。"
+  el("note").textContent = source.value === "trial" ? (alert ? "算法判断持续" + poses[frame.posture][0] + "，请自行确认。方向可能误判。" : "P01 原始录制逐帧计算，方向可能误判。") : alert ? "检测到持续" + poses[frame.posture][0] + "，请回到自然坐姿。"
       : "模拟数据 · 持续前倾或后靠达到 " + threshold + " 秒时，由座位状态机发出提醒。";
 }
 
-function stop() {
-  clearTimeout(timer);
-  timer = null;
-  el("play").textContent = "播放";
-}
-function play(index) {
-  show(index);
-  if (index === frames.length - 1) return stop();
-  el("play").textContent = "暂停";
-  timer = setTimeout(() => play(index + 1),
-    (frames[index+1].time - frames[index].time) * 1000 / Number(el("speed").value));
-}
-el("play").onclick = () => timer ? stop() : play(+seek.value === frames.length-1 ? 0 : +seek.value);
-el("jump").onclick = () => { stop(); show(target); };
-seek.oninput = () => { stop(); show(+seek.value); };
-strip.onclick = event => { stop(); show(Math.round(event.offsetX / strip.clientWidth * (frames.length-1))); };
-document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); });
+strip.onclick = event => {
+  if (frames) window.radarPlayback.seek(Math.round(event.offsetX / strip.clientWidth * (frames.length - 1)));
+};
 
-async function load() {
-  const request = ++version;
-  stop();
-  const demo = source.value === "demo";
-  el("player").hidden = el("details").hidden = true;
-  el("review").hidden = demo;
-  el("message").classList.remove("alert");
-  el("origin").textContent = demo ? "模拟数据 · 提醒演示" : "实测姿态 · 未开放";
-  el("message").textContent = demo ? "正在读取模拟数据…" : "坐姿未知";
-  el("note").textContent = demo ? "" : "当前仅检测座位占用，不发出实测坐姿提醒。";
-  if (!demo) return;
-  try {
-    const response = await fetch("/api/posture/demo");
-    const data = await response.json();
-    if (request !== version) return;
-    if (!response.ok || data.posture_mode !== "demo" || data.source_kind !== "synthetic") {
-      throw new Error("模拟数据不可用");
-    }
-    frames = data.frames;
-    threshold = data.threshold;
-    target = frames.findIndex(f => f.reminder === "reminded");
-    el("jump").hidden = target < 0;
+function drawPlayback(state) {
+  const review = state.source === "disabled";
+  const trial = state.source === "trial";
+  el("review").hidden = !review;
+  el("player").hidden = el("details").hidden = review || !state.data;
+  el("origin").textContent = review ? "实测验证进度" : trial ? "P01 实测录制回放 · 试用，可能误判" : "模拟数据 · 提醒演示";
+  if (review || !state.data) {
+    el("message").classList.remove("alert");
+    el("message").textContent = review ? "真实坐姿仍待验证" : state.error || "正在读取录制…";
+    el("note").textContent = "";
+    if (review && recording.value) summary();
+    return;
+  }
+  if (frames !== state.data.frames) {
+    frames = state.data.frames;
+    threshold = state.data.threshold;
+    el("label").textContent = trial ? "算法判断" : "模拟姿态";
     strip.width = frames.length;
     const ctx = strip.getContext("2d");
     frames.forEach((frame,i) => {
       ctx.fillStyle = poses[frame.posture][1];
       ctx.fillRect(i,0,1,strip.height);
     });
-    seek.max = frames.length - 1;
-    show(Math.max(0, frames.findIndex(f => f.reminder === "accumulating")));
-    el("player").hidden = el("details").hidden = false;
-  } catch (error) {
-    if (request !== version) return;
-    el("message").textContent = "录制读取失败";
-    el("note").textContent = error.message;
   }
+  show(state.index);
 }
-source.onchange = load;
+
 const recording = el("recording");
 async function summary() {
   const name = recording.value;
@@ -114,6 +122,6 @@ fetch("/api/posture").then(r => r.json()).then(data => {
   }
   for (const name of data.recordings) recording.add(new Option(name.toUpperCase(), name));
   if (data.recordings.includes("t01-p01")) recording.value = "t01-p01";
-  if (recording.value) summary();
+  if (recording.value && source.value === "disabled") summary();
 }).catch(() => { el("summary").textContent = "复核列表暂不可用。"; });
-load();
+bindPlayback(drawPlayback);

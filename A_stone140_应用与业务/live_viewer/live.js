@@ -102,7 +102,7 @@ function render(snapshot) {
   const review = snapshot?.silence_review || state?.review_required;
   const pending = !active || !state || state.occupancy_pending || review;
   const available = active && snapshot.available;
-  const poseSupported = ["demo", "measured"].includes(snapshot?.posture_mode) && snapshot.capabilities.includes("posture");
+  const poseSupported = ["demo", "measured", "trial"].includes(snapshot?.posture_mode) && snapshot.capabilities.includes("posture");
   const paused = pending && !ended;
   const evidence = active ? snapshot.evidence : null;
   setText("connection", phases[phase]);
@@ -111,7 +111,7 @@ function render(snapshot) {
     const origin = snapshot.source_kind === "synthetic" ? "模拟数据" : "实测数据";
     const mode = snapshot.mode === "replay" ? "逐帧回放" : "在线接收";
     const timebase = snapshot.nominal_time ? " · 名义时间" : "";
-    setText("source", mode + " · " + origin + timebase + " · " + snapshot.algorithm_version);
+    setText("source", (snapshot.posture_mode === "trial" ? "坐姿试用，可能误判 · " : "") + mode + " · " + origin + timebase + " · " + snapshot.algorithm_version);
     setText("metadata", "录制 " + snapshot.recording_id + " · 参数版本 " + (snapshot.parameter_version ?? "—"));
   }
   setText("seat", snapshot?.seat_id ? "座位 " + snapshot.seat_id : "座位");
@@ -134,7 +134,7 @@ function render(snapshot) {
   setText("age", phase === "offline" || ended ? "—" : seconds(snapshot?.last_frame_age_s));
   setText("quality", evidence ? quality[evidence.quality] : "—");
   const m2 = {waiting: "等待入座", collecting: "采集参考与对比帧", invalid: "输入无效，重新采集",
-    evaluated: "已计算 · 方向未开放", rejected: "已拒识 · 坐姿未知"};
+    evaluated: "已完成计算", rejected: "已拒识 · 坐姿未知"};
   setText("m2-status", active ? m2[snapshot?.m2_status] ?? "—" : "—");
   setText("presence", evidence ? withScore(presence[evidence.presence], evidence.presence_confidence) : "—");
   setText("target-count", evidence?.target_count >= 0 ? String(evidence.target_count) : "—");

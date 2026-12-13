@@ -84,6 +84,41 @@ class ReviewTests(unittest.TestCase):
         self.assertEqual(snap["evidence"]["posture"], "unknown")
         self.assertFalse(any(e["event_type"] == "reminder" for e in snap["events"]))
 
+    def test_trial_replay_and_toggle(self):
+        from live_monitor import trial_replay
+        data = trial_replay(self.config)
+        self.assertEqual((data["posture_mode"], data["source_kind"]), ("trial", "measured"))
+        alert = next(f for f in data["frames"] if f["reminder"] == "reminded")
+        self.assertEqual(alert["posture"], "backward")
+        self.assertEqual(alert["occupancy_state"], "in_use")
+        self.assertFalse(alert["occupancy_pending"] or alert["review_required"])
+        self.assertEqual(alert["calibration_status"], "valid")
+        self.assertTrue(data["seat_id"])
+        self.assertGreaterEqual(alert["elapsed"], self.config["remind_after_s"])
+        prefix = str(DEMO).removesuffix("_result.csv")
+        meta, algo, period = load_metadata(prefix + "_meta.json", prefix + "_algorithm.json", replay=True)
+        meta["source_kind"] = "measured"
+        algo["capabilities"]["posture"] = False
+        monitor = LiveMonitor(meta, algo, self.config)
+        monitor.set_trial(True)
+        raw = load_recorded_rows(DEMO, load_metadata(prefix + "_meta.json", prefix + "_algorithm.json",
+                                                     replay=True)[1], period)[300]
+        result = dict(posture="forward", posture_confidence=0.9, calibration_status="valid", start=4, end=8)
+        def feed(i, status="evaluated"):
+            monitor.push(dict(raw, frame_id=i, timestamp=i if i < 24 else i + 3, posture="unknown", posture_confidence=None,
+                              calibration_status="uncalibrated"), m2_status=status, m2_result=result)
+        for i in range(23):
+            feed(i)
+        self.assertEqual(monitor.snapshot()["state"]["reminder_state"], "reminded")
+        feed(23, "rejected")
+        self.assertEqual(monitor.snapshot()["state"]["posture_state"], "unknown")
+        feed(24)
+        self.assertIsNone(monitor.snapshot()["state"]["posture_elapsed_s"])
+        monitor.set_trial(False)
+        feed(25)
+        self.assertEqual(monitor.snapshot()["capabilities"], ["presence"])
+        self.assertEqual(monitor.snapshot()["evidence"]["posture"], "unknown")
+
     def test_gate_requires_all_conditions(self):
         passed = dict(feature="test", method="leave_one_cycle_out", min_class_gap=2, repeat_range=1,
                       independent_participants=True, rejection_rules=True, fixed_reference=True, fixed_sync=True)

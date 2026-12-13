@@ -88,7 +88,7 @@ def _frame_already_accepted(opener, post_url, token, fid):
     return False
 
 
-def post_row(opener, url, token, row, retry_max=8, retry_base=1.0, *, m2_status=None):
+def post_row(opener, url, token, row, retry_max=8, retry_base=1.0, *, m2_status=None, m2_result=None):
     """串行 POST 一帧（A 契约：九字段 JSON；成功响应后才发下一帧）。
 
     失败规则见模块 docstring（A↔C 收口 2026-11-19）：HTTP 状态错误不重试；
@@ -105,6 +105,8 @@ def post_row(opener, url, token, row, retry_max=8, retry_base=1.0, *, m2_status=
                      "Authorization": f"Bearer {token}"})
         if m2_status:
             req.add_header("X-Radar-M2", m2_status)
+        if m2_status == "evaluated" and m2_result:
+            req.add_header("X-Radar-M2-Result", json.dumps(m2_result, allow_nan=False))
         try:
             with opener.open(req, timeout=10) as resp:
                 accepted = json.loads(resp.read().decode("utf-8")).get(
@@ -303,7 +305,7 @@ def main():
         row = det.feed_frame(X[i], float(ts[i]), frame_id=int(fids[i]))
         if opener is not None:
             post_row(opener, args.post_url, args.token, row,
-                     retry_max=args.retry_max, retry_base=args.retry_base, m2_status=det.m2.status)
+                     retry_max=args.retry_max, retry_base=args.retry_base, m2_status=det.m2.status, m2_result=det.m2.result)
         if args.interval > 0:
             time.sleep(args.interval)
         if (i + 1) % 200 == 0 or i + 1 == n:

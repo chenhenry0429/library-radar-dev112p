@@ -11,7 +11,7 @@
     逐帧因果推进，不回改历史——离线/在线逐字节一致（12 组回归验证）。
   * 输出：九字段行 dict（contract v1 RESULT_COLUMNS），逐帧返回；
     A 侧按其 /api/frame 契约 POST（本模块不耦合 HTTP）。
-  * M2 在连续有人且参考窗、对比窗完整后计算，只报告运行状态，不回填历史。
+  * M2 在连续有人且参考窗、对比窗完整后计算，提供独立试用结果，不回填历史。
     九字段仍只提供占用与 unknown/not_applicable，不发布未经验证的方向。
 
 会话生命周期：
@@ -301,7 +301,7 @@ class SeatDetector:
             "online v0.1: M1 real-time presence only; posture column is the "
             "interface placeholder (not_applicable when empty, unknown when "
             "occupied, calibration_status=uncalibrated). M2 v0.1 runs for "
-            "diagnostics only without backfilling earlier frames; "
+            "optional trial feedback without backfilling earlier frames; "
             "see CAPABILITIES_AND_KNOWN_ISSUES.md")
 
     def session_summary(self):

@@ -50,5 +50,27 @@ def input_frame(payload, mode, replay):
     return payload
 
 
+def trial_evidence(row, status, result):
+    """Only accept current, gated evidence with a completed personal reference."""
+    if row["presence"] != 1 or row["quality"] != "ok":
+        return None
+    if status == "collecting":
+        row["calibration_status"] = "calibrating"
+        return None
+    row["calibration_status"] = "invalid"
+    if status != "evaluated" or not isinstance(result, dict):
+        return None
+    pose = result.get("posture")
+    score, start, end = (result.get(k) for k in ("posture_confidence", "start", "end"))
+    if (pose not in ("upright", "forward", "backward") or result.get("calibration_status") != "valid"
+            or not all(type(x) in (int, float) and isfinite(x) for x in (score, start, end))
+            or not 0 <= score <= 1 or not 0 <= start < end < row["timestamp"]):
+        return None
+    row.update(posture="reference" if pose == "upright" else pose,
+               posture_confidence=score, calibration_status="valid")
+    return dict(start_timestamp=start, end_timestamp=end, valid_from_timestamp=row["timestamp"],
+                invalid_from_timestamp=None)
+
+
 def public_pose(pose):
     return "upright" if pose == "reference" else pose

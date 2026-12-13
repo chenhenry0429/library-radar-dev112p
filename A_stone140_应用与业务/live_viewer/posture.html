@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>坐姿提示</title>
   <link rel="stylesheet" href="/posture.css">
+  <script src="/playback.js" defer></script>
   <script defer src="/posture.js"></script>
 </head>
 <body>
@@ -12,19 +13,24 @@
   <header>
     <h1>坐姿提示</h1>
     <select aria-label="姿态模式" id="source">
-      <option value="disabled">未开放 · 当前</option>
+      <option value="trial">实测录制 · P01 试用</option>
+      <option value="disabled">算法复核 · 开放条件</option>
       <option value="demo">演示 · 模拟数据</option>
-      <option value="measured" disabled>实测姿态 · 未通过验证</option>
     </select>
   </header>
+  <section>
+    <div class="row"><strong>实时坐姿提醒 · 试用</strong><button id="toggle" disabled>读取设置中</button></div>
+    <p id="trial-state" role="status"></p>
+    <p>方向识别尚未通过验证，坐正也可能被判为后靠。下方回放独立于实时开关。</p>
+  </section>
   <section>
     <div id="origin"></div>
     <h2 id="message" role="status">正在读取录制…</h2>
     <p id="note"></p>
     <div id="review">
-      <h3>为什么保持未知？</h3>
+      <h3>为什么仍处于试用阶段？</h3>
       <p>三类姿态的特征仍有重叠。17:01 同步复测中，6 段坐正有 5 段被误判为后靠。晃板引起约 0.35 bin 的场景变化，超过约 ±0.05 bin 的姿势差异。</p>
-      <h3>开放实测需同时满足</h3>
+      <h3>正式开放需同时满足</h3>
       <ul id="requirements"></ul>
       <label>M2 实测录制逐帧复核　<select id="recording"></select></label>
       <p id="stream-counts"></p>

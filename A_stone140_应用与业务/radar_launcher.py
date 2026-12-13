@@ -122,6 +122,7 @@ class RadarLauncher:
                 print(f"雷达启动失败：{error}", file=sys.stderr, flush=True)
                 self.status = "launch_failed"
                 return self.status
+            monitor.set_trial(self.monitor.trial_enabled)
             self.monitor.stop.set()
             self.monitor, self.process, self.token = monitor, process, token
             self.stop_file = stop_file
@@ -135,12 +136,16 @@ class RadarLauncher:
     def stop(self):
         return self._stop_process("stopped")
 
-    def push(self, payload, authorization, *, m2_status=None):
+    def set_trial(self, enabled):
+        with self.lock:
+            self.monitor.set_trial(enabled)
+
+    def push(self, payload, authorization, *, m2_status=None, m2_result=None):
         with self.lock:
             self._check_process()
             if self.token is None or not compare_digest(authorization, f"Bearer {self.token}".encode()):
                 raise PermissionError
-            frame_id = self.monitor.push(payload, m2_status=m2_status)
+            frame_id = self.monitor.push(payload, m2_status=m2_status, m2_result=m2_result)
             self.status = "running"
             self.deadline.cancel()
             return frame_id

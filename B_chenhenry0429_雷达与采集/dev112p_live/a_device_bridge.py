@@ -108,7 +108,7 @@ def forward_frames(b_dir, c_dir, args, url, token, stop, stop_file, reference_al
                                         frame.timestamp, frame.frame_id)
             try:
                 frame_id = post_row(opener, url, token, row, retry_max=1, retry_base=0.2,
-                                    m2_status=detector.m2.status)
+                                    m2_status=detector.m2.status, m2_result=detector.m2.result)
             except RuntimeError:
                 if stop.is_set() or stop_file.is_file():
                     break

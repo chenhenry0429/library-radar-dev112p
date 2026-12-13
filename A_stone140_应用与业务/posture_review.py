@@ -85,5 +85,5 @@ def summary(name):
     valid = sum(frame["calibration"] == "valid" for frame in frames)
     return dict(posture_mode="disabled", source_kind="review", version=result["version"],
                 frame_count=len(frames), valid_calibration_frames=valid, m2_counts=counts,
-                reason=("通过旧版标定检查，但三类坐姿仍有重叠，不能据此判断实时方向。"
+                reason=("通过旧版标定检查，但三类坐姿仍有重叠，实测提醒仍可能误判。"
                         if valid else "本录制没有通过 M2 标定检查的帧，无法判断方向。"))

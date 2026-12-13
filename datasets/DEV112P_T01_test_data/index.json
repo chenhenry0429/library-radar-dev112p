@@ -446,11 +446,11 @@
       "recording_id": "T01_20261213_115114_posture_calibration",
       "path": "retests/T01_20261213_115114_posture_calibration",
       "frame_groups": 1230,
-      "actual_action_mark_count": 0,
+      "actual_action_mark_count": 26,
       "source_dat_sha256": "fa83073f06fbebe6a3968a75d8aaa850893d816b4decadbca636836d309f4add",
       "group": "retests",
       "scenario": "posture_calibration_changed_placement",
-      "description": "变更摆位坐姿标定录制，实测几何与动作秒表待补"
+      "description": "实测胸口距雷达 20 cm，单人三遍前倾、回正、后靠，保留实际起止秒表"
     }
   ]
 }

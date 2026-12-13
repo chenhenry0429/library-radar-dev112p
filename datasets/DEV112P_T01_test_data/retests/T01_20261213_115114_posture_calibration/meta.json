@@ -197,9 +197,114 @@
     "raw_npz_sha256": "d7216ecef7f56a08f0077ac9cd09f37cfa54b879dc496cb009e9b4845ae201a4"
   },
   "annotation": {
-    "actual_action_timestamps_available": false,
-    "stopwatch_events": [],
-    "stopwatch_origin": null,
+    "actual_action_timestamps_available": true,
+    "stopwatch_events": [
+      {
+        "time_s": 38.69,
+        "event": "首次坐直坐稳"
+      },
+      {
+        "time_s": 50,
+        "event": "第1遍：开始前倾"
+      },
+      {
+        "time_s": 51.41,
+        "event": "第1遍：前倾到位"
+      },
+      {
+        "time_s": 67.98,
+        "event": "第1遍：开始坐直"
+      },
+      {
+        "time_s": 69.18,
+        "event": "第1遍：坐直到位"
+      },
+      {
+        "time_s": 80.84,
+        "event": "第1遍：开始后靠"
+      },
+      {
+        "time_s": 82.36,
+        "event": "第1遍：后靠到位"
+      },
+      {
+        "time_s": 98.27,
+        "event": "第1遍：开始坐直"
+      },
+      {
+        "time_s": 99.9,
+        "event": "第1遍：坐直到位"
+      },
+      {
+        "time_s": 110.93,
+        "event": "第2遍：开始前倾"
+      },
+      {
+        "time_s": 112.81,
+        "event": "第2遍：前倾到位"
+      },
+      {
+        "time_s": 128.33,
+        "event": "第2遍：开始坐直"
+      },
+      {
+        "time_s": 130.88,
+        "event": "第2遍：坐直到位"
+      },
+      {
+        "time_s": 141.15,
+        "event": "第2遍：开始后靠"
+      },
+      {
+        "time_s": 144.88,
+        "event": "第2遍：后靠到位"
+      },
+      {
+        "time_s": 160.32,
+        "event": "第2遍：开始坐直"
+      },
+      {
+        "time_s": 161.89,
+        "event": "第2遍：坐直到位"
+      },
+      {
+        "time_s": 172.55,
+        "event": "第3遍：开始前倾"
+      },
+      {
+        "time_s": 174.38,
+        "event": "第3遍：前倾到位"
+      },
+      {
+        "time_s": 190.24,
+        "event": "第3遍：开始坐直"
+      },
+      {
+        "time_s": 192.44,
+        "event": "第3遍：坐直到位"
+      },
+      {
+        "time_s": 203.58,
+        "event": "第3遍：开始后靠"
+      },
+      {
+        "time_s": 205.83,
+        "event": "第3遍：后靠到位"
+      },
+      {
+        "time_s": 222.41,
+        "event": "第3遍：开始坐直"
+      },
+      {
+        "time_s": 223.93,
+        "event": "第3遍：坐直到位"
+      },
+      {
+        "time_s": 240.44,
+        "event": "停止录制"
+      }
+    ],
+    "stopwatch_origin": "operator clicked Start",
     "plan_is_ground_truth": false
   },
   "capture_start": "2026-12-13T11:51:14+08:00",

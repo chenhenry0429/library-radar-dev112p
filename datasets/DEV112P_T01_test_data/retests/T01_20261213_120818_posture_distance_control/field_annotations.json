@@ -1,0 +1,252 @@
+{
+  "recording_id": "T01_20261213_120818_posture_distance_control",
+  "source_folder": "2026_12_13_12_08_18",
+  "scenario": "posture_distance_control",
+  "description": "实测胸口距雷达 40 cm，三遍前倾、坐直、后靠，保留实际起止秒表",
+  "radar_to_upright_chest_cm": 40,
+  "planned_radar_to_upright_chest_cm": 40,
+  "stopwatch_events": [
+    {
+      "time_s": 36.85,
+      "event": "首次坐直坐稳",
+      "kind": "action"
+    },
+    {
+      "time_s": 57.83,
+      "event": "第1遍：开始前倾",
+      "kind": "action"
+    },
+    {
+      "time_s": 59.42,
+      "event": "第1遍：前倾到位",
+      "kind": "action"
+    },
+    {
+      "time_s": 75.93,
+      "event": "第1遍：开始坐直",
+      "kind": "action"
+    },
+    {
+      "time_s": 77.22,
+      "event": "第1遍：坐直到位",
+      "kind": "action"
+    },
+    {
+      "time_s": 87.79,
+      "event": "第1遍：开始后靠",
+      "kind": "action"
+    },
+    {
+      "time_s": 88.79,
+      "event": "第1遍：后靠到位",
+      "kind": "action"
+    },
+    {
+      "time_s": 104.25,
+      "event": "第1遍：开始坐直",
+      "kind": "action"
+    },
+    {
+      "time_s": 105.39,
+      "event": "第1遍：坐直到位",
+      "kind": "action"
+    },
+    {
+      "time_s": 116.16,
+      "event": "第2遍：开始前倾",
+      "kind": "action"
+    },
+    {
+      "time_s": 117.28,
+      "event": "第2遍：前倾到位",
+      "kind": "action"
+    },
+    {
+      "time_s": 133.31,
+      "event": "第2遍：开始坐直",
+      "kind": "action"
+    },
+    {
+      "time_s": 134.76,
+      "event": "第2遍：坐直到位",
+      "kind": "action"
+    },
+    {
+      "time_s": 145.53,
+      "event": "第2遍：开始后靠",
+      "kind": "action"
+    },
+    {
+      "time_s": 146.92,
+      "event": "第2遍：后靠到位",
+      "kind": "action"
+    },
+    {
+      "time_s": 162.31,
+      "event": "第2遍：开始坐直",
+      "kind": "action"
+    },
+    {
+      "time_s": 163.29,
+      "event": "第2遍：坐直到位",
+      "kind": "action"
+    },
+    {
+      "time_s": 174.4,
+      "event": "第3遍：开始前倾",
+      "kind": "action"
+    },
+    {
+      "time_s": 175.79,
+      "event": "第3遍：前倾到位",
+      "kind": "action"
+    },
+    {
+      "time_s": 190.89,
+      "event": "第3遍：开始坐直",
+      "kind": "action"
+    },
+    {
+      "time_s": 192.38,
+      "event": "第3遍：坐直到位",
+      "kind": "action"
+    },
+    {
+      "time_s": 203.03,
+      "event": "第3遍：开始后靠",
+      "kind": "action"
+    },
+    {
+      "time_s": 204.43,
+      "event": "第3遍：后靠到位",
+      "kind": "action"
+    },
+    {
+      "time_s": 221.2,
+      "event": "第3遍：开始坐直",
+      "kind": "action"
+    },
+    {
+      "time_s": 222.47,
+      "event": "第3遍：坐直到位",
+      "kind": "action"
+    },
+    {
+      "time_s": 240.35,
+      "event": "停止录制",
+      "kind": "recording_boundary"
+    }
+  ],
+  "stable_windows": [
+    {
+      "pose": "forward",
+      "cycle": 1,
+      "start_s": 59.42,
+      "end_s": 75.93,
+      "duration_s": 16.51
+    },
+    {
+      "pose": "reference",
+      "cycle": 1,
+      "start_s": 77.22,
+      "end_s": 87.79,
+      "duration_s": 10.57
+    },
+    {
+      "pose": "backward",
+      "cycle": 1,
+      "start_s": 88.79,
+      "end_s": 104.25,
+      "duration_s": 15.46
+    },
+    {
+      "pose": "reference",
+      "cycle": 1,
+      "start_s": 105.39,
+      "end_s": 116.16,
+      "duration_s": 10.77
+    },
+    {
+      "pose": "forward",
+      "cycle": 2,
+      "start_s": 117.28,
+      "end_s": 133.31,
+      "duration_s": 16.03
+    },
+    {
+      "pose": "reference",
+      "cycle": 2,
+      "start_s": 134.76,
+      "end_s": 145.53,
+      "duration_s": 10.77
+    },
+    {
+      "pose": "backward",
+      "cycle": 2,
+      "start_s": 146.92,
+      "end_s": 162.31,
+      "duration_s": 15.39
+    },
+    {
+      "pose": "reference",
+      "cycle": 2,
+      "start_s": 163.29,
+      "end_s": 174.4,
+      "duration_s": 11.11
+    },
+    {
+      "pose": "forward",
+      "cycle": 3,
+      "start_s": 175.79,
+      "end_s": 190.89,
+      "duration_s": 15.1
+    },
+    {
+      "pose": "reference",
+      "cycle": 3,
+      "start_s": 192.38,
+      "end_s": 203.03,
+      "duration_s": 10.65
+    },
+    {
+      "pose": "backward",
+      "cycle": 3,
+      "start_s": 204.43,
+      "end_s": 221.2,
+      "duration_s": 16.77
+    },
+    {
+      "pose": "reference",
+      "cycle": 3,
+      "start_s": 222.47,
+      "end_s": 240.35,
+      "duration_s": 17.88
+    }
+  ],
+  "initial_upright_reference_window": {
+    "start_s": 36.85,
+    "end_s": 57.83
+  },
+  "radar_source_time_basis": "nominal_device_counter",
+  "stopwatch_to_radar_offset_s": null,
+  "integrity": {
+    "frame_groups": 1232,
+    "validated_data_packets": 315148,
+    "complete_frames": 1230,
+    "partial_frame_ids": [
+      0,
+      1231
+    ],
+    "valid_packets_in_partial_frames": [
+      212,
+      56
+    ],
+    "excluded_non_fft_wrappers": 94,
+    "unparsed_source_bytes": 0,
+    "detected_counter_gap_frames_modulo_16": 0,
+    "source_dat_sha256": "b0c102cbf503bfc87f90f0d0555ca2027d547f1a2e3bd420a5f4bff0d6306755",
+    "source_config_sha256": "b1013256059cc1695fbd4f758c8ba0beab6dcddb54c79d51d5ebc7d8252919af",
+    "raw_npz_sha256": "fe10fcbfa29c5c78b404b4d11f590c513cfee353b11e196ac257c129e508c55c"
+  },
+  "setup_note": "坐直时胸口到雷达实测 40 cm。雷达高度、俯仰角和动作幅度未量化。"
+}

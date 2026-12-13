@@ -3,7 +3,7 @@
   "archive_version": 1,
   "new_replay_code_commit": "d58edc8",
   "new_replay_algorithm_source": "9c34389",
-  "recording_count": 39,
+  "recording_count": 40,
   "recordings": [
     {
       "recording_id": "T01_P01_R01",
@@ -451,6 +451,16 @@
       "group": "retests",
       "scenario": "posture_calibration_changed_placement",
       "description": "实测胸口距雷达 20 cm，单人三遍前倾、回正、后靠，保留实际起止秒表"
+    },
+    {
+      "recording_id": "T01_20261213_120818_posture_distance_control",
+      "path": "retests/T01_20261213_120818_posture_distance_control",
+      "frame_groups": 1232,
+      "actual_action_mark_count": 26,
+      "source_dat_sha256": "b0c102cbf503bfc87f90f0d0555ca2027d547f1a2e3bd420a5f4bff0d6306755",
+      "group": "retests",
+      "scenario": "posture_distance_control",
+      "description": "实测胸口距雷达 40 cm，三遍前倾、坐直、后靠，保留实际起止秒表"
     }
   ]
 }

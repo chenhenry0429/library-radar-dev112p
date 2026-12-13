@@ -1,0 +1,140 @@
+{
+  "recording_id": "T01_20261213_170154_posture_sync",
+  "method": "frame-to-frame norm of odd/even chirp complex profile differences across chips and RX, bins 1–4; fixed threshold 10000",
+  "start_marker_check": {
+    "recording_id": "T01_20261213_170154_posture_sync",
+    "markers": [
+      {
+        "frame_id": 192,
+        "nominal_time_s": 37.152,
+        "stopwatch_s": 37.82,
+        "stopwatch_end_s": 41.56,
+        "motion_signal_counts": 22392.8671875
+      },
+      {
+        "frame_id": 676,
+        "nominal_time_s": 130.806,
+        "stopwatch_s": 129.88,
+        "stopwatch_end_s": 134.43,
+        "motion_signal_counts": 43938.4375
+      },
+      {
+        "frame_id": 1405,
+        "nominal_time_s": 271.8675,
+        "stopwatch_s": 271.53,
+        "stopwatch_end_s": 275.13,
+        "motion_signal_counts": 25073.435546875
+      }
+    ],
+    "acceptance_limit_s": 0.2,
+    "candidate_threshold_counts": 10000,
+    "candidate_search_bounds_s": [
+      [
+        35.82,
+        43.56
+      ],
+      [
+        127.88,
+        136.43
+      ],
+      [
+        269.53,
+        277.13
+      ]
+    ],
+    "marker_status": "waveform onset candidates; independent correspondence unverified",
+    "proposed_scale": 0.9957160903306341,
+    "proposed_offset_s": 0.8271558120362812,
+    "middle_marker_predicted_stopwatch_s": 131.0727947238252,
+    "middle_marker_observed_minus_predicted_s": -1.192794723825216,
+    "passed": false
+  },
+  "end_marker_check": {
+    "recording_id": "T01_20261213_170154_posture_sync",
+    "markers": [
+      {
+        "frame_id": 218,
+        "nominal_time_s": 42.183,
+        "stopwatch_s": 41.56,
+        "motion_signal_counts": 11763.322265625
+      },
+      {
+        "frame_id": 699,
+        "nominal_time_s": 135.25650000000002,
+        "stopwatch_s": 134.43,
+        "motion_signal_counts": 13208.9375
+      },
+      {
+        "frame_id": 1426,
+        "nominal_time_s": 275.931,
+        "stopwatch_s": 275.13,
+        "motion_signal_counts": 31257.84375
+      }
+    ],
+    "marker_type": "last_above_threshold",
+    "acceptance_limit_s": 0.2,
+    "candidate_threshold_counts": 10000,
+    "proposed_scale": 0.9992384961582559,
+    "proposed_offset_s": -0.5908774834437054,
+    "middle_marker_predicted_stopwatch_s": 134.56262417218545,
+    "middle_marker_observed_minus_predicted_s": -0.13262417218544442,
+    "other_start_marker_residuals_s": [
+      1.2871688741721812,
+      -0.23551324503313253,
+      0.46040562913901795
+    ],
+    "passed": true,
+    "use": "exploratory only"
+  },
+  "end_marker_threshold_sensitivity": [
+    {
+      "threshold": 5000,
+      "mid_end_residual_s": -0.05569892473118898,
+      "start_residuals_s": [
+        1.2830107526881704,
+        -0.16226633581473493,
+        0.6502398676591952
+      ]
+    },
+    {
+      "threshold": 7500,
+      "mid_end_residual_s": -0.13262417218544442,
+      "start_residuals_s": [
+        1.2871688741721812,
+        -0.23551324503313253,
+        0.46040562913901795
+      ]
+    },
+    {
+      "threshold": 10000,
+      "mid_end_residual_s": -0.13262417218544442,
+      "start_residuals_s": [
+        1.2871688741721812,
+        -0.23551324503313253,
+        0.46040562913901795
+      ]
+    },
+    {
+      "threshold": 15000,
+      "mid_end_residual_s": -0.05569892473118898,
+      "start_residuals_s": [
+        1.0898180314309371,
+        -0.355459057071954,
+        0.4570471464019761
+      ]
+    },
+    {
+      "threshold": 20000,
+      "mid_end_residual_s": -0.05569892473118898,
+      "start_residuals_s": [
+        1.0898180314309371,
+        -0.355459057071954,
+        0.4570471464019761
+      ]
+    }
+  ],
+  "formal_sync_passed": false,
+  "qualified_alignment": null,
+  "stopwatch_stop_s": 301.95,
+  "nominal_radar_last_s": 302.247
+}

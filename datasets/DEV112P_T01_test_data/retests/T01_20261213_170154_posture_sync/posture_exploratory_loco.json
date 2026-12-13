@@ -1,0 +1,212 @@
+{
+  "status": "exploratory_only",
+  "start_marker_sync_passed": false,
+  "end_marker_independent_residuals_s": [
+    -0.13262417218544442
+  ],
+  "cases": [
+    {
+      "assumed_stopwatch_minus_nominal_s": -0.5908774834437054,
+      "stopwatch_seconds_per_nominal_second": 0.9992384961582559,
+      "stable_windows": 12,
+      "interior_frames_by_window": [
+        65,
+        32,
+        52,
+        35,
+        61,
+        32,
+        59,
+        91,
+        58,
+        36,
+        57,
+        35
+      ],
+      "labels": [
+        "forward",
+        "reference",
+        "backward",
+        "reference",
+        "forward",
+        "reference",
+        "backward",
+        "reference",
+        "forward",
+        "reference",
+        "backward",
+        "reference"
+      ],
+      "scores": {
+        "bin2_4_centroid": {
+          "correct": 6,
+          "by_pose": {
+            "reference": [
+              1,
+              6
+            ],
+            "forward": [
+              2,
+              3
+            ],
+            "backward": [
+              3,
+              3
+            ]
+          },
+          "prediction": [
+            "backward",
+            "backward",
+            "backward",
+            "reference",
+            "forward",
+            "backward",
+            "backward",
+            "backward",
+            "forward",
+            "backward",
+            "backward",
+            "backward"
+          ]
+        }
+      },
+      "offset_adjustment_s": 0
+    },
+    {
+      "assumed_stopwatch_minus_nominal_s": -0.7908774834437053,
+      "stopwatch_seconds_per_nominal_second": 0.9992384961582559,
+      "stable_windows": 12,
+      "interior_frames_by_window": [
+        64,
+        32,
+        52,
+        35,
+        61,
+        32,
+        59,
+        91,
+        58,
+        36,
+        57,
+        35
+      ],
+      "labels": [
+        "forward",
+        "reference",
+        "backward",
+        "reference",
+        "forward",
+        "reference",
+        "backward",
+        "reference",
+        "forward",
+        "reference",
+        "backward",
+        "reference"
+      ],
+      "scores": {
+        "bin2_4_centroid": {
+          "correct": 6,
+          "by_pose": {
+            "reference": [
+              1,
+              6
+            ],
+            "forward": [
+              2,
+              3
+            ],
+            "backward": [
+              3,
+              3
+            ]
+          },
+          "prediction": [
+            "backward",
+            "backward",
+            "backward",
+            "reference",
+            "forward",
+            "backward",
+            "backward",
+            "backward",
+            "forward",
+            "backward",
+            "backward",
+            "backward"
+          ]
+        }
+      },
+      "offset_adjustment_s": -0.2
+    },
+    {
+      "assumed_stopwatch_minus_nominal_s": -0.3908774834437054,
+      "stopwatch_seconds_per_nominal_second": 0.9992384961582559,
+      "stable_windows": 12,
+      "interior_frames_by_window": [
+        65,
+        32,
+        52,
+        35,
+        61,
+        32,
+        59,
+        91,
+        58,
+        36,
+        57,
+        35
+      ],
+      "labels": [
+        "forward",
+        "reference",
+        "backward",
+        "reference",
+        "forward",
+        "reference",
+        "backward",
+        "reference",
+        "forward",
+        "reference",
+        "backward",
+        "reference"
+      ],
+      "scores": {
+        "bin2_4_centroid": {
+          "correct": 6,
+          "by_pose": {
+            "reference": [
+              1,
+              6
+            ],
+            "forward": [
+              2,
+              3
+            ],
+            "backward": [
+              3,
+              3
+            ]
+          },
+          "prediction": [
+            "backward",
+            "backward",
+            "backward",
+            "reference",
+            "forward",
+            "backward",
+            "backward",
+            "backward",
+            "forward",
+            "backward",
+            "backward",
+            "backward"
+          ]
+        }
+      },
+      "offset_adjustment_s": 0.2
+    }
+  ],
+  "recording_id": "T01_20261213_170154_posture_sync",
+  "feature": "amplitude-weighted range-centroid of bins 2–4, split by chip, RX, and chirp parity"
+}

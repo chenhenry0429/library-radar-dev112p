@@ -3,7 +3,7 @@
   "archive_version": 1,
   "new_replay_code_commit": "d58edc8",
   "new_replay_algorithm_source": "9c34389",
-  "recording_count": 41,
+  "recording_count": 42,
   "recordings": [
     {
       "recording_id": "T01_P01_R01",
@@ -471,6 +471,16 @@
       "group": "retests",
       "scenario": "posture_sync_marker_control",
       "description": "胸口实测 40 cm，三次晃板与三遍坐姿；秒表和雷达波形的同步校验未通过"
+    },
+    {
+      "recording_id": "T01_20261213_170154_posture_sync",
+      "path": "retests/T01_20261213_170154_posture_sync",
+      "frame_groups": 1563,
+      "actual_action_mark_count": 32,
+      "source_dat_sha256": "2376f668481cf9a78713e8ced69642b7bfb3983930819e09214c98da6399c2d9",
+      "group": "retests",
+      "scenario": "posture_sync_marker_retest",
+      "description": "实测胸口距雷达 40 cm，三次晃板与三遍坐姿，附同步及 bin 2–4 诊断"
     }
   ]
 }

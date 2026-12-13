@@ -1,0 +1,283 @@
+{
+  "recording_id": "T01_20261213_170154_posture_sync",
+  "source_folder": "2026_12_13_17_01_54",
+  "scenario": "posture_sync_marker_retest",
+  "radar_to_upright_chest_cm": 40,
+  "stopwatch_events": [
+    {
+      "time_s": 37.82,
+      "event": "第1次晃板开始",
+      "kind": "sync_marker"
+    },
+    {
+      "time_s": 41.56,
+      "event": "第1次晃板结束",
+      "kind": "sync_marker"
+    },
+    {
+      "time_s": 54.57,
+      "event": "首次坐直坐稳",
+      "kind": "action"
+    },
+    {
+      "time_s": 72.49,
+      "event": "第1遍：开始前倾",
+      "kind": "action"
+    },
+    {
+      "time_s": 74.17,
+      "event": "第1遍：前倾到位",
+      "kind": "action"
+    },
+    {
+      "time_s": 90.66,
+      "event": "第1遍：开始坐直",
+      "kind": "action"
+    },
+    {
+      "time_s": 92.13,
+      "event": "第1遍：坐直到位",
+      "kind": "action"
+    },
+    {
+      "time_s": 102.28,
+      "event": "第1遍：开始后靠",
+      "kind": "action"
+    },
+    {
+      "time_s": 103.66,
+      "event": "第1遍：后靠到位",
+      "kind": "action"
+    },
+    {
+      "time_s": 117.78,
+      "event": "第1遍：开始坐直",
+      "kind": "action"
+    },
+    {
+      "time_s": 119.14,
+      "event": "第1遍：坐直到位",
+      "kind": "action"
+    },
+    {
+      "time_s": 129.88,
+      "event": "第2次晃板开始",
+      "kind": "sync_marker"
+    },
+    {
+      "time_s": 134.43,
+      "event": "第2次晃板结束",
+      "kind": "sync_marker"
+    },
+    {
+      "time_s": 145.21,
+      "event": "第2遍：开始前倾",
+      "kind": "action"
+    },
+    {
+      "time_s": 147.24,
+      "event": "第2遍：前倾到位",
+      "kind": "action"
+    },
+    {
+      "time_s": 162.91,
+      "event": "第2遍：开始坐直",
+      "kind": "action"
+    },
+    {
+      "time_s": 164.56,
+      "event": "第2遍：坐直到位",
+      "kind": "action"
+    },
+    {
+      "time_s": 174.76,
+      "event": "第2遍：开始后靠",
+      "kind": "action"
+    },
+    {
+      "time_s": 175.86,
+      "event": "第2遍：后靠到位",
+      "kind": "action"
+    },
+    {
+      "time_s": 191.18,
+      "event": "第2遍：开始坐直",
+      "kind": "action"
+    },
+    {
+      "time_s": 192.56,
+      "event": "第2遍：坐直到位",
+      "kind": "action"
+    },
+    {
+      "time_s": 214.24,
+      "event": "第3遍：开始前倾",
+      "kind": "action"
+    },
+    {
+      "time_s": 215.81,
+      "event": "第3遍：前倾到位",
+      "kind": "action"
+    },
+    {
+      "time_s": 230.94,
+      "event": "第3遍：开始坐直",
+      "kind": "action"
+    },
+    {
+      "time_s": 232.28,
+      "event": "第3遍：坐直到位",
+      "kind": "action"
+    },
+    {
+      "time_s": 243.21,
+      "event": "第3遍：开始后靠",
+      "kind": "action"
+    },
+    {
+      "time_s": 244.63,
+      "event": "第3遍：后靠到位",
+      "kind": "action"
+    },
+    {
+      "time_s": 259.63,
+      "event": "第3遍：开始坐直",
+      "kind": "action"
+    },
+    {
+      "time_s": 260.9,
+      "event": "第3遍：坐直到位",
+      "kind": "action"
+    },
+    {
+      "time_s": 271.53,
+      "event": "第3次晃板开始",
+      "kind": "sync_marker"
+    },
+    {
+      "time_s": 275.13,
+      "event": "第3次晃板结束",
+      "kind": "sync_marker"
+    },
+    {
+      "time_s": 301.95,
+      "event": "停止秒表",
+      "kind": "stopwatch_boundary"
+    }
+  ],
+  "stable_windows": [
+    {
+      "pose": "forward",
+      "cycle": 1,
+      "start_s": 74.17,
+      "end_s": 90.66,
+      "duration_s": 16.49
+    },
+    {
+      "pose": "reference",
+      "cycle": 1,
+      "start_s": 92.13,
+      "end_s": 102.28,
+      "duration_s": 10.15
+    },
+    {
+      "pose": "backward",
+      "cycle": 1,
+      "start_s": 103.66,
+      "end_s": 117.78,
+      "duration_s": 14.12
+    },
+    {
+      "pose": "reference",
+      "cycle": 1,
+      "start_s": 119.14,
+      "end_s": 129.88,
+      "duration_s": 10.74
+    },
+    {
+      "pose": "forward",
+      "cycle": 2,
+      "start_s": 147.24,
+      "end_s": 162.91,
+      "duration_s": 15.67
+    },
+    {
+      "pose": "reference",
+      "cycle": 2,
+      "start_s": 164.56,
+      "end_s": 174.76,
+      "duration_s": 10.2
+    },
+    {
+      "pose": "backward",
+      "cycle": 2,
+      "start_s": 175.86,
+      "end_s": 191.18,
+      "duration_s": 15.32
+    },
+    {
+      "pose": "reference",
+      "cycle": 2,
+      "start_s": 192.56,
+      "end_s": 214.24,
+      "duration_s": 21.68
+    },
+    {
+      "pose": "forward",
+      "cycle": 3,
+      "start_s": 215.81,
+      "end_s": 230.94,
+      "duration_s": 15.13
+    },
+    {
+      "pose": "reference",
+      "cycle": 3,
+      "start_s": 232.28,
+      "end_s": 243.21,
+      "duration_s": 10.93
+    },
+    {
+      "pose": "backward",
+      "cycle": 3,
+      "start_s": 244.63,
+      "end_s": 259.63,
+      "duration_s": 15.0
+    },
+    {
+      "pose": "reference",
+      "cycle": 3,
+      "start_s": 260.9,
+      "end_s": 271.53,
+      "duration_s": 10.63
+    }
+  ],
+  "initial_upright_reference_window": {
+    "start_s": 54.57,
+    "end_s": 72.49
+  },
+  "stopwatch_to_radar_offset_s": null,
+  "radar_source_time_basis": "nominal_device_counter",
+  "sync_status": "start_markers_failed_end_markers_exploratory",
+  "integrity": {
+    "frame_groups": 1563,
+    "validated_data_packets": 399960,
+    "complete_frames": 1561,
+    "partial_frame_ids": [
+      0,
+      1562
+    ],
+    "valid_packets_in_partial_frames": [
+      212,
+      132
+    ],
+    "excluded_non_fft_wrappers": 120,
+    "unparsed_source_bytes": 0,
+    "detected_counter_gap_frames_modulo_16": 0,
+    "source_dat_sha256": "2376f668481cf9a78713e8ced69642b7bfb3983930819e09214c98da6399c2d9",
+    "source_config_sha256": "b1013256059cc1695fbd4f758c8ba0beab6dcddb54c79d51d5ebc7d8252919af",
+    "raw_npz_sha256": "c510c704423b4a0869f2e72161b29d4ffbc1221e2a57e7ebe44c13902ae3b688"
+  },
+  "description": "实测胸口距雷达 40 cm，三次晃板与三遍坐姿，附同步及 bin 2–4 诊断",
+  "planned_radar_to_upright_chest_cm": 40,
+  "joint_stopwatch_and_action_video_available": null
+}

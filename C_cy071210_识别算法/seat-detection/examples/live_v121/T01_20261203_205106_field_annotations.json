@@ -1,0 +1,92 @@
+{
+  "recording_id": "DEV112P_1275c555437f4e77b177ebe7406d2d10",
+  "test_date_local": "2026-12-03",
+  "seat_id": "T01",
+  "planned_radar_to_seated_chest_cm": 20,
+  "label": "只移动椅子计划轮",
+  "scenario": "isolated_chair_control_observation_pending",
+  "description": "12 月 3 日椅子对照，页面确认占用直至停录，人员位置和动作待补",
+  "observations": [
+    {
+      "kind": "action",
+      "event": "开始移动椅子"
+    },
+    {
+      "kind": "action",
+      "event": "移动完成"
+    },
+    {
+      "kind": "page",
+      "event": "显示有人"
+    },
+    {
+      "kind": "action",
+      "event": "停止检测"
+    }
+  ],
+  "notes": [
+    "待补椅子动作读数、方向、距离及操作员是否在覆盖区外",
+    "B 归档 615 帧。A 在第 120 帧确认空座，第 205 帧确认占用并持续到停录",
+    "C 第 194 帧报有人，现场回放逐帧一致"
+  ],
+  "radar_source_time_basis": "nominal_device_counter",
+  "radar_evidence": {
+    "recording_id": "DEV112P_1275c555437f4e77b177ebe7406d2d10",
+    "source_dat_sha256": "b13bbf587bc1f5064e0198fcc9418dd3c1b39aa8fccc214bfa908160143b6ec9",
+    "matching_onelab_folder": "2026_12_03_20_51_06",
+    "live_rows_exact": true,
+    "A_live_replay_match": true,
+    "B_frames": 615,
+    "A_accepted": 600,
+    "C_transitions": [
+      {
+        "frame": 194,
+        "s": 37.539,
+        "presence": 1
+      }
+    ],
+    "A_milestones": {
+      "baseline": {
+        "idle": [
+          {
+            "frame_id": 120,
+            "timestamp": 23.22,
+            "session_id": ""
+          }
+        ],
+        "in_use": [
+          {
+            "frame_id": 197,
+            "timestamp": 38.1195,
+            "session_id": "DEV112P_1275c555437f4e77b177ebe7406d2d10-seat-0001"
+          }
+        ],
+        "leave_wait": [],
+        "returned": [],
+        "released": []
+      },
+      "candidate": {
+        "idle": [
+          {
+            "frame_id": 120,
+            "timestamp": 23.22,
+            "session_id": ""
+          }
+        ],
+        "in_use": [
+          {
+            "frame_id": 205,
+            "timestamp": 39.667500000000004,
+            "session_id": "DEV112P_1275c555437f4e77b177ebe7406d2d10-seat-0001"
+          }
+        ],
+        "leave_wait": [],
+        "returned": [],
+        "released": []
+      }
+    }
+  },
+  "stopwatch_to_radar_offset_s": null,
+  "candidate_commit": "6b9e1fb",
+  "baseline_commit": "9c34389"
+}

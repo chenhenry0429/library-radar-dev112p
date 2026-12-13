@@ -1,0 +1,182 @@
+{
+  "recording_id": "DEV112P_f2f981e11f4949fb885a3ea3ba0df3ce",
+  "test_date_local": "2026-12-01",
+  "seat_id": "T01",
+  "planned_radar_to_seated_chest_cm": 20,
+  "label": "正面慢回座对照",
+  "scenario": "slow_approach_occupancy_before_seated",
+  "description": "正面慢回座，第一次空座误取消，后一次开始接近时已显示占用",
+  "observations": [
+    {
+      "kind": "action",
+      "event": "实际走远",
+      "stopwatch_s": 87.64
+    },
+    {
+      "kind": "page",
+      "event": "第一次倒计时开始",
+      "stopwatch_s": 148.81
+    },
+    {
+      "kind": "page",
+      "event": "座位无人仍显示有人",
+      "stopwatch_s": 160.5
+    },
+    {
+      "kind": "action",
+      "event": "开始慢慢靠近",
+      "stopwatch_s": 230.68
+    },
+    {
+      "kind": "page",
+      "event": "开始靠近时已显示有人",
+      "stopwatch_s": 230.68
+    },
+    {
+      "kind": "action",
+      "event": "慢回座坐稳",
+      "stopwatch_s": 243.59
+    },
+    {
+      "kind": "action",
+      "event": "停止检测"
+    }
+  ],
+  "notes": [
+    "现场第一次走远后 61.17 秒开始倒计时",
+    "160.50 秒座位无人但显示有人，第一次倒计时误取消",
+    "230.68 秒开始慢慢靠近时页面已显示有人，243.59 秒坐稳。页面观察比坐稳早 12.91 秒",
+    "候选 A 在第 743、1164 帧启动倒计时，在第 798、1251 帧恢复占用。第二段页面观察与日志未做同步，保留各自时基"
+  ],
+  "radar_source_time_basis": "nominal_device_counter",
+  "radar_evidence": {
+    "recording_id": "DEV112P_f2f981e11f4949fb885a3ea3ba0df3ce",
+    "source_dat_sha256": "9a3c2ef661454aa06fd4688aff30ec8686b15c54a5e7fba038405f042add0f0a",
+    "matching_onelab_folder": "2026_12_01_11_44_53",
+    "live_rows_exact": true,
+    "A_live_replay_match": true,
+    "B_frames": 1419,
+    "A_accepted": 1410,
+    "C_transitions": [
+      {
+        "frame": 172,
+        "s": 33.282000000000004,
+        "presence": 1
+      },
+      {
+        "frame": 727,
+        "s": 140.6745,
+        "presence": 0
+      },
+      {
+        "frame": 787,
+        "s": 152.2845,
+        "presence": 1
+      },
+      {
+        "frame": 1148,
+        "s": 222.138,
+        "presence": 0
+      },
+      {
+        "frame": 1240,
+        "s": 239.94,
+        "presence": 1
+      }
+    ],
+    "A_milestones": {
+      "baseline": {
+        "idle": [
+          {
+            "frame_id": 120,
+            "timestamp": 23.22,
+            "session_id": ""
+          }
+        ],
+        "in_use": [
+          {
+            "frame_id": 175,
+            "timestamp": 33.862500000000004,
+            "session_id": "DEV112P_f2f981e11f4949fb885a3ea3ba0df3ce-seat-0001"
+          }
+        ],
+        "leave_wait": [
+          {
+            "frame_id": 743,
+            "timestamp": 143.7705,
+            "session_id": "DEV112P_f2f981e11f4949fb885a3ea3ba0df3ce-seat-0001"
+          },
+          {
+            "frame_id": 1164,
+            "timestamp": 225.234,
+            "session_id": "DEV112P_f2f981e11f4949fb885a3ea3ba0df3ce-seat-0001"
+          }
+        ],
+        "returned": [
+          {
+            "frame_id": 790,
+            "timestamp": 152.865,
+            "session_id": "DEV112P_f2f981e11f4949fb885a3ea3ba0df3ce-seat-0001"
+          },
+          {
+            "frame_id": 1243,
+            "timestamp": 240.5205,
+            "session_id": "DEV112P_f2f981e11f4949fb885a3ea3ba0df3ce-seat-0001"
+          }
+        ],
+        "released": []
+      },
+      "candidate": {
+        "idle": [
+          {
+            "frame_id": 120,
+            "timestamp": 23.22,
+            "session_id": ""
+          }
+        ],
+        "in_use": [
+          {
+            "frame_id": 183,
+            "timestamp": 35.4105,
+            "session_id": "DEV112P_f2f981e11f4949fb885a3ea3ba0df3ce-seat-0001"
+          }
+        ],
+        "leave_wait": [
+          {
+            "frame_id": 743,
+            "timestamp": 143.7705,
+            "session_id": "DEV112P_f2f981e11f4949fb885a3ea3ba0df3ce-seat-0001"
+          },
+          {
+            "frame_id": 1164,
+            "timestamp": 225.234,
+            "session_id": "DEV112P_f2f981e11f4949fb885a3ea3ba0df3ce-seat-0001"
+          }
+        ],
+        "returned": [
+          {
+            "frame_id": 798,
+            "timestamp": 154.413,
+            "session_id": "DEV112P_f2f981e11f4949fb885a3ea3ba0df3ce-seat-0001"
+          },
+          {
+            "frame_id": 1251,
+            "timestamp": 242.0685,
+            "session_id": "DEV112P_f2f981e11f4949fb885a3ea3ba0df3ce-seat-0001"
+          }
+        ],
+        "released": []
+      }
+    }
+  },
+  "stopwatch_to_radar_offset_s": null,
+  "candidate_commit": "6b9e1fb",
+  "baseline_commit": "9c34389",
+  "stopwatch_intervals_s": {
+    "walk_away_to_countdown": 61.17,
+    "first_countdown_to_false_occupancy": 11.69,
+    "approach_to_seated": 12.91,
+    "first_displayed_occupancy_on_approach_to_seated": 12.91
+  },
+  "field_clock_alignment_status": "unverified"
+}

@@ -1,0 +1,52 @@
+{
+  "recording_id": "T01_20261213_105846_book",
+  "source_folder": "2026_12_13_10_58_46",
+  "scenario": "book_removal_outside_coverage",
+  "description": "空座移除一本书，现场报告操作者未进入覆盖区",
+  "book_dimensions_cm": [
+    19.7,
+    24
+  ],
+  "book_position": "雷达左侧约 5 cm",
+  "book_material": null,
+  "operator_entered_radar_coverage": false,
+  "observations": [
+    {
+      "stopwatch_s": 37.23,
+      "event": "开始移走书本",
+      "kind": "action"
+    },
+    {
+      "stopwatch_s": 38.85,
+      "event": "书本移走完成",
+      "kind": "action"
+    },
+    {
+      "stopwatch_s": 88.34,
+      "event": "停止录制",
+      "kind": "recording_boundary"
+    }
+  ],
+  "radar_source_time_basis": "nominal_device_counter",
+  "stopwatch_to_radar_offset_s": null,
+  "operator_coverage_evidence": "现场报告手和身体未进入覆盖区",
+  "integrity": {
+    "frame_groups": 446,
+    "validated_data_packets": 114028,
+    "complete_frames": 444,
+    "partial_frame_ids": [
+      0,
+      445
+    ],
+    "valid_packets_in_partial_frames": [
+      212,
+      152
+    ],
+    "excluded_non_fft_wrappers": 34,
+    "unparsed_source_bytes": 0,
+    "detected_counter_gap_frames_modulo_16": 0,
+    "source_dat_sha256": "e7638d10a2d508804bd8b9e644c369a51084ab271db2455a1fb9e90b7bbb0858",
+    "source_config_sha256": "b1013256059cc1695fbd4f758c8ba0beab6dcddb54c79d51d5ebc7d8252919af",
+    "raw_npz_sha256": "25af60c232892e99ea36964c2a87683e52498871b6ad2791f363b89a6175eb76"
+  }
+}

@@ -1,0 +1,5 @@
+﻿timestamp,frame_id,seat_id,session_id,event_type,from_state,to_state,reason
+23.22,120,T01,,occupancy_change,unknown,idle,continuous valid absence confirmed
+25.929000000000002,134,T01,DEV112P_7121d13fc4134c02bd4f8d3bc8095e5e-seat-0001,calibration_required,,uncalibrated,new confirmed seat session; reference must be acquired after this timestamp
+25.929000000000002,134,T01,DEV112P_7121d13fc4134c02bd4f8d3bc8095e5e-seat-0001,occupancy_change,idle,in_use,continuous valid presence confirmed
+25.929000000000002,134,T01,DEV112P_7121d13fc4134c02bd4f8d3bc8095e5e-seat-0001,posture_change,not_applicable,unknown,posture/occupancy evidence unavailable or current personal reference invalid

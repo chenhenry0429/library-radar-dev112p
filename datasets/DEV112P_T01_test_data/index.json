@@ -3,7 +3,7 @@
   "archive_version": 1,
   "new_replay_code_commit": "d58edc8",
   "new_replay_algorithm_source": "9c34389",
-  "recording_count": 36,
+  "recording_count": 37,
   "recordings": [
     {
       "recording_id": "T01_P01_R01",
@@ -421,6 +421,16 @@
       "group": "retests",
       "scenario": "repeated_posture_single_participant",
       "description": "单人三次前倾、回正、后靠，保留实际到位和转动作时间"
+    },
+    {
+      "recording_id": "T01_20261213_105846_book",
+      "path": "retests/T01_20261213_105846_book",
+      "frame_groups": 446,
+      "actual_action_mark_count": 3,
+      "source_dat_sha256": "e7638d10a2d508804bd8b9e644c369a51084ab271db2455a1fb9e90b7bbb0858",
+      "group": "retests",
+      "scenario": "book_removal_outside_coverage",
+      "description": "空座移除一本书，现场报告操作者未进入覆盖区"
     }
   ]
 }

@@ -1,0 +1,274 @@
+{
+  "recording_id": "T01_20261213_161830_posture_sync",
+  "source_folder": "2026_12_13_16_18_30",
+  "scenario": "posture_sync_marker_control",
+  "description": "胸口实测 40 cm，三次晃板与三遍坐姿；秒表和雷达波形的同步校验未通过",
+  "radar_to_upright_chest_cm": 40,
+  "stopwatch_events": [
+    {
+      "time_s": 18.03,
+      "event": "第1次晃板开始",
+      "kind": "sync_marker"
+    },
+    {
+      "time_s": 23.3,
+      "event": "第1次晃板结束",
+      "kind": "sync_marker"
+    },
+    {
+      "time_s": 34.76,
+      "event": "首次坐稳并开始前倾",
+      "kind": "action"
+    },
+    {
+      "time_s": 36.64,
+      "event": "第1遍：前倾到位",
+      "kind": "action"
+    },
+    {
+      "time_s": 49.77,
+      "event": "第1遍：开始坐直",
+      "kind": "action"
+    },
+    {
+      "time_s": 51.9,
+      "event": "第1遍：坐直到位",
+      "kind": "action"
+    },
+    {
+      "time_s": 62.63,
+      "event": "第1遍：开始后靠",
+      "kind": "action"
+    },
+    {
+      "time_s": 64.63,
+      "event": "第1遍：后靠到位",
+      "kind": "action"
+    },
+    {
+      "time_s": 75.47,
+      "event": "第1遍：开始坐直",
+      "kind": "action"
+    },
+    {
+      "time_s": 76.78,
+      "event": "第1遍：坐直到位",
+      "kind": "action"
+    },
+    {
+      "time_s": 82.17,
+      "event": "第2次晃板开始",
+      "kind": "sync_marker"
+    },
+    {
+      "time_s": 87.59,
+      "event": "第2次晃板结束",
+      "kind": "sync_marker"
+    },
+    {
+      "time_s": 98.44,
+      "event": "第2遍：开始前倾",
+      "kind": "action"
+    },
+    {
+      "time_s": 100.44,
+      "event": "第2遍：前倾到位",
+      "kind": "action"
+    },
+    {
+      "time_s": 116.36,
+      "event": "第2遍：开始坐直",
+      "kind": "action"
+    },
+    {
+      "time_s": 118.36,
+      "event": "第2遍：坐直到位",
+      "kind": "action"
+    },
+    {
+      "time_s": 133.87,
+      "event": "第2遍：开始后靠",
+      "kind": "action"
+    },
+    {
+      "time_s": 135.94,
+      "event": "第2遍：后靠到位",
+      "kind": "action"
+    },
+    {
+      "time_s": 151.64,
+      "event": "第2遍：开始坐直",
+      "kind": "action"
+    },
+    {
+      "time_s": 153.99,
+      "event": "第2遍：坐直到位",
+      "kind": "action"
+    },
+    {
+      "time_s": 169.54,
+      "event": "第3遍：开始前倾",
+      "kind": "action"
+    },
+    {
+      "time_s": 171.99,
+      "event": "第3遍：前倾到位",
+      "kind": "action"
+    },
+    {
+      "time_s": 182.74,
+      "event": "第3遍：开始坐直",
+      "kind": "action"
+    },
+    {
+      "time_s": 184.74,
+      "event": "第3遍：坐直到位",
+      "kind": "action"
+    },
+    {
+      "time_s": 195.44,
+      "event": "第3遍：开始后靠",
+      "kind": "action"
+    },
+    {
+      "time_s": 197.49,
+      "event": "第3遍：后靠到位",
+      "kind": "action"
+    },
+    {
+      "time_s": 208.22,
+      "event": "第3遍：开始坐直",
+      "kind": "action"
+    },
+    {
+      "time_s": 210.12,
+      "event": "第3遍：坐直到位",
+      "kind": "action"
+    },
+    {
+      "time_s": 221.23,
+      "event": "第3次晃板开始",
+      "kind": "sync_marker"
+    },
+    {
+      "time_s": 227.14,
+      "event": "第3次晃板结束",
+      "kind": "sync_marker"
+    },
+    {
+      "time_s": 241.37,
+      "event": "停止秒表",
+      "kind": "stopwatch_boundary"
+    }
+  ],
+  "stable_windows": [
+    {
+      "pose": "forward",
+      "cycle": 1,
+      "start_s": 36.64,
+      "end_s": 49.77,
+      "duration_s": 13.13
+    },
+    {
+      "pose": "reference",
+      "cycle": 1,
+      "start_s": 51.9,
+      "end_s": 62.63,
+      "duration_s": 10.73
+    },
+    {
+      "pose": "backward",
+      "cycle": 1,
+      "start_s": 64.63,
+      "end_s": 75.47,
+      "duration_s": 10.84
+    },
+    {
+      "pose": "reference",
+      "cycle": 1,
+      "start_s": 76.78,
+      "end_s": 82.17,
+      "duration_s": 5.39
+    },
+    {
+      "pose": "forward",
+      "cycle": 2,
+      "start_s": 100.44,
+      "end_s": 116.36,
+      "duration_s": 15.92
+    },
+    {
+      "pose": "reference",
+      "cycle": 2,
+      "start_s": 118.36,
+      "end_s": 133.87,
+      "duration_s": 15.51
+    },
+    {
+      "pose": "backward",
+      "cycle": 2,
+      "start_s": 135.94,
+      "end_s": 151.64,
+      "duration_s": 15.7
+    },
+    {
+      "pose": "reference",
+      "cycle": 2,
+      "start_s": 153.99,
+      "end_s": 169.54,
+      "duration_s": 15.55
+    },
+    {
+      "pose": "forward",
+      "cycle": 3,
+      "start_s": 171.99,
+      "end_s": 182.74,
+      "duration_s": 10.75
+    },
+    {
+      "pose": "reference",
+      "cycle": 3,
+      "start_s": 184.74,
+      "end_s": 195.44,
+      "duration_s": 10.7
+    },
+    {
+      "pose": "backward",
+      "cycle": 3,
+      "start_s": 197.49,
+      "end_s": 208.22,
+      "duration_s": 10.73
+    },
+    {
+      "pose": "reference",
+      "cycle": 3,
+      "start_s": 210.12,
+      "end_s": 221.23,
+      "duration_s": 11.11
+    }
+  ],
+  "initial_upright_reference_window": null,
+  "stopwatch_to_radar_offset_s": null,
+  "radar_source_time_basis": "nominal_device_counter",
+  "sync_status": "unverified_failed_independent_marker_check",
+  "joint_stopwatch_and_action_video_available": null,
+  "integrity": {
+    "frame_groups": 1305,
+    "validated_data_packets": 333876,
+    "complete_frames": 1303,
+    "partial_frame_ids": [
+      0,
+      1304
+    ],
+    "valid_packets_in_partial_frames": [
+      212,
+      96
+    ],
+    "excluded_non_fft_wrappers": 100,
+    "unparsed_source_bytes": 0,
+    "detected_counter_gap_frames_modulo_16": 0,
+    "source_dat_sha256": "34a32ae119b199c75a202c2cd13ce5076e6e6c2d06b4ff67ed2224d65c21e0f4",
+    "source_config_sha256": "b1013256059cc1695fbd4f758c8ba0beab6dcddb54c79d51d5ebc7d8252919af",
+    "raw_npz_sha256": "1bf23e08ce5f6b565e4e7a67f33a111b03f71d3c0d69fa705e51900a6e61449b"
+  }
+}

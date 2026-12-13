@@ -3,7 +3,7 @@
   "archive_version": 1,
   "new_replay_code_commit": "d58edc8",
   "new_replay_algorithm_source": "9c34389",
-  "recording_count": 40,
+  "recording_count": 41,
   "recordings": [
     {
       "recording_id": "T01_P01_R01",
@@ -461,6 +461,16 @@
       "group": "retests",
       "scenario": "posture_distance_control",
       "description": "实测胸口距雷达 40 cm，三遍前倾、坐直、后靠，保留实际起止秒表"
+    },
+    {
+      "recording_id": "T01_20261213_161830_posture_sync",
+      "path": "retests/T01_20261213_161830_posture_sync",
+      "frame_groups": 1305,
+      "actual_action_mark_count": 31,
+      "source_dat_sha256": "34a32ae119b199c75a202c2cd13ce5076e6e6c2d06b4ff67ed2224d65c21e0f4",
+      "group": "retests",
+      "scenario": "posture_sync_marker_control",
+      "description": "胸口实测 40 cm，三次晃板与三遍坐姿；秒表和雷达波形的同步校验未通过"
     }
   ]
 }

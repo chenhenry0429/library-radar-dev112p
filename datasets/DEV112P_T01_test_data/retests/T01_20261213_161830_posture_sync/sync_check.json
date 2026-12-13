@@ -1,0 +1,51 @@
+{
+  "markers": [
+    {
+      "frame_id": 63,
+      "nominal_time_s": 12.1905,
+      "stopwatch_s": 18.03,
+      "stopwatch_end_s": 23.3,
+      "motion_signal_counts": 17616.119140625
+    },
+    {
+      "frame_id": 487,
+      "nominal_time_s": 94.2345,
+      "stopwatch_s": 82.17,
+      "stopwatch_end_s": 87.59,
+      "motion_signal_counts": 11969.9609375
+    },
+    {
+      "frame_id": 1209,
+      "nominal_time_s": 233.94150000000002,
+      "stopwatch_s": 221.23,
+      "stopwatch_end_s": 227.14,
+      "motion_signal_counts": 35702.42578125
+    }
+  ],
+  "marker_status": "waveform onset candidates without independent visual confirmation",
+  "proposed_scale": 0.9163431055553299,
+  "proposed_offset_s": 6.859319371727752,
+  "middle_marker_predicted_stopwatch_s": 93.2104537521815,
+  "middle_marker_observed_minus_predicted_s": -11.040453752181492,
+  "acceptance_limit_s": 0.2,
+  "passed": false,
+  "recording_id": "T01_20261213_161830_posture_sync",
+  "motion_method": "sqrt of summed squared frame-to-frame differences of odd/even chirp complex means across chips and RX, bins 1–4",
+  "candidate_threshold_counts": 10000,
+  "candidate_search_ranges_nominal_s": [
+    [
+      10,
+      20
+    ],
+    [
+      93,
+      96
+    ],
+    [
+      232,
+      236
+    ]
+  ],
+  "valid_alignment": null,
+  "loco_run": false
+}
